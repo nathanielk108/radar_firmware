@@ -124,6 +124,7 @@ static storage_status_t append_manifest(const char *text, int length,
 }
 
 static void report_finished(radar_run_state_t state) {
+  chirp_capture_release_run();
   status.state = state;
   if (settings.output == RADAR_RUN_OUTPUT_USB) {
     LOG_INFO("USB run %s %s %u/%u capture=%s", settings.tag,
@@ -140,6 +141,7 @@ static void report_finished(radar_run_state_t state) {
 }
 
 static void finish(radar_run_state_t state, bool write_footer) {
+  chirp_capture_release_run();
   if (settings.output == RADAR_RUN_OUTPUT_USB) {
     usb_final_state = state;
     usb_last_progress_ms = time_ms();
@@ -194,9 +196,7 @@ static void arm_capture(void) {
   if (status.saved && !time_expired(last_save_ms, settings.gap_ms))
     return;
   acquisition_status_t result =
-      settings.chirps == 1U
-          ? chirp_capture_start()
-          : chirp_capture_train_start(settings.chirps, settings.interval_us);
+      chirp_capture_run_next(settings.chirps, settings.interval_us);
   if (result == ACQUISITION_OK) {
     phase = RUN_ACQUIRE;
   } else {
@@ -267,8 +267,13 @@ static void open_usb_output(void) {
 }
 
 static void finish_usb_output(void) {
-  char footer[60];
-  int length = snprintf(footer, sizeof(footer), "# status=%s,saved=%u\r\n",
+  /* Queue the optional diagnostic and the legacy footer together on retry. */
+  char detail[64] = "";
+  if (usb_final_state == RADAR_RUN_CAPTURE_ERROR)
+    snprintf(detail, sizeof(detail), "USB capture error: %s\r\n",
+             acquisition_status_name(status.capture_error));
+  char footer[sizeof(detail) + 60U];
+  int length = snprintf(footer, sizeof(footer), "%s# status=%s,saved=%u\r\n", detail,
                         radar_run_state_name(usb_final_state),
                         (unsigned)status.saved);
   if (queue_usb_line(footer, length, sizeof(footer)))
@@ -366,6 +371,8 @@ void radar_run_poll(void) {
   case RUN_ACQUIRE: {
     acquisition_status_t result = chirp_capture_poll(&capture);
     if (result == ACQUISITION_OK) {
+      if (status.saved + 1U == status.captures)
+        chirp_capture_release_run();
       if (usb) {
         recording_encode_header(&capture, usb_header);
         usb_offset = 0U;

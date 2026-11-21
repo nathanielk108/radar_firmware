@@ -89,7 +89,9 @@ captures with a 1–16 character tag using letters, digits, underscores, and
 hyphens. Each capture defaults to one chirp. For trains, the default chirp
 interval is 1000 µs. Use interval 0 when specifying a gap for single chirps,
 for example `run target15ft 100 1 0 50`. The optional gap is 0–60000 ms after
-each write. Timing between captures includes PLL settling and SD latency.
+each write. The PLL stays powered at the start frequency between captures in
+the same run. Time spent writing data and waiting for the gap counts toward
+the 20 ms settling interval before the next capture.
 
 `run status` shows the manifest filename and completed count. The run
 continues after USB disconnect. `run stop` cancels the in-flight capture
@@ -139,6 +141,12 @@ the next one. USB transfer time can change the gap between captures. Timing
 within each train still comes from the radar hardware timers. Closing the port
 stops the USB run, and the collector keeps each complete capture it verified.
 The `c` shortcut provides human-readable CSV for a single chirp.
+
+If the firmware ends a USB run with `capture_error`, the Python collector
+prints the reported acquisition error and saves it in `capture_error.txt`
+beside the manifest. If an older firmware or field collector shows only
+`capture_error`, send `run status` in the USB console before starting
+another run or resetting the board. The `capture=` field identifies the error.
 
 ## USB-C charging
 
@@ -288,7 +296,10 @@ requires writable or floating-point input.
 
 Each capture carries the programmed gain, sweep and relative hardware timing.
 The sample rate remains 400 kSPS. A 64-chirp train at a 781 µs interval
-covers approximately 50 ms. Each train also incurs a 20 ms PLL settle.
+covers approximately 50 ms. A standalone capture and the first capture of a
+named run allow 20 ms for initial PLL settling. Subsequent captures in the
+run reuse the programmed PLL. The firmware powers it down when the last
+acquisition finishes, the run stops, or an error ends the run.
 Verify RF sweep tracking, reset settling, and phase repeatability on the
 assembled RF board before coherent processing.
 

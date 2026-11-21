@@ -68,6 +68,7 @@ def collect(lines, args):
   completed = 0
   frame = None
   manifest = None
+  capture_error = None
   with ExitStack() as files:
     for line in lines:
       if line.startswith("# radar_usb="):
@@ -113,9 +114,13 @@ def collect(lines, args):
                                        (frame is not None or completed != run.requested)):
           raise ValueError(f"USB run footer disagrees with {completed} verified captures")
         manifest.write(f"{line}\n")
+        if status == "capture_error" and capture_error:
+          (args.output / "capture_error.txt").write_text(capture_error + "\n", encoding="utf-8")
         return status, completed
       elif line:
         print(line, file=sys.stderr)
+        if manifest is not None and line.startswith("USB capture error: "):
+          capture_error = line
         if manifest is None and line.startswith(("RADAR busy", "RADAR unavailable",
                                                  "USB console unavailable", "Unknown command",
                                                  "run-usb <tag>")):

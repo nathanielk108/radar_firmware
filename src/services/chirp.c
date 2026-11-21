@@ -23,6 +23,15 @@ static uint32_t phase_started_ms;
 static uint32_t timeout_ms;
 static uint32_t sequence;
 static uint32_t first_sample_us;
+static bool run_pll_held;
+static adf4158_ramp_result_t programmed_ramp;
+
+void chirp_capture_release_run(void) {
+  if (run_pll_held) {
+    adf4158_power_down();
+    run_pll_held = false;
+  }
+}
 
 bool chirp_capture_active(void) { return phase != CHIRP_IDLE; }
 
@@ -34,14 +43,32 @@ static acquisition_status_t finish(acquisition_status_t status) {
     if (status == ACQUISITION_OK)
       status = cleanup;
   }
-  adf4158_power_down();
+  if (run_pll_held && status == ACQUISITION_OK) {
+    /* Disable stepping and write the starting INT/FRAC with the PLL powered.
+     * Count the ensuing output/gap time towards settling the next capture. */
+    adf4158_stop_ramp();
+    phase_started_ms = time_ms();
+  } else {
+    adf4158_power_down();
+    run_pll_held = false;
+  }
   phase = CHIRP_IDLE;
   return status;
 }
 
-static acquisition_status_t start(uint16_t count, uint32_t repetition_us) {
-  if (chirp_capture_active() || acquisition_active())
+static acquisition_status_t start(uint16_t count, uint32_t repetition_us,
+                                  bool for_run) {
+  if (chirp_capture_active() || acquisition_active() ||
+      (run_pll_held && !for_run))
     return ACQUISITION_BUSY;
+
+  bool train = count > 1U;
+  if (!count || count > CHIRP_MAX_COUNT ||
+      (train ? repetition_us < CHIRP_MIN_REPETITION_US ||
+                   repetition_us > CHIRP_MAX_REPETITION_US
+             : repetition_us != 0U) ||
+      (run_pll_held && train != (pending.chirp_count > 1U)))
+    return ACQUISITION_INVALID_ARGUMENT;
 
   adf4158_ramp_config_t profile = board_adf4158_ramp;
   uint32_t rate = profile.external_step_hz;
@@ -56,7 +83,6 @@ static acquisition_status_t start(uint16_t count, uint32_t repetition_us) {
       samples > ACQUISITION_MAX_BLOCK_SAMPLES)
     return ACQUISITION_INVALID_ARGUMENT;
 
-  bool train = count > 1U;
   uint16_t stride = (uint16_t)samples;
   acquisition_status_t status = train
       ? acquisition_burst_train_arm((uint16_t)samples, count, &stride)
@@ -85,18 +111,21 @@ static acquisition_status_t start(uint16_t count, uint32_t repetition_us) {
   if (!board_timer_chirp_prepare(&timing))
     return finish(ACQUISITION_DMA_ERROR);
 
-  profile.mode = train ? ADF4158_RAMP_SAWTOOTH : ADF4158_RAMP_SINGLE;
-  adf4158_ramp_result_t ramp;
-  if (!adf4158_program_ramp(&profile, &ramp) ||
-      ramp.bandwidth_hz < CHIRP_MIN_BANDWIDTH_HZ)
-    return finish(ACQUISITION_INVALID_ARGUMENT);
+  bool warm = run_pll_held;
+  if (!warm) {
+    profile.mode = train ? ADF4158_RAMP_SAWTOOTH : ADF4158_RAMP_SINGLE;
+    if (!adf4158_program_ramp(&profile, &programmed_ramp) ||
+        programmed_ramp.bandwidth_hz < CHIRP_MIN_BANDWIDTH_HZ)
+      return finish(ACQUISITION_INVALID_ARGUMENT);
+    run_pll_held = for_run;
+  }
 
   pending = (chirp_capture_t){
       .start_hz = profile.pll.frequency_hz,
       .sample_rate_hz = ACQUISITION_SAMPLE_RATE_HZ,
       .step_rate_hz = rate,
-      .step_hz = ramp.step_hz,
-      .bandwidth_hz = ramp.bandwidth_hz,
+      .step_hz = programmed_ramp.step_hz,
+      .bandwidth_hz = programmed_ramp.bandwidth_hz,
       .timer_hz = ACQUISITION_TIMER_HZ,
       .first_sample_offset_ticks = -(int32_t)(step_ticks / 2U),
       .repetition_ticks = repetition_ticks,
@@ -108,20 +137,24 @@ static acquisition_status_t start(uint16_t count, uint32_t repetition_us) {
                timing.end_ticks * count / (ACQUISITION_TIMER_HZ / 1000U);
   adf4158_start_ramp();
   /* TXDATA stays low while the PLL settles at the initial frequency. */
-  phase_started_ms = time_ms();
+  if (!warm)
+    phase_started_ms = time_ms();
   phase = CHIRP_SETTLING;
   return ACQUISITION_OK;
 }
 
-acquisition_status_t chirp_capture_start(void) { return start(1U, 0U); }
+acquisition_status_t chirp_capture_start(void) { return start(1U, 0U, false); }
 
 acquisition_status_t chirp_capture_train_start(uint16_t chirp_count,
                                               uint32_t repetition_us) {
-  if (chirp_count < 2U || chirp_count > CHIRP_MAX_COUNT ||
-      repetition_us < CHIRP_MIN_REPETITION_US ||
-      repetition_us > CHIRP_MAX_REPETITION_US)
+  if (chirp_count < 2U)
     return ACQUISITION_INVALID_ARGUMENT;
-  return start(chirp_count, repetition_us);
+  return start(chirp_count, repetition_us, false);
+}
+
+acquisition_status_t chirp_capture_run_next(uint16_t chirp_count,
+                                           uint32_t repetition_us) {
+  return start(chirp_count, repetition_us, true);
 }
 
 acquisition_status_t chirp_capture_poll(chirp_capture_t *capture) {
@@ -167,7 +200,10 @@ acquisition_status_t chirp_capture_poll(chirp_capture_t *capture) {
 }
 
 acquisition_status_t chirp_capture_cancel(void) {
-  return chirp_capture_active() ? finish(ACQUISITION_OK) : ACQUISITION_NOT_READY;
+  if (!chirp_capture_active())
+    return ACQUISITION_NOT_READY;
+  run_pll_held = false;
+  return finish(ACQUISITION_OK);
 }
 
 bool chirp_capture_get_block(const chirp_capture_t *capture, uint16_t index,

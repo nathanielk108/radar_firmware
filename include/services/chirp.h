@@ -28,6 +28,13 @@ bool chirp_capture_active(void);
 acquisition_status_t chirp_capture_start(void);
 acquisition_status_t chirp_capture_train_start(uint16_t chirp_count,
                                               uint32_t repetition_us);
+/* Reuse the programmed PLL across a foreground radar run. Each capture
+ * starts its ramp at the board-profile start frequency. After polling or
+ * cancelling the last acquisition, release the PLL on every run exit. */
+acquisition_status_t chirp_capture_run_next(uint16_t chirp_count,
+                                           uint32_t repetition_us);
+void chirp_capture_release_run(void);
+
 acquisition_status_t chirp_capture_poll(chirp_capture_t *capture);
 acquisition_status_t chirp_capture_cancel(void);
 

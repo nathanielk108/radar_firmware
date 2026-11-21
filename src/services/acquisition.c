@@ -85,6 +85,11 @@ static void adc_cs_gpio(void) {
   LL_GPIO_SetPinMode(ADC_A_CS_PORT, 1UL << ADC_A_CS_PIN, LL_GPIO_MODE_OUTPUT);
 }
 
+static void set_polling_spi_clock(void) {
+  LL_SPI_SetBaudRatePrescaler(SPI5, (uint32_t)adc_master_spi_config.baud_divider
+                                        << SPI_CFG1_MBR_Pos);
+}
+
 static void adc_cs_timer(void) {
   /* PF6 = TIM16_CH1 (AF1). TIM16 output must be disabled/idle high. */
   adc_cs_high();
@@ -261,15 +266,27 @@ acquisition_status_t acquisition_init(void) {
   board_dma_adc_init();
   board_timer_adc_init();
   adc_cs_gpio();
-  if (spi_dma_shutdown() != ACQUISITION_OK) {
+  acquisition_status_t cleanup = spi_dma_shutdown();
+  if (cleanup != ACQUISITION_OK) {
     state = ACQ_FAULT;
-    return ACQUISITION_NOT_READY;
+    return cleanup;
   }
+  set_polling_spi_clock();
   adc_dummy_tx = 0U;
   __DMB();
   board_dma_adc_enable_irqs();
   state = ACQ_IDLE;
   return ACQUISITION_OK;
+}
+
+static acquisition_status_t prepare_new_capture(void) {
+  if (state == ACQ_BUSY)
+    return ACQUISITION_BUSY;
+  if (mode != ACQ_MODE_NONE || state == ACQ_UNINITIALIZED)
+    return ACQUISITION_NOT_READY;
+  /* The previous caller already received its shutdown error. Recheck the
+   * peripherals once for this request before allowing another acquisition. */
+  return state == ACQ_FAULT ? acquisition_init() : ACQUISITION_OK;
 }
 
 acquisition_status_t acquisition_deinit(void) {
@@ -450,10 +467,9 @@ acquisition_timed_init(const acquisition_timed_config_t *config) {
   if (ticks > 65536U || ticks < ADC_CS_LOW_TICKS + ADC_CS_QUIET_TICKS ||
       SystemCoreClock != 480000000U)
     return ACQUISITION_INVALID_ARGUMENT;
-  if (state == ACQ_BUSY)
-    return ACQUISITION_BUSY;
-  if (state != ACQ_IDLE || mode != ACQ_MODE_NONE)
-    return ACQUISITION_NOT_READY;
+  acquisition_status_t ready = prepare_new_capture();
+  if (ready != ACQUISITION_OK)
+    return ready;
 
   capture_samples = config->samples_per_block;
   timed_period_ticks = ticks;
@@ -586,13 +602,12 @@ static acquisition_status_t restore_polling(void) {
   acquisition_status_t cleanup = timed_shutdown();
   adc_cs_gpio();
   time_delay_us(2U);
-  /* Release ownership even on failure. ACQ_FAULT blocks new captures until
-   * acquisition_init() successfully recovers the peripherals. */
+  /* Release ownership even on failure. The next request must successfully
+   * recover the peripherals before it can arm a new capture. */
   mode = ACQ_MODE_NONE;
   if (cleanup != ACQUISITION_OK)
     return cleanup;
-  LL_SPI_SetBaudRatePrescaler(SPI5, (uint32_t)adc_master_spi_config.baud_divider
-                                        << SPI_CFG1_MBR_Pos);
+  set_polling_spi_clock();
   return ACQUISITION_OK;
 }
 
@@ -606,10 +621,9 @@ static acquisition_status_t arm_bursts(uint16_t samples, uint16_t bursts,
       bursts == 0U || bursts > ACQUISITION_MAX_BURST_COUNT ||
       SystemCoreClock != 480000000U)
     return ACQUISITION_INVALID_ARGUMENT;
-  if (state == ACQ_BUSY)
-    return ACQUISITION_BUSY;
-  if (state != ACQ_IDLE || mode != ACQ_MODE_NONE)
-    return ACQUISITION_NOT_READY;
+  acquisition_status_t ready = prepare_new_capture();
+  if (ready != ACQUISITION_OK)
+    return ready;
 
   /* Frame 0 returns the old sample; frame N reads back conversion N-1. */
   uint16_t words = frames * bursts;
