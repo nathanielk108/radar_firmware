@@ -24,15 +24,21 @@ class RunSpectrum(NamedTuple):
   frequency_hz: float
   tone_power: np.ndarray
   spectrum_power: np.ndarray
+  high_rms_counts: tuple
 
 
-def analyze_run(manifest, range_ft):
+def analyze_run(manifest, range_ft, high_rms_codes=None):
   run = read_manifest(manifest.read_bytes())
   if not run.entries:
     raise ValueError(f"{manifest}: {run.status}, no indexed captures")
   profile = None
   tones = []
   spectra = []
+  joint_count = 0
+  leading_count = 0
+  leading_trains = 0
+  if high_rms_codes is not None and not (math.isfinite(high_rms_codes) and high_rms_codes > 0):
+    raise ValueError("high RMS threshold must be finite and positive")
   for path, header in indexed_captures(manifest, run):
     # Sequence is different for every train. All measurement settings must match.
     current = header._replace(sequence=0)
@@ -53,7 +59,16 @@ def analyze_run(manifest, range_ft):
 
     values = np.fromfile(path, dtype="<i2", offset=header.header_bytes)
     samples = values.reshape(header.chirp_count, 2, header.samples)
-    centered = (samples - samples.mean(axis=-1, keepdims=True)) * window
+    centered = samples - samples.mean(axis=-1, keepdims=True)
+    if high_rms_codes is not None:
+      rms_codes = np.sqrt(np.mean(centered ** 2, axis=-1))
+      high = np.all(rms_codes > high_rms_codes, axis=-1)
+      # Count the uninterrupted prefix, even when it fills the entire train.
+      prefix = int(np.count_nonzero(np.logical_and.accumulate(high)))
+      joint_count += int(high.sum())
+      leading_count += prefix
+      leading_trains += int(prefix > 0)
+    centered *= window
     # Direct evaluation avoids rounding the surveyed range to an FFT bin.
     tones.append(np.abs(centered @ basis) ** 2)
     bins = np.fft.rfft(centered, axis=-1)
@@ -64,12 +79,13 @@ def analyze_run(manifest, range_ft):
   # Taking the median is robust to occasional strong interference.
   return RunSpectrum(profile, run.status, len(tones), run.requested, beat_hz,
                      np.median(np.concatenate(tones), axis=0),
-                     np.median(np.concatenate(spectra), axis=0))
+                     np.median(np.concatenate(spectra), axis=0),
+                     (joint_count, leading_count, leading_trains))
 
 
-def compare_runs(empty_path, target_path, range_ft):
-  empty = analyze_run(empty_path, range_ft)
-  target = analyze_run(target_path, range_ft)
+def compare_runs(empty_path, target_path, range_ft, high_rms_codes=None):
+  empty = analyze_run(empty_path, range_ft, high_rms_codes)
+  target = analyze_run(target_path, range_ft, high_rms_codes)
   if empty.profile != target.profile:
     raise ValueError("empty and target runs have different waveform, gain or sampling settings")
   return empty, target
@@ -96,9 +112,11 @@ def main():
   parser.add_argument("--empty", type=Path, required=True, help="empty-scene Rnnnnnnn.CSV manifest")
   parser.add_argument("--target", type=Path, required=True, help="reflector Rnnnnnnn.CSV manifest")
   parser.add_argument("--range-ft", type=float, required=True, help="surveyed reflector range in feet")
+  parser.add_argument("--high-rms-codes", type=float, metavar="CODES",
+                      help="also count chirps whose mean-removed RMS exceeds this level on both channels")
   args = parser.parse_args()
   try:
-    empty, target = compare_runs(args.empty, args.target, args.range_ft)
+    empty, target = compare_runs(args.empty, args.target, args.range_ft, args.high_rms_codes)
   except (OSError, ValueError, csv.Error) as error:
     parser.exit(2, f"{parser.prog}: {error}\n")
 
@@ -109,6 +127,10 @@ def main():
   for label, run in (("empty", empty), ("target", target)):
     print(f"{label}  {run.saved}/{run.requested} captures ({run.status}), "
           f"{run.saved * h.chirp_count} chirps")
+    if args.high_rms_codes is not None:
+      joint, leading, captures = run.high_rms_counts
+      print(f"  Both channels above {args.high_rms_codes:g} RMS codes: {joint} chirps; "
+            f"{leading} in consecutive prefixes beginning at chirp 1 of {captures} captures")
   print(f"Surveyed range {args.range_ft:.3f} ft, expected beat {target.frequency_hz:.1f} Hz, "
         f"native FFT bin spacing {ranges[1]:.2f} ft.")
   print("At the surveyed beat (median chirp power, displayed as peak ADC codes):")

@@ -301,6 +301,14 @@ are included. An interrupted manifest contributes its indexed captures and the
 output identifies the short run. For this data set, repeat with the ending
 empty run `data/nathaniel/R0000009.CSV` to check for background drift.
 
+Add `--high-rms-codes 1000` to report how many chirps exceed 1,000
+mean-removed RMS ADC counts on both receivers and how many form a
+consecutive burst starting at chirp 1. The median still includes every
+chirp. In the archived 15 ft train (`data/nathaniel/R0000010.CSV`), 418
+of 1,280 chirps exceed this example threshold on both channels. All 418
+occur in prefixes of 14 of the 20 captures. The threshold describes
+these recordings. A strong injected tone can also exceed it.
+
 The ADF4158 uses TXDATA as its external step clock (R5.DB29), selects single
 ramp mode, and holds the terminal frequency through the ADC drain frame.
 Firmware allows 20 ms for initial PLL settling. TIM2_CH1 on PA0 then generates
@@ -330,6 +338,11 @@ fixed profile also puts digital lock detect on IC10 pin 17, routed to J19.
 Use a high-impedance probe on the PLL side of J19. The MCU has no lock feedback.
 The check restores PLL software standby after 10 seconds, on `pll off`, or
 when the console disconnects. RF and ADC readiness are preserved.
+On the Rev 1 RF schematic the VCO supply and the PA enable remain tied
+to powered rails. `PLL CW off` acknowledges PLL software standby. For an
+external-generator antenna test, isolate the on-board TX feed and verify
+the generator-off baseline at the analyzer before connecting the generator
+to the transmit antenna.
 During a chirp, probe the J20 VCO tuning node with a high-impedance probe
 and trigger from TXDATA. Leave J20 unmated so its normal switch contact
 continues to connect the loop filter to the VCO.

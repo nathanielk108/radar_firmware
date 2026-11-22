@@ -91,6 +91,26 @@ class RadarRangeTests(unittest.TestCase):
       with self.assertRaisesRegex(ValueError, "outside positive beat band"):
         analyze_run(empty, 150)
 
+  def test_joint_rms_reports_prefixes_without_filtering_the_spectrum(self):
+    with tempfile.TemporaryDirectory() as directory:
+      folder = Path(directory) / "test"
+      manifest = write_run(folder, 8, amplitudes=(20, 20))
+      for frame in range(2):
+        path = folder / f"C{frame:07d}.BIN"
+        raw = path.read_bytes()
+        data = np.frombuffer(raw[HEADER.size:], dtype="<i2").copy().reshape(8, 2, 61)
+        data[:] += 2000  # Large DC offsets alone must not be counted.
+        pattern = 3000 * (-1) ** np.arange(61)
+        data[:2 if frame == 0 else 8] += pattern
+        if frame == 0:
+          data[3] += pattern
+          data[5, 0] += pattern
+        path.write_bytes(raw[:HEADER.size] + data.tobytes())
+      plain = analyze_run(manifest, 8)
+      report = analyze_run(manifest, 8, 1000)
+      self.assertEqual(report.high_rms_counts, (11, 10, 2))
+      np.testing.assert_array_equal(plain.spectrum_power, report.spectrum_power)
+
 
 if __name__ == "__main__":
   unittest.main()
