@@ -12,6 +12,7 @@
 #define AD4683_REGISTER_DATA 0x0FFFU
 #define AD4683_REFSEL_EXTERNAL 0x0002U
 #define AD4683_TWO_WIRE 0x0000U
+#define AD4683_HARD_RESET 0x00FFU
 
 static ad4683_status_t map_spi_status(spi_status_t status) {
   switch (status) {
@@ -71,6 +72,11 @@ ad4683_status_t ad4683_read_sample(ad4683_sample_t *sample) {
 
   uint16_t a, b;
   ad4683_status_t status = ad4683_transfer(AD4683_NOP, &a, &b);
+  if (status != AD4683_OK)
+    return status;
+  /* The first falling CS edge samples both inputs. Its result clocks out
+   * on the next access, even if the preceding command requested a register. */
+  status = ad4683_transfer(AD4683_NOP, &a, &b);
   if (status == AD4683_OK) {
     sample->a = (int16_t)a;
     sample->b = (int16_t)b;
@@ -102,16 +108,27 @@ static ad4683_status_t configure_register(uint16_t address, uint16_t value) {
 }
 
 ad4683_status_t ad4683_init(void) {
-  ad4683_status_t status =
-      configure_register(AD4683_CONFIG1, AD4683_REFSEL_EXTERNAL);
-  if (status != AD4683_OK)
-    return status;
-  status = configure_register(AD4683_CONFIG2, AD4683_TWO_WIRE);
-  if (status != AD4683_OK)
-    return status;
   uint16_t alert;
-  status = read_register(AD4683_ALERT, &alert);
-  if (status == AD4683_OK && (alert & AD4683_SETUP_F))
-    return AD4683_ERROR_SETUP;
-  return status;
+  ad4683_status_t status = read_register(AD4683_ALERT, &alert);
+  if (status != AD4683_OK)
+    return status;
+  if (alert & AD4683_SETUP_F) {
+    /* SETUP_F is sticky. Only a hard reset reloads the factory configuration
+     * and reruns the self-test. ad4683_transfer already waits 2 us after CS
+     * rises, exceeding the 800 ns hard-reset recovery time (Table 3). */
+    uint16_t a, b;
+    status = ad4683_transfer(AD4683_WRITE | AD4683_CONFIG2 | AD4683_HARD_RESET,
+                             &a, &b);
+    if (status != AD4683_OK)
+      return status;
+    status = read_register(AD4683_ALERT, &alert);
+    if (status != AD4683_OK)
+      return status;
+    if (alert & AD4683_SETUP_F)
+      return AD4683_ERROR_SETUP;
+  }
+  status = configure_register(AD4683_CONFIG1, AD4683_REFSEL_EXTERNAL);
+  if (status != AD4683_OK)
+    return status;
+  return configure_register(AD4683_CONFIG2, AD4683_TWO_WIRE);
 }

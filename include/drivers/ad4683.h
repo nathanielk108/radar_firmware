@@ -21,6 +21,7 @@ typedef struct {
 } ad4683_sample_t;
 
 ad4683_status_t ad4683_init(void);
+/* Start a simultaneous conversion and clock out that pair on the next frame. */
 ad4683_status_t ad4683_read_sample(ad4683_sample_t *sample);
 
 /* Send a 16-bit command. Outputs belong to the preceding SPI transaction. */

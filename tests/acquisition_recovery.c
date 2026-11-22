@@ -95,5 +95,17 @@ int main(void) {
   SPI5->CR1 &= ~SPI_CR1_CSTART;
   assert(acquisition_burst_arm(61U) == ACQUISITION_OK);
   assert(init_calls == 5 && acquisition_active());
+
+  /* A completed count can coexist with a pending FIFO error. If the ISR has
+   * not run yet, finishing the burst must still reject the block. */
+  SPI5->CR1 &= ~SPI_CR1_CSTART;
+  SPI5->SR = SPI_SR_TXC;
+  TIM16->SR = TIM_SR_UIF;
+  LL_DMA_SetDataLength(DMA2, DMA_RX_A, 0U);
+  LL_DMA_SetDataLength(DMA2, DMA_RX_B, 0U);
+  DMA2->LISR = DMA_LISR_FEIF2;
+  acquisition_block_t block = {0};
+  assert(acquisition_burst_finish(&block) == ACQUISITION_DMA_ERROR);
+  assert(!acquisition_active() && !block.a && !block.b);
   return 0;
 }

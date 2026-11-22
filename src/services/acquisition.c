@@ -501,8 +501,16 @@ acquisition_status_t acquisition_timed_start(void) {
 }
 
 static acquisition_status_t check_capture_fault(void) {
-  if (state == ACQ_BUSY && spi_has_error())
-    capture_abort(ACQUISITION_SPI_ERROR);
+  if (state == ACQ_BUSY) {
+    /* The caller masks interrupts. A latched DMA error can precede its ISR,
+     * including at shutdown where the pending interrupt is later cleared. */
+    const uint32_t dma_errors =
+        DMA_ERROR_FLAGS(0) | DMA_ERROR_FLAGS(1) | DMA_ERROR_FLAGS(2);
+    if (DMA2->LISR & dma_errors)
+      capture_abort(ACQUISITION_DMA_ERROR);
+    else if (spi_has_error())
+      capture_abort(ACQUISITION_SPI_ERROR);
+  }
   return capture_fault;
 }
 
