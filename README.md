@@ -203,6 +203,10 @@ the setting, and 0% turns the backlight off. The setting lasts until reset.
 regulator enabled. `rails 5v` and `rails on` assert regulator enables without
 probing the RF board. `rails off` disables the panel and both regulator
 enables. The reported enable states reflect GPIO commands.
+The connector drawings label the high-voltage supply on power contact P3
+as +14 V. The firmware calls its enable `15v_en`. P2 carries the nominal
++5 V rail and P4 is ground. Use the voltages measured at the connector
+when correlating power disturbances with a capture.
 
 ## IF gain
 
@@ -227,6 +231,16 @@ below follow the ADC file format. The mixer suffixes cross over on this board.
 | --- | --- | --- | --- | --- |
 | A | J14B to IC3 | J7 | J8 to IC2 pin 8 | J9 to IC3 pin 7 |
 | B | J14A to IC5 | J11 | J10 to IC2 pin 6 | J12 to IC5 pin 7 |
+
+The Rev 1 layout specifies 50 Ω at R9 and R16, from each mixer IF node
+to the common 2.5 V bias. The later schematic and procurement BOM specify
+10 kΩ at those same locations. Verify the fitted parts on both channels
+before using mixer data-sheet conversion loss to interpret ADC counts.
+The October 4 schematic PDF also labels R13/R20 and C13/C20 as 10 kΩ and
+100 nF. The later source, layout and BOM agree on 453 Ω and 1 nF there.
+Those pairs give nominal unloaded RC corners of 159 Hz and 351 kHz,
+respectively. An equal-level IF sweep from J14 through J8 or J10 can
+resolve the difference on an assembled unit. Keep the IF bias in place.
 
 A `radar=1` status means the ADC configuration and firmware acquisition
 setup succeeded. On the powered board, check IC2 pins 5 and 7 (the two
