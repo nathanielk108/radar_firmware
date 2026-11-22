@@ -162,7 +162,8 @@ function capture = read_capture(path)
       metadata = meta;
       adc = zeros(n, 2, 0, 'int16');
     else
-      same = [required {'gain_mv', 'start_hz', 'first_sample_offset_ticks', 'timer_hz'}];
+      same = [required {'gain_mv', 'start_hz', 'first_sample_offset_ticks', ...
+        'timer_hz', 'bandwidth_hz', 'repetition_ticks', 'chirp_count'}];
       for p = 1:numel(same)
         key = same{p};
         assert(isfield(meta, key) == isfield(metadata, key), ...
@@ -327,7 +328,8 @@ function yes = compatible(a, b)
   end
   % Older CSVs omit start-frequency/timing metadata. Comparisons of those
   % files use their documented shared firmware profile, recorded in notes.
-  keys = {'start_hz', 'first_sample_offset_ticks', 'timer_hz', 'bandwidth_hz'};
+  keys = {'start_hz', 'first_sample_offset_ticks', 'timer_hz', 'bandwidth_hz', ...
+    'repetition_ticks', 'chirp_count'};
   for k = 1:numel(keys)
     key = keys{k};
     yes = yes && isfield(a.metadata, key) == isfield(b.metadata, key);
