@@ -7,6 +7,8 @@
 #define ADF4158_RAMP_EN (1UL << 31)
 #define ADF4158_POWER_DOWN (1UL << 5)
 #define ADF4158_MAX_PFD_HZ 32000000ULL
+#define ADF4158_MAX_RF_HZ 6100000000ULL
+#define ADF4158_MAX_RF_4_5_HZ 3000000000ULL
 #define ADF4158_SYNC_N_WORD (1UL << 15)
 #define ADF4158_TX_RAMP_CLK (1UL << 29)
 #define ADF4158_MUX_DIGITAL_LOCK (6UL << 27)
@@ -64,12 +66,14 @@ static uint64_t rounded_div(uint64_t a, uint64_t b) { return (a + b / 2U) / b; }
 
 static bool pll_registers(const adf4158_fixed_config_t *cfg, uint16_t clk1,
                           uint32_t *r0, uint32_t *r1, uint32_t *r2) {
-  if (cfg == 0 || cfg->reference_hz == 0U || cfg->frequency_hz < 500000000ULL ||
-      cfg->frequency_hz > 6100000000ULL || cfg->r_counter < 1U ||
+  if (cfg == 0 || cfg->reference_hz == 0U || cfg->reference_hz > 260000000U ||
+      cfg->frequency_hz < 500000000ULL || cfg->frequency_hz > ADF4158_MAX_RF_HZ ||
+      cfg->r_counter < 1U ||
       cfg->r_counter > 32U || cfg->cp_current > 15U || clk1 == 0U ||
       clk1 > 4095U ||
-      (cfg->frequency_hz > 3000000000ULL && !cfg->prescaler_8_9) ||
-      (cfg->reference_doubler && cfg->reference_hz > 30000000U)) {
+      (cfg->frequency_hz > ADF4158_MAX_RF_4_5_HZ && !cfg->prescaler_8_9) ||
+      /* Rev. I, Table 1 specifies a 16 MHz maximum with the doubler on. */
+      (cfg->reference_doubler && cfg->reference_hz > 16000000U)) {
     return false;
   }
 
@@ -152,7 +156,7 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
       (unsigned)cfg->mode > ADF4158_RAMP_SINGLE ||
       (cfg->delay_us &&
        (cfg->external_step_hz || cfg->mode != ADF4158_RAMP_SAWTOOTH)) ||
-      cfg->pll.frequency_hz > 6100000000ULL - cfg->bandwidth_hz) {
+      cfg->pll.frequency_hz > ADF4158_MAX_RF_HZ - cfg->bandwidth_hz) {
     last_status = ADF4158_STATUS_INVALID_CONFIG;
     return false;
   }
@@ -168,8 +172,7 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
     return false;
   }
 
-  uint64_t pfd_hz = ref / denominator;
-  if (pfd_hz > ADF4158_MAX_PFD_HZ) {
+  if (ref > ADF4158_MAX_PFD_HZ * denominator) {
     last_status = ADF4158_STATUS_PLL_RANGE;
     return false;
   }
@@ -183,8 +186,8 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
     chirp_ns = rounded_div(cfg->steps * 1000000000ULL, cfg->external_step_hz);
   } else {
     /* Internal ramp step period = CLK1 * CLK2 / fPFD. */
-    uint64_t ticks = rounded_div((uint64_t)cfg->chirp_us * pfd_hz,
-                                 (uint64_t)cfg->steps * 1000000ULL);
+    uint64_t ticks = rounded_div((uint64_t)cfg->chirp_us * ref,
+                                 (uint64_t)cfg->steps * denominator * 1000000ULL);
     if (ticks == 0U || ticks > 4095ULL * 4095ULL) {
       last_status = ADF4158_STATUS_RAMP_TIMING;
       return false;
@@ -200,8 +203,8 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
       last_status = ADF4158_STATUS_RAMP_TIMING;
       return false;
     }
-    step_ns = rounded_div(ticks * 1000000000ULL, pfd_hz);
-    chirp_ns = rounded_div(ticks * cfg->steps * 1000000000ULL, pfd_hz);
+    step_ns = rounded_div(ticks * denominator * 1000000000ULL, ref);
+    chirp_ns = rounded_div(ticks * cfg->steps * denominator * 1000000000ULL, ref);
   }
 
   uint32_t r0, r1, r2;
@@ -211,17 +214,43 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
     return false;
   }
 
-  // Find deviation and offset with minimum bandwidth error.
-  uint64_t desired = (uint64_t)cfg->bandwidth_hz * ADF4158_MODULUS;
+  /* Rev. I, "Waveform Deviations and Timing": INT may rise by at most 256.
+     Check the requested endpoint and also constrain the encoded ramp, which
+     rounds both its start and its individual steps to register units. */
+  uint64_t start_n = ((uint64_t)(r0 >> 3) << 13) | (r1 >> 15);
+  uint64_t max_int = (start_n >> 25) + 256U;
+  if (max_int > 4095U)
+    max_int = 4095U;
+  uint64_t max_rf =
+      cfg->pll.prescaler_8_9 ? ADF4158_MAX_RF_HZ : ADF4158_MAX_RF_4_5_HZ;
+  uint64_t end_hz = cfg->pll.frequency_hz + cfg->bandwidth_hz;
+  if (end_hz > max_rf || end_hz * denominator / ref > max_int) {
+    last_status = ADF4158_STATUS_PLL_RANGE;
+    return false;
+  }
+  uint64_t max_n = max_rf * denominator * ADF4158_MODULUS / ref;
+  uint64_t divider_limit = (max_int + 1U) * ADF4158_MODULUS - 1U;
+  if (max_n > divider_limit)
+    max_n = divider_limit;
+  if (start_n >= max_n) {
+    last_status = ADF4158_STATUS_PLL_RANGE;
+    return false;
+  }
+
+  /* Minimize bandwidth error using the exact PFD ratio. */
+  uint64_t desired = (uint64_t)cfg->bandwidth_hz * denominator * ADF4158_MODULUS;
 
   uint64_t best_err = UINT64_MAX;
   uint16_t best_dev = 0;
   uint8_t best_offset = 0;
 
   for (uint8_t offset = 0U; offset <= 15U; ++offset) {
-    uint64_t unit = (uint64_t)cfg->steps * pfd_hz * (1ULL << offset);
-
+    uint64_t n_units = (uint64_t)cfg->steps << offset;
+    uint64_t unit = n_units * ref;
     uint64_t dev = rounded_div(desired, unit);
+    uint64_t endpoint_limit = (max_n - start_n) / n_units;
+    if (dev > endpoint_limit)
+      dev = endpoint_limit;
 
     if (dev == 0U || dev > 32767U) {
       continue;
@@ -247,8 +276,8 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
   uint64_t delay_word = 0U;
 
   if (cfg->delay_us != 0U) {
-    delay_word = rounded_div((uint64_t)cfg->delay_us * pfd_hz,
-                             (uint64_t)clk1 * 1000000ULL);
+    delay_word = rounded_div((uint64_t)cfg->delay_us * ref,
+                             (uint64_t)clk1 * denominator * 1000000ULL);
 
     if (delay_word == 0U || delay_word > 4095U) {
       last_status = ADF4158_STATUS_RAMP_DELAY;
@@ -264,14 +293,14 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
     r7 |= (uint32_t)delay_word << 3;
   }
 
+  /* N SEL aligns the INT and FRAC updates for either source of ramp steps. */
   uint32_t r3 =
-      ((uint32_t)cfg->mode << 10) | ((uint32_t)cfg->pll.positive_pd << 6) | 3U;
+      ADF4158_SYNC_N_WORD | ((uint32_t)cfg->mode << 10) |
+      ((uint32_t)cfg->pll.positive_pd << 6) | 3U;
 
   uint32_t r4 = 4U;
   uint32_t r5 = ((uint32_t)best_offset << 19) | ((uint32_t)best_dev << 3) | 5U;
   if (cfg->external_step_hz) {
-    /* Align INT and FRAC loading at integer boundaries (ADF4158 N SEL). */
-    r3 |= ADF4158_SYNC_N_WORD;
     r5 |= ADF4158_TX_RAMP_CLK;
   } else {
     r4 |= (3U << 19) | ((uint32_t)clk2 << 7);
@@ -285,16 +314,18 @@ bool adf4158_program_ramp(const adf4158_ramp_config_t *cfg,
   ramp_configured = true;
 
   if (result != 0) {
-    uint64_t actual_step = (uint64_t)best_dev * (1ULL << best_offset) * pfd_hz;
+    uint64_t actual_step = (uint64_t)best_dev * (1ULL << best_offset) * ref;
+    uint64_t scale = ADF4158_MODULUS * denominator;
 
-    result->step_hz = (uint32_t)rounded_div(actual_step, ADF4158_MODULUS);
+    result->step_hz = (uint32_t)rounded_div(actual_step, scale);
 
     result->bandwidth_hz =
-        (uint32_t)rounded_div(actual_step * cfg->steps, ADF4158_MODULUS);
+        (uint32_t)rounded_div(actual_step * cfg->steps, scale);
 
     result->step_ns = step_ns;
     result->chirp_ns = chirp_ns;
-    result->delay_ns = rounded_div(delay_word * clk1 * 1000000000ULL, pfd_hz);
+    result->delay_ns =
+        rounded_div(delay_word * clk1 * denominator * 1000000000ULL, ref);
 
     result->interval_ns = result->chirp_ns + result->delay_ns;
 

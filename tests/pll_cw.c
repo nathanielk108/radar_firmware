@@ -54,6 +54,58 @@ void time_delay_us(uint32_t us) { (void)us; }
 uint32_t time_ms(void) { return now; }
 bool time_expired(uint32_t start, uint32_t dur) { return now - start >= dur; }
 
+static void check_pll_limits(void) {
+  adf4158_fixed_config_t fixed = board_adf4158_fixed;
+  fixed.r_counter = 10U;
+  fixed.reference_hz = 260000000U;
+  assert(adf4158_program_fixed(&fixed));
+  unsigned previous_writes = writes;
+  ++fixed.reference_hz;
+  assert(!adf4158_program_fixed(&fixed) && writes == previous_writes);
+  fixed.r_counter = 2U;
+  fixed.reference_doubler = true;
+  fixed.reference_hz = 16000000U;
+  assert(adf4158_program_fixed(&fixed));
+  previous_writes = writes;
+  ++fixed.reference_hz;
+  assert(!adf4158_program_fixed(&fixed) && writes == previous_writes);
+
+  adf4158_ramp_result_t result;
+  adf4158_ramp_config_t ramp = board_adf4158_ramp;
+  ramp.pll.frequency_hz = 2000000000ULL;
+  ramp.pll.r_counter = 10U; /* 1 MHz PFD. */
+  ramp.steps = 256U;
+  ramp.bandwidth_hz = 256000000U;
+  assert(adf4158_program_ramp(&ramp, &result));
+  assert(result.bandwidth_hz == 256000000U);
+  previous_writes = writes;
+  ramp.bandwidth_hz = 257000000U;
+  assert(!adf4158_program_ramp(&ramp, &result) && writes == previous_writes);
+  ramp.pll.frequency_hz = 4000000000ULL;
+  ramp.bandwidth_hz = 96000000U; /* Endpoint INT = 4096. */
+  assert(!adf4158_program_ramp(&ramp, &result) && writes == previous_writes);
+
+  ramp.pll.r_counter = 1U;
+  ramp.pll.prescaler_8_9 = false;
+  ramp.pll.frequency_hz = 2970000000ULL;
+  ramp.steps = 101U; /* Rounding the nearest step would exceed 3 GHz. */
+  ramp.bandwidth_hz = 30000000U;
+  assert(adf4158_program_ramp(&ramp, &result));
+  assert(result.bandwidth_hz <= 30000000U && result.bandwidth_hz > 29999000U);
+  previous_writes = writes;
+  ++ramp.bandwidth_hz;
+  assert(!adf4158_program_ramp(&ramp, &result) && writes == previous_writes);
+
+  ramp = board_adf4158_ramp;
+  ramp.pll.r_counter = 3U; /* PFD = 10,000,000/3 Hz. */
+  ramp.external_step_hz = 0U;
+  ramp.chirp_us = 360U;
+  ramp.bandwidth_hz = 50000000U;
+  assert(adf4158_program_ramp(&ramp, &result));
+  assert(result.bandwidth_hz == 50000000U && result.chirp_ns == 360000U);
+  assert(register_word[3] & (1U << 15)); /* Align INT and FRAC updates. */
+}
+
 int main(void) {
   assert(!firmware_pll_cw_start());
   radar_ready = true;
@@ -96,5 +148,6 @@ int main(void) {
   assert(register_word[5] & (1U << 29));
   assert(profile.step_hz == 1250000U && profile.bandwidth_hz == 150000000U);
   assert(profile.step_ns == 1250U && profile.chirp_ns == 150000U);
+  check_pll_limits();
   return 0;
 }
