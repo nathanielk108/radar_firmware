@@ -9,7 +9,11 @@ and FatFs.
    disable the RF rails while the MCU clock, SysTick, MPU and caches start.
 2. Start the shared microsecond clock on TIM5, configure the BQ25883, and
    mount a preformatted microSD card if present at boot.
-3. Try the RF board's 5 V rail, then its 15 V rail. After the rails settle,
+3. On qualified USB input, sample the USB-C current advertisement before
+   enabling the RF load. A stable 1.5 A or 3 A advertisement raises the
+   charger's verified input limit. Default or ambiguous readings keep the
+   500 mA limit. Battery-only startup skips this wait. Try the RF board's
+   5 V rail, then its 15 V rail. After the rails settle,
    put the ADF4158 in software power-down. Configure the AD4683 for two-wire
    output with its external 3.3 V reference, then initialize its timer and DMA.
    Set the VGA DAC to 2.5 V on success. If ADC initialization fails, turn off
@@ -34,9 +38,10 @@ The `c` single-chirp shortcut works without Enter.
 | Command | Behavior |
 | --- | --- |
 | `status`, `power`, `imu [1\|2]` | Read subsystem, USB-C/charger, and motion diagnostics. |
-| `power adc` | Read the latest BQ25883 ADC snapshot, including VBUS, VBAT, VSYS, IBUS, ICHG, thermistor ratio, die temperature, and sample age. |
+| `power adc` | Read the latest BQ25883 supply snapshot. `iindpm=1` means input current limiting, `vindpm=1` means input voltage limiting, and `thermal=1` means thermal regulation at the sample time. |
 | `rails [5v\|on\|off]` | Read regulator enable states, enable just 5 V or both regulators for bench testing, or shut down both and disable the LCD and RF services. |
 | `rf on`, `rf off`, `g [mV]` | Probe or disable the RF board and configure IF gain. |
+| `pll cw`, `pll off` | Program 5.800 GHz for a 10-second bench measurement and end it early. |
 | `c` | Send one chirp as USB CSV. Also queue the raw capture if SD is mounted. |
 | `save [chirps [interval_us]]` | Save one complete capture to SD. Train limits are 2–64 chirps at intervals of 500–10000 µs. The default interval is 1000 µs. |
 | `run <tag> <captures> [chirps [interval_us [gap_ms]]]` | Record a named sequence of FMCW captures to SD. Use `run status` to check progress and `run stop` to stop. |
@@ -142,11 +147,19 @@ within each train still comes from the radar hardware timers. Closing the port
 stops the USB run, and the collector keeps each complete capture it verified.
 The `c` shortcut provides human-readable CSV for a single chirp.
 
-If the firmware ends a USB run with `capture_error`, the Python collector
-prints the reported acquisition error and saves it in `capture_error.txt`
-beside the manifest. If an older firmware or field collector shows only
-`capture_error`, send `run status` in the USB console before starting
-another run or resetting the board. The `capture=` field identifies the error.
+Both the Python collector and the Windows PowerShell field collector save
+firmware acquisition errors in `capture_error.txt` beside the manifest and
+print the reason. With older firmware they request `run status` on the same
+connection after a `capture_error` footer. If that query fails, send
+`run status` from the USB console before another run or a reset.
+
+For a kit already extracted from `Radar_COM5_Three_Hour_Field_Manual_Feet.pdf`,
+update its USB collector from the repository root. This puts the updated
+script where the manual's field cards and diagnostic commands load it.
+
+```powershell
+Copy-Item -LiteralPath .\scripts\field_campaign\Capture-RadarUsbNative.ps1 -Destination .\Radar_COM5_3Hour_Feet\scripts\field_campaign\Capture-RadarUsbNative.ps1
+```
 
 ## USB-C charging
 
@@ -193,7 +206,7 @@ enables. The reported enable states reflect GPIO commands.
 
 ## IF gain
 
-PA4 (DAC1 channel 1) drives both AD8337 gain inputs. Send `g 2500` followed
+PA4 (DAC1 channel 1) sets the nominal IF gain voltage. Send `g 2500` followed
 by Enter over USB CDC to set the nominal DAC output in millivolts, or send
 `g` followed by Enter to read the current setting. The buffered DAC accepts
 200 to 3100 mV with the board's nominal 3.3 V reference. Adjust gain between
@@ -202,6 +215,45 @@ captures. Each capture records the setting as `gain_mv` in its CSV metadata.
 The AD8337 gain is set relative to its VCOM pin. With VCOM at 2.5 V, a
 1900 to 3100 mV DAC sweep covers the most linear part of the gain curve.
 [AD8337 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8337.pdf)
+
+### Rev 1 RF board checks for weak or missing returns
+
+The Rev 1 RF Gerbers show series headers in the IF, gain and bias paths.
+With power off and external test sources disconnected, check continuity
+across the listed headers in the assembled configuration. Channel letters
+below follow the ADC file format. The mixer suffixes cross over on this board.
+
+| Captured channel | Mixer IF to VGA | VGA output to ADC driver | Driver to ADC positive input | VGA gain control |
+| --- | --- | --- | --- | --- |
+| A | J14B to IC3 | J7 | J8 to IC2 pin 8 | J9 to IC3 pin 7 |
+| B | J14A to IC5 | J11 | J10 to IC2 pin 6 | J12 to IC5 pin 7 |
+
+A `radar=1` status means the ADC configuration and firmware acquisition
+setup succeeded. On the powered board, check IC2 pins 5 and 7 (the two
+negative inputs) against the measured REFIO voltage on pin 11. Both use the
+J5 bias link and must sit within 75 mV of half of REFIO. At REFIO = 3.30 V
+that is 1.575 to 1.725 V. [AD4683 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ad4682-ad4683.pdf)
+
+To test the ADC independently of the RF chain, power down and open J8 to
+isolate channel A from its driver. With the board powered again and J5 bias
+verified, feed a 16.27 kHz sine into the ADC side of J8, referenced to board
+ground. Set its midpoint to the measured ADC bias and use a scope to verify
+50 mV peak-to-peak at the ADC pin. With a 3.30 V reference this corresponds
+to about 990 ADC codes peak-to-peak. A capture should show this tone on A at
+an apparent 8 ft with the default chirp profile. Repeat separately at J10
+for B. Power down before restoring the shunts for a reflector measurement.
+
+Send `g 2100`, then `g 2900`, and measure IC3 and IC5 pin 7 at each
+setting. Both should move from about 2.1 V to 2.9 V. The firmware reads
+back its DAC code. The two gain inputs have separate contacts on J2 and
+separate links J9 and J12. Also check their shared VCOM bias on pin 2
+through J6. Restore the field setting with `g 2500`.
+
+On this RF revision, pin 5 of IC6A/B and IC8A/B (QPL9504) connects to the
+ground plane. Pin 5 enables the amplifier at 0 to 0.63 V and shuts it down
+at 1.17 V or higher. If an amplifier shows loss when powered, check its
+pin-5 voltage, drain supply and bias current at the board.
+[QPL9504 datasheet, page 2](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6296/QPL9504TR7.pdf)
 
 ## Single chirp range check
 
@@ -224,6 +276,31 @@ Run `python scripts/plot_chirp_spectrum.py` to plot channel B from the three
 outdoor captures together. The script uses NumPy and Matplotlib. Pass CSV paths
 to compare other captures, and use `--output spectrum.png` to save the plot.
 
+For a CSV log containing several single-chirp shots, add `--shot 2` to either
+Python tool to select the second shot. To compare entire binary runs, install
+NumPy and pass the measured reflector distance and the two raw RDR1 manifests.
+This example uses the archived 15 ft target and the initial empty run.
+
+```powershell
+python scripts/compare_radar_runs.py --empty data/nathaniel/R0000002.CSV --target data/nathaniel/R0000006.CSV --range-ft 15
+```
+
+For a fresh 8 ft check on Windows, run the following from the repository root.
+The script identifies the connected radar COM port and prompts for empty,
+reflector, then empty. It saves three raw runs in a new folder under `data` and
+compares both backgrounds when Python with NumPy is available.
+
+```powershell
+.\scripts\field_campaign\Test-RadarAt8Ft.ps1
+```
+
+The comparison uses the recorded waveform and samples from both receivers.
+It reports the median chirp power at the exact predicted beat, its change
+relative to empty, and the strongest non-DC FFT bin in each scene. Quiet chirps
+are included. An interrupted manifest contributes its indexed captures and the
+output identifies the short run. For this data set, repeat with the ending
+empty run `data/nathaniel/R0000009.CSV` to check for background drift.
+
 The ADF4158 uses TXDATA as its external step clock (R5.DB29), selects single
 ramp mode, and holds the terminal frequency through the ADC drain frame.
 Firmware allows 20 ms for initial PLL settling. TIM2_CH1 on PA0 then generates
@@ -244,6 +321,24 @@ a beat near 133 kHz, below the 200 kHz Nyquist limit. Scope TXDATA, PF6 and
 SCLK together to measure the DMA start delay and ADC framing. Measure PLL
 settling and RF tracking to establish the effective slope and sampled
 bandwidth before interpreting a target measurement.
+
+### Isolate the PLL and mixer on the bench
+
+With the RF board ready, send `pll cw` over the USB console. Measure the
+carrier with an RF analyzer at an appropriately attenuated TX output. The
+fixed profile also puts digital lock detect on IC10 pin 17, routed to J19.
+Use a high-impedance probe on the PLL side of J19. The MCU has no lock feedback.
+The check restores PLL software standby after 10 seconds, on `pll off`, or
+when the console disconnects. RF and ADC readiness are preserved.
+During a chirp, probe the J20 VCO tuning node with a high-impedance probe
+and trigger from TXDATA. Leave J20 unmated so its normal switch contact
+continues to connect the loop filter to the VCO.
+
+To check the mixer with an oscilloscope, apply a weak RF signal 25 kHz above
+the **measured** CW carrier to one RX antenna input at a time. A 25 kHz IF
+should appear on the mixer side of J14A for J4, or J14B for J3. Compare the
+two sides of the corresponding J14 header and the downstream IF chain. CW
+tests the carrier and mixer. The chirp measurement above tests sweep timing.
 
 ## Offline MATLAB processing
 

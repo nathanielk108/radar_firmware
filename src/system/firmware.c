@@ -1,5 +1,6 @@
 #include "system/firmware.h"
 
+#include "app/radar_run.h"
 #include "board/board_display.h"
 #include "board/board_freq.h"
 #include "board/board_gain.h"
@@ -23,13 +24,18 @@
 
 static bool radar_ready;
 static bool usb_ready;
+static bool pll_cw_active;
+static uint32_t pll_cw_started_ms;
+
+#define PLL_CW_WINDOW_MS 10000U
 
 _Static_assert(FIRMWARE_GAIN_MIN_MV == BOARD_GAIN_MIN_MV &&
                    FIRMWARE_GAIN_MAX_MV == BOARD_GAIN_MAX_MV,
                "Public gain limits must match board limits");
 
 static bool capture_active(void) {
-  return chirp_capture_active() || acquisition_active();
+  return chirp_pll_owned() || acquisition_active() ||
+         radar_run_status().state == RADAR_RUN_RUNNING;
 }
 
 static bool init_mcu(void) {
@@ -87,6 +93,7 @@ bool firmware_rf_enable(bool enable) {
       return true;
     }
   } else {
+    pll_cw_active = false;
     (void)acquisition_deinit();
     adf4158_power_down();
     board_gain_disable();
@@ -96,6 +103,24 @@ bool firmware_rf_enable(bool enable) {
   LOG_INFO("RF stopped; 5v_en=%u 15v_en=%u",
            (unsigned)board_power_5v_enabled(), (unsigned)board_power_15v_enabled());
   return !enable;
+}
+
+bool firmware_pll_cw_active(void) { return pll_cw_active; }
+
+bool firmware_pll_cw_start(void) {
+  if (!radar_ready || pll_cw_active || capture_active() ||
+      !usb_console_connected() || !adf4158_program_fixed(&board_adf4158_fixed))
+    return false;
+  pll_cw_started_ms = time_ms();
+  pll_cw_active = true;
+  return true;
+}
+
+void firmware_pll_cw_stop(void) {
+  if (pll_cw_active) {
+    adf4158_power_down();
+    pll_cw_active = false;
+  }
 }
 
 bool firmware_rails_set(firmware_rail_mode_t mode) {
@@ -140,6 +165,7 @@ bool firmware_init(void) {
 
   board_freq_init();
   board_spi_adc_init();
+  usb_charge_qualify_startup_source();
   (void)firmware_rf_enable(true);
   /* Start the IMU streams after the blocking SD and rail setup. */
   motion_init();
@@ -151,6 +177,9 @@ void firmware_poll(void) {
   debug_swo_poll();
   if (usb_ready)
     usb_task();
+  if (pll_cw_active && (!usb_console_connected() ||
+                        time_expired(pll_cw_started_ms, PLL_CW_WINDOW_MS)))
+    firmware_pll_cw_stop();
   usb_charge_task();
   storage_poll();
 }

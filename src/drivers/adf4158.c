@@ -9,6 +9,7 @@
 #define ADF4158_MAX_PFD_HZ 32000000ULL
 #define ADF4158_SYNC_N_WORD (1UL << 15)
 #define ADF4158_TX_RAMP_CLK (1UL << 29)
+#define ADF4158_MUX_DIGITAL_LOCK (6UL << 27)
 
 static adf4158_status_t last_status = ADF4158_STATUS_OK;
 static uint32_t saved_r0;
@@ -135,7 +136,8 @@ bool adf4158_program_fixed(const adf4158_fixed_config_t *cfg) {
 
   uint32_t r3 = ((uint32_t)cfg->positive_pd << 6) | 3U;
 
-  program_registers(r0, r1, r2, r3, 4U, 5U, 6U, 7U);
+  /* The Rev 1 RF board routes MUXOUT to J19 for external CW lock checks. */
+  program_registers(r0 | ADF4158_MUX_DIGITAL_LOCK, r1, r2, r3, 4U, 5U, 6U, 7U);
   ramp_configured = false;
   last_status = ADF4158_STATUS_OK;
   return true;

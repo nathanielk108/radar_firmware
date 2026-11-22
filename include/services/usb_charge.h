@@ -22,6 +22,9 @@ typedef struct {
 } usb_charge_status_t;
 
 void usb_charge_init(void);
+/* At boot, while charging is inhibited, qualify an attached USB source
+ * before applying the RF load. Returns immediately on battery power. */
+void usb_charge_qualify_startup_source(void);
 void usb_charge_task(void);
 usb_charge_status_t usb_charge_status(void);
 /* Returns the last completed charger ADC conversion while VBUS is present. */

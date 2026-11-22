@@ -4,6 +4,7 @@
 #include "board/board_gain.h"
 #include "board/board_timer.h"
 #include "platform/time.h"
+#include "system/firmware.h"
 #include "stm32h7xx.h"
 
 #define CHIRP_MIN_BANDWIDTH_HZ 150000000U
@@ -27,13 +28,15 @@ static bool run_pll_held;
 static adf4158_ramp_result_t programmed_ramp;
 
 void chirp_capture_release_run(void) {
-  if (run_pll_held) {
+  if (run_pll_held && phase == CHIRP_IDLE) {
     adf4158_power_down();
     run_pll_held = false;
   }
 }
 
 bool chirp_capture_active(void) { return phase != CHIRP_IDLE; }
+
+bool chirp_pll_owned(void) { return chirp_capture_active() || run_pll_held; }
 
 static acquisition_status_t finish(acquisition_status_t status) {
   if (!board_timer_chirp_stop())
@@ -58,7 +61,7 @@ static acquisition_status_t finish(acquisition_status_t status) {
 
 static acquisition_status_t start(uint16_t count, uint32_t repetition_us,
                                   bool for_run) {
-  if (chirp_capture_active() || acquisition_active() ||
+  if (firmware_pll_cw_active() || chirp_capture_active() || acquisition_active() ||
       (run_pll_held && !for_run))
     return ACQUISITION_BUSY;
 

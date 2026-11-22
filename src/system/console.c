@@ -46,7 +46,8 @@ static void reply(const char *format, ...) {
 }
 
 static bool capture_active(void) {
-  return waiting_for_capture || chirp_capture_active() || acquisition_active() ||
+  return waiting_for_capture || firmware_pll_cw_active() ||
+         chirp_capture_active() || acquisition_active() ||
          radar_run_status().state == RADAR_RUN_RUNNING;
 }
 
@@ -165,11 +166,14 @@ static void power_adc_command(void) {
   }
   reply("BQ25883 ADC age_ms=%lu vbus_mv=%u vbat_mv=%u vsys_mv=%u "
         "ibus_ma=%d ichg_ma=%u ts_permille=%d tdie_mc=%ld "
-        "charge_state=%u ts_status=%u fault=0x%02X",
+        "charge_state=%u ts_status=%u fault=0x%02X "
+        "iindpm=%u vindpm=%u thermal=%u",
         (unsigned long)age_ms, (unsigned)adc.vbus_mv, (unsigned)adc.vbat_mv,
         (unsigned)adc.vsys_mv, (int)adc.ibus_ma, (unsigned)adc.ichg_ma,
         (int)adc.ts_permille, (long)adc.tdie_half_c * 500L,
-        (unsigned)adc.charge_state, (unsigned)adc.ts_status, (unsigned)adc.fault);
+        (unsigned)adc.charge_state, (unsigned)adc.ts_status, (unsigned)adc.fault,
+        (unsigned)adc.input_current_limited, (unsigned)adc.input_voltage_limited,
+        (unsigned)adc.thermal_regulation);
 }
 
 static void motion_command(motion_sensor_t sensor, const char *name) {
@@ -450,7 +454,7 @@ static void dispatch(char *command) {
   char *extra = strtok(NULL, " \t");
   if (!strcmp(name, "help") && !arg) {
     reply("status | power [adc] | rails [5v|on|off] | imu [1|2] | "
-          "rf on|off | g [mV] | c | "
+          "rf on|off | pll cw|off | g [mV] | c | "
           "save [chirps [interval_us]] | sd mount|eject|test | "
           "test adc|stream|dsp|lcd | lcd off | bl [0-100] | echo <text>");
     reply("run <tag> <captures> [chirps [interval_us [gap_ms]]] | run status | run stop");
@@ -482,12 +486,24 @@ static void dispatch(char *command) {
     rails_command(NULL);
     return;
   }
+  if (firmware_pll_cw_active() && !extra && arg && !strcmp(arg, "off") &&
+      (!strcmp(name, "pll") || !strcmp(name, "rf") || !strcmp(name, "rails")))
+    firmware_pll_cw_stop();
   if (capture_active()) {
     reply("RADAR busy");
     return;
   }
   if (!strcmp(name, "rails") && !extra) {
     rails_command(arg);
+  } else if (!strcmp(name, "pll") && arg && !extra) {
+    if (!strcmp(arg, "off"))
+      reply("PLL CW off");
+    else if (strcmp(arg, "cw"))
+      reply("pll cw|off");
+    else if (firmware_pll_cw_start())
+      reply("PLL programmed for 5800 MHz CW for 10 s; check J19 lock and RF output");
+    else
+      reply("PLL CW unavailable; attach RF board and use rf on");
   } else if (!strcmp(name, "bl") && !extra) {
     brightness_command(arg);
   } else if (!strcmp(name, "g") && !extra) {

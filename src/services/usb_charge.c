@@ -248,7 +248,7 @@ static bool sample_battery(uint32_t now, bool request_charge) {
   return false;
 }
 
-void usb_charge_task(void) {
+static void poll_charger(bool service_battery) {
   if (!bus_ready)
     return;
 
@@ -319,9 +319,9 @@ void usb_charge_task(void) {
   if (charging_enabled && !request_charge)
     board_battery_charge_inhibit(true);
   bool probed = false;
-  if (present)
+  if (present && service_battery)
     probed = sample_battery(now, request_charge);
-  else if (vbus_changed || load_enabled) {
+  else if (!present && (vbus_changed || load_enabled)) {
     board_battery_charge_inhibit(true);
     (void)clear_battery_load();
   }
@@ -353,6 +353,25 @@ void usb_charge_task(void) {
   LOG_INFO("BQ25883: input limit %u mA, charging %s", (unsigned)input_ma,
            enable ? "enabled" : "inhibited");
 }
+
+void usb_charge_qualify_startup_source(void) {
+  if (!charger_ready || !monitor_ready)
+    return;
+
+  /* On a USB-powered board the RF load can exceed the charger's initial
+   * 500 mA setting. Give the normal CC policy one attach interval before
+   * starting that load. Battery probing and charge enable start in poll. */
+  uint32_t start = time_ms();
+  while (board_battery_power_good() &&
+         !time_expired(start, CC_ATTACH_MS + 2U * CC_POLL_MS)) {
+    poll_charger(false);
+    if (source_ma || write_failed)
+      break;
+    time_delay_ms(CC_POLL_MS);
+  }
+}
+
+void usb_charge_task(void) { poll_charger(true); }
 
 usb_charge_status_t usb_charge_status(void) {
   return (usb_charge_status_t){.ready = charger_ready && monitor_ready,

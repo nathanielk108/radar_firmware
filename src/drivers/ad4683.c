@@ -6,6 +6,8 @@
 #define AD4683_NOP 0x0000U
 #define AD4683_CONFIG1 0x1000U
 #define AD4683_CONFIG2 0x2000U
+#define AD4683_ALERT 0x3000U
+#define AD4683_SETUP_F (1U << 8)
 #define AD4683_WRITE 0x8000U
 #define AD4683_REGISTER_DATA 0x0FFFU
 #define AD4683_REFSEL_EXTERNAL 0x0002U
@@ -44,6 +46,8 @@ const char *ad4683_status_name(ad4683_status_t status) {
     return "SPI error";
   case AD4683_ERROR_CONFIG:
     return "configuration readback mismatch";
+  case AD4683_ERROR_SETUP:
+    return "ADC power-on setup self-test failed (SETUP_F)";
   default:
     return "unknown";
   }
@@ -74,17 +78,25 @@ ad4683_status_t ad4683_read_sample(ad4683_sample_t *sample) {
   return status;
 }
 
+static ad4683_status_t read_register(uint16_t address, uint16_t *value) {
+  uint16_t a, b;
+  ad4683_status_t status = ad4683_transfer(address, &a, &b);
+  if (status != AD4683_OK)
+    return status;
+  status = ad4683_transfer(AD4683_NOP, &a, &b);
+  if (status == AD4683_OK)
+    *value = a & AD4683_REGISTER_DATA;
+  return status;
+}
+
 static ad4683_status_t configure_register(uint16_t address, uint16_t value) {
   uint16_t a, b;
   ad4683_status_t status =
       ad4683_transfer(AD4683_WRITE | address | value, &a, &b);
   if (status != AD4683_OK)
     return status;
-  status = ad4683_transfer(address, &a, &b);
-  if (status != AD4683_OK)
-    return status;
-  status = ad4683_transfer(AD4683_NOP, &a, &b);
-  if (status == AD4683_OK && (a & AD4683_REGISTER_DATA) != value)
+  status = read_register(address, &a);
+  if (status == AD4683_OK && a != value)
     return AD4683_ERROR_CONFIG;
   return status;
 }
@@ -94,5 +106,12 @@ ad4683_status_t ad4683_init(void) {
       configure_register(AD4683_CONFIG1, AD4683_REFSEL_EXTERNAL);
   if (status != AD4683_OK)
     return status;
-  return configure_register(AD4683_CONFIG2, AD4683_TWO_WIRE);
+  status = configure_register(AD4683_CONFIG2, AD4683_TWO_WIRE);
+  if (status != AD4683_OK)
+    return status;
+  uint16_t alert;
+  status = read_register(AD4683_ALERT, &alert);
+  if (status == AD4683_OK && (alert & AD4683_SETUP_F))
+    return AD4683_ERROR_SETUP;
+  return status;
 }

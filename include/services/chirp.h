@@ -25,6 +25,8 @@ typedef struct {
  * after programming the PLL. Poll services its settle and acquisition phases.
  * ACQUISITION_BUSY means still in progress. Each result is returned once. */
 bool chirp_capture_active(void);
+/* Includes the interval between captures while a run holds the PLL. */
+bool chirp_pll_owned(void);
 acquisition_status_t chirp_capture_start(void);
 acquisition_status_t chirp_capture_train_start(uint16_t chirp_count,
                                               uint32_t repetition_us);

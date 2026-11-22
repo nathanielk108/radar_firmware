@@ -10,6 +10,7 @@ typedef enum {
   AD4683_ERROR_MODE_FAULT,
   AD4683_ERROR_SPI,
   AD4683_ERROR_CONFIG,
+  AD4683_ERROR_SETUP,
 } ad4683_status_t;
 
 const char *ad4683_status_name(ad4683_status_t status);

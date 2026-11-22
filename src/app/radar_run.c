@@ -57,8 +57,8 @@ static bool valid_config(const radar_run_config_t *config) {
 }
 
 radar_run_start_result_t radar_run_start(const radar_run_config_t *config) {
-  if (status.state == RADAR_RUN_RUNNING || chirp_capture_active() ||
-      acquisition_active())
+  if (status.state == RADAR_RUN_RUNNING || firmware_pll_cw_active() ||
+      chirp_pll_owned() || acquisition_active())
     return RADAR_RUN_START_BUSY;
   if (!valid_config(config))
     return RADAR_RUN_START_INVALID;

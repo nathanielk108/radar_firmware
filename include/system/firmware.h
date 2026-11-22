@@ -30,6 +30,10 @@ firmware_status_t firmware_status(void);
 
 /* Foreground only. RF power and gain changes require idle acquisition. */
 bool firmware_rf_enable(bool enable);
+/* Ten-second fixed-frequency bench check. Ending it restores PLL standby. */
+bool firmware_pll_cw_start(void);
+bool firmware_pll_cw_active(void);
+void firmware_pll_cw_stop(void);
 /* Manually sequence regulator enables without probing the RF board. */
 bool firmware_rails_set(firmware_rail_mode_t mode);
 bool firmware_gain_set(uint16_t millivolts);

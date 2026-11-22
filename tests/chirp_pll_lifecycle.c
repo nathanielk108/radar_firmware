@@ -22,7 +22,9 @@ const adf4158_ramp_config_t board_adf4158_ramp = {
 };
 static uint32_t now_ms;
 static unsigned programs, ramp_starts, ramp_stops, power_downs, timer_starts;
-static bool pll_powered, adc_armed, timer_error;
+static bool pll_powered, adc_armed, timer_error, cw_active;
+
+bool firmware_pll_cw_active(void) { return cw_active; }
 
 uint32_t time_ms(void) { return now_ms; }
 uint32_t time_us(void) { return now_ms * 1000U; }
@@ -76,13 +78,22 @@ acquisition_status_t acquisition_burst_finish(acquisition_block_t *block) {
 
 int main(void) {
   chirp_capture_t result;
+  cw_active = true;
+  assert(chirp_capture_run_next(64, 781) == ACQUISITION_BUSY);
+  assert(chirp_capture_train_start(64, 781) == ACQUISITION_BUSY);
+  assert(chirp_capture_start() == ACQUISITION_BUSY);
+  assert(!adc_armed && !chirp_pll_owned() && programs == 0);
+  cw_active = false;
   assert(chirp_capture_run_next(64, 781) == ACQUISITION_OK);
+  chirp_capture_release_run();
+  assert(pll_powered && adc_armed && chirp_pll_owned());
   now_ms = 19;
   assert(chirp_capture_poll(&result) == ACQUISITION_BUSY && timer_starts == 0);
   now_ms = 20;
   assert(chirp_capture_poll(&result) == ACQUISITION_BUSY && timer_starts == 1);
   assert(chirp_capture_poll(&result) == ACQUISITION_OK);
   assert(pll_powered && programs == 1 && ramp_stops == 1 && power_downs == 0);
+  assert(!chirp_capture_active() && chirp_pll_owned());
   assert(chirp_capture_start() == ACQUISITION_BUSY);
 
   /* The saved-to-disk interval has already covered the base-frequency dwell. */
@@ -94,7 +105,7 @@ int main(void) {
   assert(result.samples.count == 61 && result.step_hz == 1250000U);
   chirp_capture_release_run();
   chirp_capture_release_run();
-  assert(!pll_powered && power_downs == 1);
+  assert(!pll_powered && !chirp_pll_owned() && power_downs == 1);
 
   assert(chirp_capture_run_next(64, 781) == ACQUISITION_OK);
   assert(chirp_capture_cancel() == ACQUISITION_OK);
