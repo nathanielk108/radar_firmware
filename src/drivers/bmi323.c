@@ -18,6 +18,9 @@
 #define BMI323_INT1_ACTIVE_HIGH (1U << 0)
 #define BMI323_INT1_OUTPUT_ENABLE (1U << 2)
 #define BMI323_GYR_DRDY_ON_INT1 (1U << 8)
+#define BMI323_READ_BIT 0x80U
+#define BMI323_READ_IDLE_US 2U
+#define BMI323_SETUP_WRITE_IDLE_US 450U
 
 static uint16_t pending_data;
 
@@ -66,7 +69,10 @@ static bmi323_status_t transfer(const uint8_t *tx, uint8_t *rx,
   LL_GPIO_ResetOutputPin(IMU2_CS_PORT, 1UL << IMU2_CS_PIN);
   spi_status_t status = spi_transfer(&imu2_spi_config, tx, rx, count, 2U);
   LL_GPIO_SetOutputPin(IMU2_CS_PORT, 1UL << IMU2_CS_PIN);
-  time_delay_us(2U);
+  /* Setup writes start with both sensors suspended. Bosch specifies a
+   * longer write-to-next-access interval in that mode (BMI323 §7.3). */
+  time_delay_us((tx[0] & BMI323_READ_BIT) ? BMI323_READ_IDLE_US
+                                          : BMI323_SETUP_WRITE_IDLE_US);
   return map_spi_status(status);
 }
 
@@ -76,7 +82,7 @@ static uint16_t read_word(const uint8_t *bytes) {
 
 static bmi323_status_t read_reg(uint8_t reg, uint16_t *value) {
   /* Address, dummy byte, little-endian 16-bit register value. */
-  const uint8_t tx[] = {0x80U | reg, 0U, 0U, 0U};
+  const uint8_t tx[] = {BMI323_READ_BIT | reg, 0U, 0U, 0U};
   uint8_t rx[sizeof(tx)];
   bmi323_status_t status = transfer(tx, rx, sizeof(tx));
   if (status == BMI323_OK)
@@ -143,7 +149,7 @@ bmi323_status_t bmi323_read_sample(int16_t accel[3], int16_t gyro[3]) {
     return BMI323_NO_NEW_SAMPLE;
 
   /* Address and dummy byte followed by six auto-incremented 16-bit words. */
-  const uint8_t tx[14] = {0x80U | BMI323_ACC_DATA_X};
+  const uint8_t tx[14] = {BMI323_READ_BIT | BMI323_ACC_DATA_X};
   uint8_t rx[sizeof(tx)];
   status = transfer(tx, rx, sizeof(tx));
   if (status != BMI323_OK)
