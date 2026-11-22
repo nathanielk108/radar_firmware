@@ -64,7 +64,20 @@ def save_capture(payload, run, directory, index):
   return name, header.sequence
 
 
-def collect(lines, args):
+def query_capture_error(port, saved, requested):
+  """Read the acquisition error from firmware that only includes it in run status."""
+  prefix = f"USB run capture_error {saved}/{requested} queued capture="
+  try:
+    port.write(b"run status\r")
+    for line in receive_lines(port, 1.5):
+      if line.startswith(prefix) and line[len(prefix):].strip():
+        return "USB capture error: " + line[len(prefix):].strip()
+  except (OSError, ValueError):
+    pass  # The verified footer remains authoritative if the board disconnects.
+  return None
+
+
+def collect(lines, args, port=None):
   completed = 0
   frame = None
   manifest = None
@@ -94,11 +107,14 @@ def collect(lines, args):
         frame = bytearray()
       elif line.startswith("# data="):
         match = DATA.fullmatch(line)
-        if frame is None or match is None:
-          raise ValueError("unexpected USB capture data")
-        frame.extend(bytes.fromhex(match[1]))
-        if len(frame) > size:
-          raise ValueError(f"capture {index} exceeds its declared size")
+        if frame is None:
+          raise ValueError(f"USB data arrived without a capture header after {completed} verified captures")
+        if match is None or len(match[1]) % 2:
+          raise ValueError(f"capture {index}: malformed USB hex data line")
+        chunk = bytes.fromhex(match[1])
+        if len(frame) + len(chunk) > size:
+          raise ValueError(f"capture {index} declared {size} bytes; received {len(frame)} bytes followed by {len(chunk)} more")
+        frame.extend(chunk)
         if len(frame) == size:
           name, sequence = save_capture(frame, run, args.output, index)
           manifest.write(f"{index},{name},{sequence},{timestamp}\n")
@@ -114,8 +130,13 @@ def collect(lines, args):
                                        (frame is not None or completed != run.requested)):
           raise ValueError(f"USB run footer disagrees with {completed} verified captures")
         manifest.write(f"{line}\n")
-        if status == "capture_error" and capture_error:
-          (args.output / "capture_error.txt").write_text(capture_error + "\n", encoding="utf-8")
+        if status == "capture_error":
+          if not capture_error and port is not None:
+            capture_error = query_capture_error(port, completed, run.requested)
+            if capture_error:
+              print(capture_error, file=sys.stderr)
+          if capture_error:
+            (args.output / "capture_error.txt").write_text(capture_error + "\n", encoding="utf-8")
         return status, completed
       elif line:
         print(line, file=sys.stderr)
@@ -166,7 +187,7 @@ def main():
       port.write(command.encode("ascii"))
       try:
         timeout = max(args.timeout, args.gap_ms / 1000 + 2)
-        status, count = collect(receive_lines(port, timeout), args)
+        status, count = collect(receive_lines(port, timeout), args, port)
       except KeyboardInterrupt:
         port.write(b"run stop\r")
         raise

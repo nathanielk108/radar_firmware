@@ -207,7 +207,7 @@ add_custom_command(
 
 set(PROGRAMMER "openocd")
 set(INTERFACE_CONFIG "interface/stlink.cfg")
-set(TARGET_CONFIG "target/stm32h7x.cfg")
+set(TARGET_CONFIG "target/stm32h7x_dual_bank.cfg")
 
 add_custom_target(
   flash
@@ -221,8 +221,7 @@ add_custom_command(
     -f ${INTERFACE_CONFIG}
     -f ${TARGET_CONFIG}
     -c "adapter speed 1000"
-    -c "transport select swd"
-    -c "program $<TARGET_FILE:radar_firmware> verify reset exit"
+    -c "program {$<TARGET_FILE:radar_firmware>} verify reset exit"
   COMMENT "Program Target with OpenOCD"
   VERBATIM
 )

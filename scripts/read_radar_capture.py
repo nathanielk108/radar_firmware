@@ -158,15 +158,7 @@ def read_manifest(raw):
   return RunManifest(entries, gain, chirps, interval_us, requested, status)
 
 
-def export_manifest(manifest, output, chirp):
-  raw = manifest.read_bytes()
-  run = read_manifest(raw)
-  if chirp is not None and not 0 <= chirp < run.chirps:
-    raise ValueError(f"--chirp must be in the range 0 to {run.chirps - 1}")
-  if run.status != "complete":
-    print(f"{manifest.name}: {run.status}, "
-          f"{len(run.entries)} of {run.requested} captures indexed", file=sys.stderr)
-  captures = []
+def indexed_captures(manifest, run):
   for name, sequence in run.entries.items():
     path = manifest.with_name(name)
     try:
@@ -178,7 +170,18 @@ def export_manifest(manifest, output, chirp):
         raise ValueError("header disagrees with characterization manifest")
     except (OSError, ValueError) as error:
       raise ValueError(f"{path}: {error}") from error
-    captures.append((path, header))
+    yield path, header
+
+
+def export_manifest(manifest, output, chirp):
+  raw = manifest.read_bytes()
+  run = read_manifest(raw)
+  if chirp is not None and not 0 <= chirp < run.chirps:
+    raise ValueError(f"--chirp must be in the range 0 to {run.chirps - 1}")
+  if run.status != "complete":
+    print(f"{manifest.name}: {run.status}, "
+          f"{len(run.entries)} of {run.requested} captures indexed", file=sys.stderr)
+  captures = list(indexed_captures(manifest, run))
 
   # Preflight all indexed files before creating a new export directory.
   output.mkdir()

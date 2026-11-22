@@ -8,8 +8,8 @@ from chirp_range import ADC_FULL_SCALE, read_capture
 
 
 OUTDOOR_CAPTURES = {
-    "single_chirp_outside.csv": "Outside 1 (~10 m)",
-    "single_chirp_outside2.csv": "Outside 2 (~15 m)",
+    "single_chirp_outside.csv": "Outside 1",
+    "single_chirp_outside2.csv": "Outside 2",
     "single_chirp_outside3.csv": "Outside 3 (pointed up)",
 }
 DISPLAY_FLOOR_DBFS = -120
@@ -36,6 +36,7 @@ def main():
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("csv", nargs="*", type=Path,
                       help="capture CSVs, defaulting to the three outdoor tests")
+  parser.add_argument("--shot", type=int, help="one-based shot number in each multi-shot log")
   parser.add_argument("--channel", choices=("a", "b"), default="b")
   parser.add_argument("-o", "--output", type=Path,
                       help="save to a file instead of opening a plot window")
@@ -58,7 +59,7 @@ def main():
   for index, path in enumerate(captures):
     try:
       with path.open(encoding="utf-8-sig") as lines:
-        sample_rate, _, channels = read_capture(lines)
+        sample_rate, _, channels = read_capture(lines, args.shot)
     except (KeyError, OSError, ValueError) as error:
       parser.error(f"{path}: {error}")
     frequency, level = spectrum(channels[channel_index], sample_rate)
