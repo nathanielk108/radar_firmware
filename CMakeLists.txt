@@ -41,6 +41,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(FIRMWARE_SOURCES
   src/main.c
   src/app/radar_run.c
+  src/app/range_process.c
+  src/app/range_view.c
+  src/app/range_output.c
   src/platform/clock.c
   src/platform/core.c
   src/platform/debug_swo.c
