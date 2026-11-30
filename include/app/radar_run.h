@@ -1,5 +1,7 @@
 #pragma once
 
+#include "app/range_output.h"
+#include "app/range_process.h"
 #include "services/acquisition.h"
 #include "services/storage.h"
 
@@ -55,3 +57,31 @@ void radar_run_poll(void);
 bool radar_run_stop(void);
 radar_run_status_t radar_run_status(void);
 const char *radar_run_state_name(radar_run_state_t state);
+
+#define RADAR_LIVE_BACKGROUND_FRAMES RANGE_BACKGROUND_CHIRPS
+
+typedef struct {
+  float near_m, far_m;
+  uint8_t usb_products, sd_products;
+  bool channel_b, display, calibrate;
+} radar_live_config_t;
+
+static inline radar_live_config_t radar_live_defaults(void) {
+  return (radar_live_config_t){.near_m = 1.0f, .far_m = 10.0f, .display = true};
+}
+
+typedef struct {
+  bool active, valid;
+  uint32_t frames, sequence;
+  uint8_t background_frames;
+  float distance_m;
+  const char *error;
+  radar_live_config_t config;
+} radar_live_status_t;
+
+/* Single-chirp, foreground mode serviced by radar_run_poll(). A stop drains
+ * a completed frame to its requested sinks before releasing the session. */
+const char *radar_live_start(const radar_live_config_t *config);
+bool radar_live_active(void);
+void radar_live_stop(void);
+radar_live_status_t radar_live_status(void);

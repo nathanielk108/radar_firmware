@@ -1,4 +1,5 @@
 #include "app/radar_run.h"
+#include "app/range_view.h"
 
 #include "platform/time.h"
 #include "platform/usb.h"
@@ -7,11 +8,14 @@
 #include "system/firmware.h"
 #include "system/log.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
 #define USB_CHUNK_BYTES 64U
 #define USB_TX_TIMEOUT_MS 5000U
+#define LIVE_INTERVAL_MS 100U
+#define LIVE_STALE_US 500000U
 
 typedef enum {
   RUN_OPEN_OUTPUT,
@@ -34,6 +38,101 @@ static uint32_t usb_last_progress_ms;
 static uint32_t usb_header[RECORDING_HEADER_WORDS];
 static size_t usb_offset;
 static bool usb_capture_announced;
+static radar_live_status_t live;
+static range_background_t background;
+static range_process_result_t measurement;
+static uint32_t live_arm_ms;
+
+bool radar_live_active(void) { return live.active; }
+
+radar_live_status_t radar_live_status(void) { return live; }
+
+const char *radar_live_start(const radar_live_config_t *config) {
+  if (!config || !isfinite(config->near_m) || !isfinite(config->far_m) ||
+      config->near_m < 0.0f || config->near_m >= config->far_m ||
+      ((config->usb_products | config->sd_products) & ~RANGE_PRODUCT_ALL))
+    return "Invalid live range or products";
+  if (!firmware_status().radar_ready)
+    return "RF unavailable";
+  if (config->usb_products && !usb_console_connected())
+    return "USB console unavailable";
+  if (config->sd_products && !storage_mounted())
+    return "Mount the SD card first";
+  if (!firmware_capture_reserve())
+    return "RADAR busy";
+  if (config->display) {
+    const char *error = range_view_start(config->near_m, config->far_m);
+    if (error) {
+      firmware_capture_release();
+      return error;
+    }
+  }
+
+  range_output_reset();
+  range_background_reset(&background);
+  live = (radar_live_status_t){.active = true, .config = *config};
+  stop_requested = false;
+  phase = RUN_WAIT;
+  live_arm_ms = time_ms() - LIVE_INTERVAL_MS;
+  return NULL;
+}
+
+void radar_live_stop(void) {
+  if (live.active)
+    stop_requested = true;
+}
+
+static void finish_live(const char *error) {
+  if (chirp_capture_active()) {
+    acquisition_status_t stopped = chirp_capture_cancel();
+    if (stopped != ACQUISITION_OK && !error)
+      error = acquisition_status_name(stopped);
+  }
+  chirp_capture_release_run();
+  range_output_cancel();
+  if (live.config.display)
+    range_view_stop();
+  live.valid = false;
+  live.active = false;
+  live.error = error;
+  firmware_capture_release();
+  if (error)
+    LOG_ERROR("Live range stopped: %s", error);
+}
+
+static void process_live_capture(void) {
+  const range_process_config_t config = {
+      .near_m = live.config.near_m,
+      .far_m = live.config.far_m,
+      .background = live.config.calibrate ? &background : NULL,
+  };
+  acquisition_block_t block;
+  if (!chirp_capture_get_block(&capture, 0U, &block) ||
+      !range_process(live.config.channel_b ? block.b : block.a, block.count,
+                     capture.sample_rate_hz, capture.step_hz, capture.step_rate_hz,
+                     &config, &measurement)) {
+    finish_live("Unsupported chirp or FFT failure");
+    return;
+  }
+  if (config.background && background.count < RADAR_LIVE_BACKGROUND_FRAMES) {
+    range_background_observe(&background, &measurement);
+    live.background_frames = (uint8_t)background.count;
+  }
+  ++live.frames;
+  live.sequence = block.sequence;
+  live.valid = measurement.valid;
+  live.distance_m = measurement.distance_m;
+  if (live.config.display)
+    range_view_update(live.valid, live.distance_m);
+  const char *error = range_output_frame(&capture, &measurement,
+                                         live.config.usb_products,
+                                         live.config.sd_products,
+                                         live.config.channel_b);
+  if (error)
+    finish_live(error);
+  else
+    phase = range_output_pending() ? RUN_SAVE : RUN_WAIT;
+}
 
 static bool valid_config(const radar_run_config_t *config) {
   if (!config || !config->captures || config->captures > RADAR_RUN_MAX_CAPTURES ||
@@ -57,7 +156,7 @@ static bool valid_config(const radar_run_config_t *config) {
 }
 
 radar_run_start_result_t radar_run_start(const radar_run_config_t *config) {
-  if (status.state == RADAR_RUN_RUNNING || firmware_pll_cw_active() ||
+  if (live.active || status.state == RADAR_RUN_RUNNING || firmware_waveform_active() ||
       chirp_pll_owned() || acquisition_active())
     return RADAR_RUN_START_BUSY;
   if (!valid_config(config))
@@ -68,6 +167,8 @@ radar_run_start_result_t radar_run_start(const radar_run_config_t *config) {
     return RADAR_RUN_START_USB_UNAVAILABLE;
   if (config->output == RADAR_RUN_OUTPUT_SD && !storage_mounted())
     return RADAR_RUN_START_SD_UNAVAILABLE;
+  if (!firmware_capture_reserve())
+    return RADAR_RUN_START_BUSY;
 
   settings = *config;
   status = (radar_run_status_t){
@@ -125,6 +226,7 @@ static storage_status_t append_manifest(const char *text, int length,
 
 static void report_finished(radar_run_state_t state) {
   chirp_capture_release_run();
+  firmware_capture_release();
   status.state = state;
   if (settings.output == RADAR_RUN_OUTPUT_USB) {
     LOG_INFO("USB run %s %s %u/%u capture=%s", settings.tag,
@@ -193,12 +295,18 @@ static void create_manifest(void) {
 }
 
 static void arm_capture(void) {
-  if (status.saved && !time_expired(last_save_ms, settings.gap_ms))
+  if (live.active ? !time_expired(live_arm_ms, LIVE_INTERVAL_MS)
+                  : status.saved && !time_expired(last_save_ms, settings.gap_ms))
     return;
-  acquisition_status_t result =
-      chirp_capture_run_next(settings.chirps, settings.interval_us);
+  acquisition_status_t result = live.active
+      ? chirp_capture_run_next(1U, 0U)
+      : chirp_capture_run_next(settings.chirps, settings.interval_us);
   if (result == ACQUISITION_OK) {
     phase = RUN_ACQUIRE;
+    if (live.active)
+      live_arm_ms = time_ms();
+  } else if (live.active) {
+    finish_live(acquisition_status_name(result));
   } else {
     status.capture_error = result;
     finish(RADAR_RUN_CAPTURE_ERROR, true);
@@ -326,10 +434,7 @@ static void send_usb_capture(void) {
   }
 }
 
-void radar_run_poll(void) {
-  if (status.state != RADAR_RUN_RUNNING)
-    return;
-  bool usb = settings.output == RADAR_RUN_OUTPUT_USB;
+static bool recorded_run_ready(bool usb) {
   bool sending = phase == RUN_OPEN_OUTPUT || phase == RUN_SAVE ||
                  phase == RUN_USB_FINISH;
   if (usb && (!usb_console_connected() ||
@@ -337,16 +442,16 @@ void radar_run_poll(void) {
     if (phase == RUN_ACQUIRE)
       status.capture_error = chirp_capture_cancel();
     report_finished(RADAR_RUN_USB_ERROR);
-    return;
+    return false;
   }
   if (phase == RUN_USB_FINISH) {
     finish_usb_output();
-    return;
+    return false;
   }
   /* Always put the USB run header before any terminal status. */
   if (usb && phase == RUN_OPEN_OUTPUT) {
     open_usb_output();
-    return;
+    return false;
   }
   bool mounted = usb || storage_mounted();
   if (stop_requested || !mounted) {
@@ -359,6 +464,26 @@ void radar_run_poll(void) {
       finish(status.capture_error == ACQUISITION_OK ? RADAR_RUN_STOPPED
                                                    : RADAR_RUN_CAPTURE_ERROR, true);
     }
+    return false;
+  }
+  return true;
+}
+
+void radar_run_poll(void) {
+  bool usb = settings.output == RADAR_RUN_OUTPUT_USB;
+  if (live.active) {
+    if (stop_requested && phase != RUN_SAVE) {
+      finish_live(NULL);
+      return;
+    }
+    /* Slow media can leave an earlier estimate visible long after its chirp. */
+    if (phase != RUN_ACQUIRE && live.valid &&
+        time_us() - capture.samples.first_sample_us >= LIVE_STALE_US) {
+      live.valid = false;
+      if (live.config.display)
+        range_view_update(false, 0.0f);
+    }
+  } else if (status.state != RADAR_RUN_RUNNING || !recorded_run_ready(usb)) {
     return;
   }
   switch (phase) {
@@ -371,6 +496,10 @@ void radar_run_poll(void) {
   case RUN_ACQUIRE: {
     acquisition_status_t result = chirp_capture_poll(&capture);
     if (result == ACQUISITION_OK) {
+      if (live.active) {
+        process_live_capture();
+        break;
+      }
       if (status.saved + 1U == status.captures)
         chirp_capture_release_run();
       if (usb) {
@@ -381,13 +510,23 @@ void radar_run_poll(void) {
       }
       phase = RUN_SAVE;
     } else if (result != ACQUISITION_BUSY) {
-      status.capture_error = result;
-      finish(RADAR_RUN_CAPTURE_ERROR, true);
+      if (live.active) {
+        finish_live(acquisition_status_name(result));
+      } else {
+        status.capture_error = result;
+        finish(RADAR_RUN_CAPTURE_ERROR, true);
+      }
     }
     break;
   }
   case RUN_SAVE:
-    if (usb)
+    if (live.active) {
+      const char *error = range_output_poll();
+      if (error)
+        finish_live(error);
+      else if (!range_output_pending())
+        phase = RUN_WAIT;
+    } else if (usb)
       send_usb_capture();
     else
       save_capture();

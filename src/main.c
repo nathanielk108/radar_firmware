@@ -4,6 +4,7 @@
 #include "stm32h7xx.h"
 #include "system/console.h"
 #include "system/firmware.h"
+#include "system/log.h"
 
 int main(void) {
   if (!firmware_init()) {
@@ -11,6 +12,13 @@ int main(void) {
     for (;;)
       __WFI();
   }
+
+#ifdef RADAR_LIVE_DISPLAY_AT_BOOT
+  radar_live_config_t config = radar_live_defaults();
+  const char *error = radar_live_start(&config);
+  if (error)
+    LOG_ERROR("Live display startup: %s", error);
+#endif
 
   for (;;) {
     firmware_poll();

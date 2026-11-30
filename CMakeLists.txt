@@ -74,6 +74,8 @@ set(FIRMWARE_SOURCES
   src/system/log.c
   src/system/firmware.c
   src/system/console.c
+  src/system/console_live.c
+  src/system/console_pll.c
   src/services/acquisition.c
   src/services/chirp.c
   src/services/display.c
@@ -81,6 +83,7 @@ set(FIRMWARE_SOURCES
   src/services/recording.c
   src/services/storage.c
   src/services/usb_charge.c
+  src/services/waveform.c
 )
 
 set(VENDOR_SOURCES
@@ -143,6 +146,11 @@ target_compile_options(radar_firmware PRIVATE
   -Wdouble-promotion
 )
 
+option(RADAR_LIVE_DISPLAY_AT_BOOT "Start the range display on a board with a fitted LCD" OFF)
+if(RADAR_LIVE_DISPLAY_AT_BOOT)
+  target_compile_definitions(radar_firmware PRIVATE RADAR_LIVE_DISPLAY_AT_BOOT)
+endif()
+
 set(USB_CHARGE_MAX_INPUT_MA "500" CACHE STRING "Maximum BQ25883 USB input current in mA")
 set_property(CACHE USB_CHARGE_MAX_INPUT_MA PROPERTY STRINGS 500 1500 3000)
 if(NOT USB_CHARGE_MAX_INPUT_MA MATCHES "^(500|1500|3000)$")
@@ -157,6 +165,9 @@ set_property(CACHE PRINTF_OUT PROPERTY STRINGS ${LOG_BACKENDS})
 list(FIND LOG_BACKENDS "${PRINTF_OUT}" LOG_BACKEND_ID)
 if(LOG_BACKEND_ID EQUAL -1)
   message(FATAL_ERROR "PRINTF_OUT must be NONE, SWO, USB, or BOTH")
+endif()
+if(PRINTF_OUT STREQUAL "SWO" OR PRINTF_OUT STREQUAL "BOTH")
+  target_compile_definitions(radar_firmware PRIVATE BOARD_J1_PIN6_SWO)
 endif()
 target_compile_definitions(radar_firmware PRIVATE
   STM32H743xx

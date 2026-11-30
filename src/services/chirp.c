@@ -4,11 +4,9 @@
 #include "board/board_gain.h"
 #include "board/board_timer.h"
 #include "platform/time.h"
-#include "system/firmware.h"
+#include "services/waveform.h"
 #include "stm32h7xx.h"
 
-#define CHIRP_MIN_BANDWIDTH_HZ 150000000U
-#define CHIRP_PLL_SETTLE_MS 20U
 #define CHIRP_TIMEOUT_MARGIN_MS 5U
 #define CHIRP_ADC_START_TICKS 480U
 #define CHIRP_TIMER_TICKS_PER_US (ACQUISITION_TIMER_HZ / 1000000U)
@@ -39,7 +37,7 @@ bool chirp_capture_active(void) { return phase != CHIRP_IDLE; }
 bool chirp_pll_owned(void) { return chirp_capture_active() || run_pll_held; }
 
 static acquisition_status_t finish(acquisition_status_t status) {
-  if (!board_timer_chirp_stop())
+  if (!board_timer_txdata_stop())
     status = ACQUISITION_DMA_ERROR;
   if (acquisition_active()) {
     acquisition_status_t cleanup = acquisition_burst_stop();
@@ -61,7 +59,7 @@ static acquisition_status_t finish(acquisition_status_t status) {
 
 static acquisition_status_t start(uint16_t count, uint32_t repetition_us,
                                   bool for_run) {
-  if (firmware_pll_cw_active() || chirp_capture_active() || acquisition_active() ||
+  if (waveform_owns_pll() || chirp_capture_active() || acquisition_active() ||
       (run_pll_held && !for_run))
     return ACQUISITION_BUSY;
 
@@ -74,6 +72,7 @@ static acquisition_status_t start(uint16_t count, uint32_t repetition_us,
     return ACQUISITION_INVALID_ARGUMENT;
 
   adf4158_ramp_config_t profile = board_adf4158_ramp;
+  profile.pll.max_frequency_hz = BOARD_RADAR_TX_MAX_HZ;
   uint32_t rate = profile.external_step_hz;
   if (!rate || rate % ACQUISITION_SAMPLE_RATE_HZ != 0U ||
       ACQUISITION_TIMER_HZ % rate != 0U || !profile.steps ||
@@ -117,8 +116,7 @@ static acquisition_status_t start(uint16_t count, uint32_t repetition_us,
   bool warm = run_pll_held;
   if (!warm) {
     profile.mode = train ? ADF4158_RAMP_SAWTOOTH : ADF4158_RAMP_SINGLE;
-    if (!adf4158_program_ramp(&profile, &programmed_ramp) ||
-        programmed_ramp.bandwidth_hz < CHIRP_MIN_BANDWIDTH_HZ)
+    if (!adf4158_program_ramp(&profile, &programmed_ramp))
       return finish(ACQUISITION_INVALID_ARGUMENT);
     run_pll_held = for_run;
   }
@@ -166,7 +164,7 @@ acquisition_status_t chirp_capture_poll(chirp_capture_t *capture) {
   if (phase == CHIRP_IDLE)
     return ACQUISITION_NOT_READY;
   if (phase == CHIRP_SETTLING) {
-    if (time_expired(phase_started_ms, CHIRP_PLL_SETTLE_MS)) {
+    if (time_expired(phase_started_ms, BOARD_PLL_SETTLE_MS)) {
       phase_started_ms = time_ms();
       phase = CHIRP_RUNNING;
       ++sequence;

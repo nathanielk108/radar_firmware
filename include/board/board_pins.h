@@ -35,8 +35,12 @@
 #define USB_CC1_PIN 12U
 #define USB_CC2_PIN 11U
 
-#define DEBUG_SWO_PORT GPIOB
-#define DEBUG_SWO_PIN 3U
+/* J1 contact 6. The scope trigger and SWO use different AFs on the same pad. */
+#define SCOPE_TRIGGER_PORT GPIOB
+#define SCOPE_TRIGGER_PIN 3U
+#define SCOPE_TRIGGER_AF 1U /* TIM2_CH2 */
+#define DEBUG_SWO_PORT SCOPE_TRIGGER_PORT
+#define DEBUG_SWO_PIN SCOPE_TRIGGER_PIN
 #define DEBUG_SWO_AF 0U
 
 // VGA gain control

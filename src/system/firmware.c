@@ -1,6 +1,6 @@
 #include "system/firmware.h"
 
-#include "app/radar_run.h"
+#include "../services/waveform_internal.h"
 #include "board/board_display.h"
 #include "board/board_freq.h"
 #include "board/board_gain.h"
@@ -24,19 +24,24 @@
 
 static bool radar_ready;
 static bool usb_ready;
-static bool pll_cw_active;
-static uint32_t pll_cw_started_ms;
-
-#define PLL_CW_WINDOW_MS 10000U
+static bool capture_reserved;
 
 _Static_assert(FIRMWARE_GAIN_MIN_MV == BOARD_GAIN_MIN_MV &&
                    FIRMWARE_GAIN_MAX_MV == BOARD_GAIN_MAX_MV,
                "Public gain limits must match board limits");
 
 static bool capture_active(void) {
-  return chirp_pll_owned() || acquisition_active() ||
-         radar_run_status().state == RADAR_RUN_RUNNING;
+  return capture_reserved || chirp_pll_owned() || acquisition_active();
 }
+
+bool firmware_capture_reserve(void) {
+  if (capture_active() || firmware_waveform_active())
+    return false;
+  capture_reserved = true;
+  return true;
+}
+
+void firmware_capture_release(void) { capture_reserved = false; }
 
 static bool init_mcu(void) {
   core_enable_faults();
@@ -93,9 +98,11 @@ bool firmware_rf_enable(bool enable) {
       return true;
     }
   } else {
-    pll_cw_active = false;
     (void)acquisition_deinit();
-    adf4158_power_down();
+    if (firmware_waveform_active())
+      firmware_waveform_stop();
+    else
+      adf4158_power_down();
     board_gain_disable();
   }
   board_rf_power_off();
@@ -105,23 +112,27 @@ bool firmware_rf_enable(bool enable) {
   return !enable;
 }
 
-bool firmware_pll_cw_active(void) { return pll_cw_active; }
+bool firmware_waveform_active(void) { return waveform_owns_pll(); }
 
-bool firmware_pll_cw_start(void) {
-  if (!radar_ready || pll_cw_active || capture_active() ||
-      !usb_console_connected() || !adf4158_program_fixed(&board_adf4158_fixed))
-    return false;
-  pll_cw_started_ms = time_ms();
-  pll_cw_active = true;
-  return true;
+bool firmware_waveform_status(waveform_config_t *config,
+                              waveform_result_t *result) {
+  return waveform_status(config, result);
 }
 
-void firmware_pll_cw_stop(void) {
-  if (pll_cw_active) {
-    adf4158_power_down();
-    pll_cw_active = false;
-  }
+const char *firmware_waveform_configure(const waveform_config_t *config,
+                                        waveform_result_t *result) {
+  return waveform_configure(config, result);
 }
+
+const char *firmware_waveform_start(void) {
+  if (capture_active())
+    return "RADAR busy";
+  if (!radar_ready)
+    return "RF is off or unavailable";
+  return waveform_start();
+}
+
+void firmware_waveform_stop(void) { waveform_stop(); }
 
 bool firmware_rails_set(firmware_rail_mode_t mode) {
   if ((unsigned)mode > FIRMWARE_RAILS_ALL || capture_active())
@@ -147,6 +158,7 @@ bool firmware_gain_set(uint16_t millivolts) {
 
 bool firmware_init(void) {
   board_power_init();
+  board_freq_scope_trigger_low();
   board_display_init();
   if (!init_mcu())
     return false;
@@ -177,9 +189,9 @@ void firmware_poll(void) {
     usb_ready = usb_init();
   if (usb_ready)
     usb_task(usb_charge_connector_present());
-  if (pll_cw_active && (!usb_console_connected() ||
-                        time_expired(pll_cw_started_ms, PLL_CW_WINDOW_MS)))
-    firmware_pll_cw_stop();
+  const char *error = waveform_poll();
+  if (error)
+    LOG_ERROR("%s", error);
   usb_charge_task();
   storage_poll();
 }

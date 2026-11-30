@@ -1,4 +1,5 @@
 #include "platform/debug_swo.h"
+#ifdef BOARD_J1_PIN6_SWO
 #include "board/board_gpio.h"
 #include "board/board_pins.h"
 
@@ -69,3 +70,16 @@ void debug_swo_hex32(uint32_t value) {
   }
   (void)debug_swo_write_bytes(buf, sizeof(buf));
 }
+#else
+/* USB/NONE builds use J1-6 as a scope output. The cycle counter and SWD
+ * continue to operate without enabling the ITM stimulus port. */
+void debug_swo_init(void) {}
+void debug_swo_poll(void) {}
+void debug_swo_flush_bounded(uint32_t iterations) { (void)iterations; }
+bool debug_swo_write_bytes(const char *data, size_t length) {
+  (void)data;
+  return length == 0U;
+}
+void debug_swo_write(const char *str) { (void)str; }
+void debug_swo_hex32(uint32_t value) { (void)value; }
+#endif

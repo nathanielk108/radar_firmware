@@ -1,4 +1,6 @@
 #include "system/console.h"
+#include "console_live.h"
+#include "console_pll.h"
 
 #include "app/radar_run.h"
 #include "dsp/transform_functions.h"
@@ -19,7 +21,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define CONSOLE_LINE_BYTES 80U
+#define CONSOLE_LINE_BYTES 192U
 #define STREAM_TEST_MS 1000U
 
 static char line[CONSOLE_LINE_BYTES];
@@ -27,7 +29,10 @@ static size_t line_length;
 static bool line_overflow;
 static bool waiting_for_capture;
 static bool print_csv;
-static char csv[1536];
+/* Reserve the metadata header and a worst-case row per retained conversion. */
+static char csv[192U + ACQUISITION_MAX_BLOCK_SAMPLES *
+                           (sizeof("65535,-32768,-32768\r\n") - 1U)];
+_Static_assert(sizeof(csv) < USB_CONSOLE_TX_CAPACITY, "single chirp must fit the USB queue");
 static size_t csv_size;
 static uint32_t reported_saved;
 
@@ -46,12 +51,12 @@ static void reply(const char *format, ...) {
 }
 
 static bool capture_active(void) {
-  return waiting_for_capture || firmware_pll_cw_active() ||
+  return waiting_for_capture || firmware_waveform_active() ||
          chirp_capture_active() || acquisition_active() ||
-         radar_run_status().state == RADAR_RUN_RUNNING;
+         radar_run_status().state == RADAR_RUN_RUNNING || radar_live_active();
 }
 
-static void format_csv(const chirp_capture_t *capture) {
+static bool format_csv(const chirp_capture_t *capture) {
   int length = snprintf(csv, sizeof(csv),
                         "# sample_rate_hz=%lu,step_hz=%lu,step_rate_hz=%lu,"
                         "samples=%u,gain_mv=%u,sequence=%lu,"
@@ -64,17 +69,18 @@ static void format_csv(const chirp_capture_t *capture) {
                         (unsigned long)capture->samples.sequence,
                         (unsigned long)capture->samples.first_sample_us);
   if (length < 0 || (size_t)length >= sizeof(csv))
-    return;
+    return false;
   size_t used = (size_t)length;
   for (uint16_t i = 0; i < capture->samples.count; ++i) {
     length = snprintf(csv + used, sizeof(csv) - used, "%u,%d,%d\r\n",
                       (unsigned)i, (int)capture->samples.a[i],
                       (int)capture->samples.b[i]);
     if (length < 0 || (size_t)length >= sizeof(csv) - used)
-      return;
+      return false;
     used += (size_t)length;
   }
   csv_size = used;
+  return true;
 }
 
 static void start_capture(bool usb_csv, uint16_t count, uint32_t interval_us) {
@@ -113,8 +119,8 @@ static void finish_capture(void) {
     reply("RADAR capture: %s", acquisition_status_name(result));
     return;
   }
-  if (print_csv && usb_console_connected())
-    format_csv(&capture);
+  if (print_csv && usb_console_connected() && !format_csv(&capture))
+    reply("RADAR CSV formatting failed");
   if ((!print_csv || storage_mounted()) && !recording_capture(&capture))
     reply("RADAR capture complete; SD queue full");
 }
@@ -366,7 +372,7 @@ static void run_command(const char *tag, const char *count_arg,
   const char *chirps_arg = strtok(NULL, " \t");
   const char *interval_arg = strtok(NULL, " \t");
   const char *gap_arg = strtok(NULL, " \t");
-  uint32_t count, chirps = 1U;
+  uint32_t count, chirps = output == RADAR_RUN_OUTPUT_USB ? CHIRP_MAX_COUNT : 1U;
   radar_run_config_t config = {.output = output};
   if (!tag || !parse_unsigned(count_arg, RADAR_RUN_MAX_CAPTURES, &count) ||
       (chirps_arg && !parse_unsigned(chirps_arg, CHIRP_MAX_COUNT, &chirps)) ||
@@ -374,7 +380,8 @@ static void run_command(const char *tag, const char *count_arg,
     goto invalid;
   config.captures = (uint16_t)count;
   config.chirps = (uint16_t)chirps;
-  config.interval_us = chirps > 1U ? 1000U : 0U;
+  if (chirps > 1U)
+    config.interval_us = output == RADAR_RUN_OUTPUT_USB ? 781U : 1000U;
   if ((interval_arg && !parse_unsigned(interval_arg, CHIRP_MAX_REPETITION_US,
                                        &config.interval_us)) ||
       (gap_arg && !parse_unsigned(gap_arg, RADAR_RUN_MAX_GAP_MS, &config.gap_ms)))
@@ -452,15 +459,35 @@ static void dispatch(char *command) {
   char *name = strtok(command, " \t");
   if (!name)
     return;
+  if (!strcmp(name, "pll") || !strcmp(name, "live")) {
+    const char *args[8];
+    size_t count = 0U;
+    for (char *token = strtok(NULL, " \t"); token; token = strtok(NULL, " \t")) {
+      if (count == sizeof(args) / sizeof(args[0])) {
+        reply("Too many %s arguments", name);
+        return;
+      }
+      args[count++] = token;
+    }
+    if (!strcmp(name, "live"))
+      console_live_command(count, args, capture_active() || csv_size, reply);
+    else if (radar_live_active() && count && strcmp(args[0], "help") &&
+             strcmp(args[0], "status"))
+      reply("RADAR busy");
+    else
+      console_pll_command(count, args, reply);
+    return;
+  }
   char *arg = strtok(NULL, " \t");
   char *extra = strtok(NULL, " \t");
   if (!strcmp(name, "help") && !arg) {
     reply("status | power [adc] | rails [5v|on|off] | imu [1|2] | "
-          "rf on|off | pll cw|off | g [mV] | c | "
+          "rf on|off | pll help | g [mV] | c | "
           "save [chirps [interval_us]] | sd mount|eject|test | "
           "test adc|stream|dsp|lcd | lcd off | bl [0-100] | echo <text>");
     reply("run <tag> <captures> [chirps [interval_us [gap_ms]]] | run status | run stop");
     reply("run-usb <tag> <captures> [chirps [interval_us [gap_ms]]]");
+    reply("live start | live status | live stop | live help");
     return;
   }
   if (!strcmp(name, "run")) {
@@ -488,24 +515,15 @@ static void dispatch(char *command) {
     rails_command(NULL);
     return;
   }
-  if (firmware_pll_cw_active() && !extra && arg && !strcmp(arg, "off") &&
-      (!strcmp(name, "pll") || !strcmp(name, "rf") || !strcmp(name, "rails")))
-    firmware_pll_cw_stop();
+  if (firmware_waveform_active() && !extra && arg && !strcmp(arg, "off") &&
+      (!strcmp(name, "rf") || !strcmp(name, "rails")))
+    firmware_waveform_stop();
   if (capture_active()) {
     reply("RADAR busy");
     return;
   }
   if (!strcmp(name, "rails") && !extra) {
     rails_command(arg);
-  } else if (!strcmp(name, "pll") && arg && !extra) {
-    if (!strcmp(arg, "off"))
-      reply("PLL CW off");
-    else if (strcmp(arg, "cw"))
-      reply("pll cw|off");
-    else if (firmware_pll_cw_start())
-      reply("PLL programmed for 5800 MHz CW for 10 s; check J19 lock and RF output");
-    else
-      reply("PLL CW unavailable; attach RF board and use rf on");
   } else if (!strcmp(name, "bl") && !extra) {
     brightness_command(arg);
   } else if (!strcmp(name, "g") && !extra) {
@@ -592,7 +610,7 @@ void console_poll(void) {
   recording_status_t log = recording_status();
   if (log.captures_saved != reported_saved) {
     reported_saved = log.captures_saved;
-    if (radar_run_status().state != RADAR_RUN_RUNNING)
+    if (radar_run_status().state != RADAR_RUN_RUNNING && !radar_live_active())
       reply("Saved %s", log.last_capture);
   }
 
