@@ -61,9 +61,11 @@ function Format-Frame([string]$Path, [int]$Index, [int]$Timestamp) {
 }
 
 try {
-    $sample = Join-Path $root 'data/courtyard_filtered/C0000000.BIN'
+    $fixtures = Join-Path $root 'data/original_courtyard/courtyard_filtered'
+    if (-not (Test-Path -LiteralPath $fixtures)) { $fixtures = Join-Path $root 'data/courtyard_filtered' }
+    $sample = Join-Path $fixtures 'C0000000.BIN'
     $frame = Format-Frame $sample 1 123
-    $both = $frame + (Format-Frame (Join-Path $root 'data/courtyard_filtered/C0000001.BIN') 2 100123)
+    $both = $frame + (Format-Frame (Join-Path $fixtures 'C0000001.BIN') 2 100123)
     $result = Invoke-Replay 'complete' ($both + "# status=complete,saved=2`r`n") ''
     if ($result.Message -or $result.Queries -or (Get-ChildItem $result.Directory -Filter '*.BIN').Count -ne 2) {
         throw "Valid run failed. $($result.Message)"

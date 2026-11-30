@@ -1,4 +1,4 @@
-% Offline FMCW range processing for the captures in data/courtyard/.
+% Offline FMCW range processing for the original courtyard captures.
 % Run this script from MATLAB R2020a or newer. Base MATLAB is sufficient.
 % Optional overrides before running, for example
 %   fmcwOptions = struct('makePlots', false, 'quietRmsCodes', 200);
@@ -10,7 +10,12 @@
 % mapping require timed trains, populated receivers and pose information.
 
 repoRoot = fileparts(fileparts(mfilename('fullpath')));
-cfg = struct('dataDir', fullfile(repoRoot, 'data', 'courtyard'), ...
+dataRoot = fullfile(repoRoot, 'data');
+courtyardDir = fullfile(dataRoot, 'original_courtyard', 'courtyard');
+if ~isfolder(courtyardDir) && isfolder(fullfile(dataRoot, 'courtyard'))
+  courtyardDir = fullfile(dataRoot, 'courtyard');
+end
+cfg = struct('dataDir', courtyardDir, ...
   'outputDir', fullfile(repoRoot, 'build', 'fmcw_analysis'), ...
   'channel', 'b', 'quietRmsCodes', 200, 'fftSize', 256, ...
   'removeLinearTrend', false, 'slopeScale', 1, 'rangeBiasM', 0, ...

@@ -50,7 +50,10 @@ def main():
     parser.error("install NumPy and Matplotlib with "
                  "`python -m pip install numpy matplotlib`")
 
-  data_dir = Path(__file__).resolve().parents[1] / "data" / "courtyard"
+  data_root = Path(__file__).resolve().parents[1] / "data"
+  data_dir = data_root / "original_courtyard" / "courtyard"
+  if not data_dir.is_dir() and (data_root / "courtyard").is_dir():
+    data_dir = data_root / "courtyard"
   captures = args.csv or [data_dir / name for name in OUTDOOR_CAPTURES]
   channel_index = ("a", "b").index(args.channel)
 

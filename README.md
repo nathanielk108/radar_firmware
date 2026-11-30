@@ -296,7 +296,7 @@ NumPy and pass the measured reflector distance and the two raw RDR1 manifests.
 This example uses the archived 15 ft target and the initial empty run.
 
 ```powershell
-python scripts/compare_radar_runs.py --empty data/nathaniel/R0000002.CSV --target data/nathaniel/R0000006.CSV --range-ft 15
+python scripts/compare_radar_runs.py --empty data/nathaniel_house/nathaniel/R0000002.CSV --target data/nathaniel_house/nathaniel/R0000006.CSV --range-ft 15
 ```
 
 For a fresh 8 ft check on Windows, run the following from the repository root.
@@ -313,12 +313,12 @@ It reports the median chirp power at the exact predicted beat, its change
 relative to empty, and the strongest non-DC FFT bin in each scene. Quiet chirps
 are included. An interrupted manifest contributes its indexed captures and the
 output identifies the short run. For this data set, repeat with the ending
-empty run `data/nathaniel/R0000009.CSV` to check for background drift.
+empty run `data/nathaniel_house/nathaniel/R0000009.CSV` to check for background drift.
 
 Add `--high-rms-codes 1000` to report how many chirps exceed 1,000
 mean-removed RMS ADC counts on both receivers and how many form a
 consecutive burst starting at chirp 1. The median still includes every
-chirp. In the archived 15 ft train (`data/nathaniel/R0000010.CSV`), 418
+chirp. In the archived 15 ft train (`data/nathaniel_house/nathaniel/R0000010.CSV`), 418
 of 1,280 chirps exceed this example threshold on both channels. All 418
 occur in prefixes of 14 of the 20 captures. The threshold describes
 these recordings. A strong injected tone can also exceed it.

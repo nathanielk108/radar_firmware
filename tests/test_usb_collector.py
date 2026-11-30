@@ -37,7 +37,10 @@ class ReplayPort:
 
 class UsbCollectorTests(unittest.TestCase):
   header = b"# radar_usb=1,tag=probe,gain_mv=2500,captures=2,chirps=1,interval_us=0,gap_ms=0\r\n"
-  capture = (ROOT / "data/courtyard_filtered/C0000000.BIN").read_bytes()
+  fixtures = ROOT / "data/original_courtyard/courtyard_filtered"
+  if not fixtures.is_dir():
+    fixtures = ROOT / "data/courtyard_filtered"
+  capture = (fixtures / "C0000000.BIN").read_bytes()
 
   def setUp(self):
     tmp = tempfile.TemporaryDirectory()
