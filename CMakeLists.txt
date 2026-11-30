@@ -140,6 +140,13 @@ target_compile_options(radar_firmware PRIVATE
   -Wdouble-promotion
 )
 
+set(USB_CHARGE_MAX_INPUT_MA "500" CACHE STRING "Maximum BQ25883 USB input current in mA")
+set_property(CACHE USB_CHARGE_MAX_INPUT_MA PROPERTY STRINGS 500 1500 3000)
+if(NOT USB_CHARGE_MAX_INPUT_MA MATCHES "^(500|1500|3000)$")
+  message(FATAL_ERROR "USB_CHARGE_MAX_INPUT_MA must be 500, 1500 or 3000")
+endif()
+target_compile_definitions(radar_firmware PRIVATE USB_CHARGE_MAX_INPUT_MA=${USB_CHARGE_MAX_INPUT_MA})
+
 set(PRINTF_OUT "USB" CACHE STRING "Logging backend")
 # The indices match the backend values in src/system/log.c.
 set(LOG_BACKENDS NONE SWO USB BOTH)

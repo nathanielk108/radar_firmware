@@ -149,12 +149,14 @@ static void power_command(void) {
                                                                         : "unknown";
   reply("vbus=%u efuse_pg=%u charger_ready=%u update_failed=%u "
         "cc1_mv=%u cc2_mv=%u advertised_ma=%u input_limit_ma=%u "
-        "inhibited=%u battery=%s",
+        "inhibited=%u battery=%s charger_pg=%u adc_timeouts=%lu charge_starts=%lu",
         (unsigned)system.vbus_present, (unsigned)system.efuse_power_good,
         (unsigned)charger.ready, (unsigned)charger.update_failed,
         (unsigned)charger.cc1_mv, (unsigned)charger.cc2_mv,
         (unsigned)charger.advertised_ma, (unsigned)charger.input_limit_ma,
-        (unsigned)system.charge_inhibited, battery);
+        (unsigned)system.charge_inhibited, battery,
+        (unsigned)system.charger_power_good, (unsigned long)charger.adc_timeouts,
+        (unsigned long)charger.charge_starts);
 }
 
 static void power_adc_command(void) {

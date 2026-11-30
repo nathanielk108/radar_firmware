@@ -83,14 +83,17 @@ int main(int argc, char **argv) {
   usb_charge_init();
   usb_charge_qualify_startup_source();
   usb_charge_status_t status = usb_charge_status();
-  uint16_t expected = is("1500") ? 1500U : is("3000") ? 3000U : 500U;
+  uint16_t advertised = is("1500") ? 1500U : is("3000") ? 3000U : 500U;
+  uint16_t expected = advertised < USB_CHARGE_MAX_INPUT_MA
+                          ? advertised : USB_CHARGE_MAX_INPUT_MA;
   assert(verified_limit == expected && status.input_limit_ma == expected);
-  assert(status.update_failed == is("write-error"));
+  assert(status.update_failed ==
+         (USB_CHARGE_MAX_INPUT_MA > 500U && is("write-error")));
   assert(!battery_probes && now <= 110U);
   if (is("battery") || is("no-charger") || is("no-adc"))
     assert(now == 0U);
   if (is("1500") || is("3000") || is("default")) {
-    assert(status.advertised_ma == expected && now >= 100U);
+    assert(status.advertised_ma == advertised && now >= 100U);
     time_delay_ms(5U);
     usb_charge_task();
     assert(battery_probes == 1U);

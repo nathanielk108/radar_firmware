@@ -154,8 +154,6 @@ bool firmware_init(void) {
   LOG_INFO("RADAR boot; send help over USB CDC");
   usb_charge_init();
   usb_ready = usb_init();
-  if (!usb_ready)
-    LOG_ERROR("USB CDC init failed");
 
   storage_init();
   if (storage_present()) {
@@ -175,8 +173,10 @@ bool firmware_init(void) {
 void firmware_poll(void) {
   motion_poll();
   debug_swo_poll();
+  if (!usb_ready)
+    usb_ready = usb_init();
   if (usb_ready)
-    usb_task();
+    usb_task(usb_charge_connector_present());
   if (pll_cw_active && (!usb_console_connected() ||
                         time_expired(pll_cw_started_ms, PLL_CW_WINDOW_MS)))
     firmware_pll_cw_stop();
@@ -186,7 +186,8 @@ void firmware_poll(void) {
 
 firmware_status_t firmware_status(void) {
   return (firmware_status_t){.usb_ready = usb_ready,
-                             .vbus_present = board_battery_power_good(),
+                             .vbus_present = usb_charge_connector_present(),
+                             .charger_power_good = board_battery_power_good(),
                              .charge_inhibited = board_battery_charge_inhibited(),
                              .efuse_power_good = board_efuse_power_good(),
                              .radar_ready = radar_ready,

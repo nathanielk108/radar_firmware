@@ -41,7 +41,10 @@
 #define BQ25883_BAT_DISCHARGE (1U << 6)
 #define BQ25883_ADC_ENABLE (1U << 7)
 #define BQ25883_ADC_ONE_SHOT (1U << 6)
-#define BQ25883_ADC_TIMEOUT_MS 250U
+/* REG15 ADC_SAMPLE=10, a middle-speed setting for the seven-channel sweep.
+ * Sections 7.5 and 8.5.22 order the speed codes differently; either table
+ * places the two middle settings at 6 or 12 ms per channel, nominally. */
+#define BQ25883_ADC_MODE (BQ25883_ADC_ONE_SHOT | (2U << 4))
 #define BQ25883_SAFETY_TIMER_EXPIRED (1U << 4)
 
 /* Dantona L74A34-2-1-2W, protected 3400 mAh 2S1P Li-ion.
@@ -254,11 +257,12 @@ bq25883_status_t bq25883_adc_start(void) {
   adc_pending = false;
   /* End any conversion left pending by a USB detach or a bus error. */
   bq25883_status_t status =
-      bq25883_write_reg(BQ25883_REG_ADC_CTRL, BQ25883_ADC_ONE_SHOT);
+      bq25883_write_reg(BQ25883_REG_ADC_CTRL, BQ25883_ADC_MODE);
   if (status != BQ25883_OK)
     return status;
-  status = bq25883_write_reg(
-      BQ25883_REG_ADC_CTRL, BQ25883_ADC_ENABLE | BQ25883_ADC_ONE_SHOT);
+  adc_started_ms = time_ms();
+  status = bq25883_write_reg(BQ25883_REG_ADC_CTRL,
+                             BQ25883_ADC_ENABLE | BQ25883_ADC_MODE);
   if (status != BQ25883_OK)
     return status;
 
@@ -267,9 +271,8 @@ bq25883_status_t bq25883_adc_start(void) {
   status = bq25883_read_reg(BQ25883_REG_ADC_CTRL, &adc_control);
   if (status != BQ25883_OK)
     return status;
-  if ((adc_control & BQ25883_ADC_ENABLE) == 0U)
+  if ((adc_control & 0xF0U) != (BQ25883_ADC_ENABLE | BQ25883_ADC_MODE))
     return BQ25883_ERROR_ADC;
-  adc_started_ms = time_ms();
   adc_pending = true;
   return BQ25883_OK;
 }
@@ -284,6 +287,10 @@ bq25883_status_t bq25883_adc_poll(bq25883_snapshot_t *snapshot, bool *complete) 
   *complete = false;
   if (!adc_pending)
     return BQ25883_ERROR_ADC;
+  if (time_expired(adc_started_ms, BQ25883_ADC_TIMEOUT_MS)) {
+    adc_pending = false;
+    return BQ25883_ERROR_ADC_TIMEOUT;
+  }
 
   uint8_t adc_control;
   bq25883_status_t status = bq25883_read_reg(BQ25883_REG_ADC_CTRL, &adc_control);
@@ -291,12 +298,14 @@ bq25883_status_t bq25883_adc_poll(bq25883_snapshot_t *snapshot, bool *complete) 
     adc_pending = false;
     return status;
   }
-  if (adc_control & BQ25883_ADC_ENABLE) {
-    if (!time_expired(adc_started_ms, BQ25883_ADC_TIMEOUT_MS))
-      return BQ25883_OK;
+  /* A reset during the scan restores continuous mode. Its old data cannot
+   * authorize charging, even if ADC_EN now reads zero. */
+  if ((adc_control & 0x70U) != BQ25883_ADC_MODE) {
     adc_pending = false;
-    return BQ25883_ERROR_ADC_TIMEOUT;
+    return BQ25883_ERROR_ADC;
   }
+  if (adc_control & BQ25883_ADC_ENABLE)
+    return BQ25883_OK;
   adc_pending = false;
 
   uint8_t flags[4];
@@ -308,6 +317,8 @@ bq25883_status_t bq25883_adc_poll(bq25883_snapshot_t *snapshot, bool *complete) 
   status = bq25883_read(BQ25883_REG_IBUS_H, adc, sizeof(adc));
   if (status != BQ25883_OK)
     return status;
+  if (time_expired(adc_started_ms, BQ25883_ADC_TIMEOUT_MS))
+    return BQ25883_ERROR_ADC_TIMEOUT;
 
   *snapshot = (bq25883_snapshot_t){
       .status1 = flags[0],
@@ -401,6 +412,6 @@ bq25883_status_t bq25883_init(void) {
   status = bq25883_set_charge_voltage_mv(BQ25883_BOARD_CHARGE_VOLTAGE_MV);
   if (status != BQ25883_OK)
     return status;
-  return bq25883_write_verify(BQ25883_REG_ADC_CTRL, BQ25883_ADC_ONE_SHOT,
+  return bq25883_write_verify(BQ25883_REG_ADC_CTRL, BQ25883_ADC_MODE,
                               0xF0U);
 }

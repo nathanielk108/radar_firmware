@@ -6,19 +6,14 @@
 #include "tusb.h"
 #include <string.h>
 
-#define USB_QUEUE_CAPACITY 2048U
-
-static char tx_queue[USB_QUEUE_CAPACITY];
+static char tx_queue[USB_CONSOLE_TX_CAPACITY];
 static uint16_t tx_head;
 static uint16_t tx_tail;
 
 bool usb_init(void) {
   PWR->CR3 |= PWR_CR3_USB33DEN;
-  uint32_t start = time_ms();
-  while (!(PWR->CR3 & PWR_CR3_USB33RDY)) {
-    if (time_expired(start, 100U))
-      return false;
-  }
+  if (!(PWR->CR3 & PWR_CR3_USB33RDY))
+    return false;
 
   /* clock_init() enables the 48 MHz PLL1Q output. */
   MODIFY_REG(RCC->D2CCIP2R, RCC_D2CCIP2R_USBSEL_Msk, RCC_D2CCIP2R_USBSEL_0);
@@ -42,21 +37,21 @@ bool usb_console_write_bytes(const char *data, size_t length) {
     return true;
   /* Buffer early boot logs until the host opens CDC. */
   size_t used =
-      (size_t)((tx_head + USB_QUEUE_CAPACITY - tx_tail) % USB_QUEUE_CAPACITY);
-  if (length > USB_QUEUE_CAPACITY - 1U - used)
+      (size_t)((tx_head + sizeof(tx_queue) - tx_tail) % sizeof(tx_queue));
+  if (length > sizeof(tx_queue) - 1U - used)
     return false;
-  size_t first = USB_QUEUE_CAPACITY - tx_head;
+  size_t first = sizeof(tx_queue) - tx_head;
   if (first > length)
     first = length;
   memcpy(&tx_queue[tx_head], data, first);
   if (length > first)
     memcpy(tx_queue, data + first, length - first);
-  tx_head = (uint16_t)((tx_head + length) % USB_QUEUE_CAPACITY);
+  tx_head = (uint16_t)((tx_head + length) % sizeof(tx_queue));
   return true;
 }
 
-void usb_task(void) {
-  if (!board_usb_vbus_present()) {
+void usb_task(bool vbus_present) {
+  if (!vbus_present) {
     if (tud_inited())
       (void)tusb_deinit(0U);
     return;
@@ -84,7 +79,7 @@ void usb_task(void) {
     if (!available)
       break;
     size_t n = tx_head > tx_tail ? (size_t)(tx_head - tx_tail)
-                                 : (size_t)(USB_QUEUE_CAPACITY - tx_tail);
+                                 : sizeof(tx_queue) - tx_tail;
     if (n > (size_t)available)
       n = available;
     if (n > budget)
@@ -92,7 +87,7 @@ void usb_task(void) {
     uint32_t sent = tud_cdc_write(&tx_queue[tx_tail], (uint32_t)n);
     if (!sent)
       break;
-    tx_tail = (uint16_t)((tx_tail + sent) % USB_QUEUE_CAPACITY);
+    tx_tail = (uint16_t)((tx_tail + sent) % sizeof(tx_queue));
     budget -= sent;
   }
   tud_cdc_write_flush();

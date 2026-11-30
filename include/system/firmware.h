@@ -9,6 +9,7 @@
 typedef struct {
   bool usb_ready;
   bool vbus_present;
+  bool charger_power_good;
   bool charge_inhibited;
   bool efuse_power_good;
   bool radar_ready;

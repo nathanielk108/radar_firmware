@@ -15,7 +15,8 @@
 
 #define CFG_TUD_CDC_RX_BUFSIZE 64
 #define CFG_TUD_CDC_TX_BUFSIZE 64
-/* The board qualifies VBUS through the BQ25883 power-good pin. */
+/* R32/R33 put only 1.6 V on PA9 at 5 V VBUS. Supply presence is checked in
+ * software before starting TinyUSB's device controller. */
 #define CFG_TUD_VBUS_DETECT_HW 0
 
 #define CFG_TUD_DWC2_DMA_ENABLE 0
