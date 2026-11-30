@@ -1,15 +1,17 @@
 import contextlib
 import io
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from capture_radar_usb import collect, receive_lines
-from read_radar_capture import read_manifest
+from capture_radar_usb import collect, main, receive_lines
+from read_radar_capture import HEADER, indexed_captures, read_manifest
 
 
 class ReplayPort:
@@ -34,6 +36,9 @@ class ReplayPort:
     if command == b"run status\r":
       self.data.extend(self.status_reply)
 
+  def reset_input_buffer(self):
+    pass
+
 
 class UsbCollectorTests(unittest.TestCase):
   header = b"# radar_usb=1,tag=probe,gain_mv=2500,captures=2,chirps=1,interval_us=0,gap_ms=0\r\n"
@@ -52,7 +57,7 @@ class UsbCollectorTests(unittest.TestCase):
   def replay(self, body, reply=b""):
     port = ReplayPort(self.header + body, reply)
     self.stderr = io.StringIO()
-    with contextlib.redirect_stderr(self.stderr):
+    with contextlib.redirect_stderr(self.stderr), contextlib.redirect_stdout(io.StringIO()):
       result = collect(receive_lines(port, 1), self.args, port)
     return result, port.commands
 
@@ -66,6 +71,33 @@ class UsbCollectorTests(unittest.TestCase):
     self.assertEqual(read_manifest((self.output / "R0000000.CSV").read_bytes()).status, "capture_error")
     self.assertEqual((self.output / "capture_error.txt").read_text(), "USB capture error: DMA error\n")
     self.assertIn("DMA error", self.stderr.getvalue())
+
+  def test_default_cli_captures_full_frame(self):
+    metadata = HEADER.pack(b"RDR1", HEADER.size, 128, 17, 240000000, -150, 400000,
+                           767708, 800000, 194997787, 5705000000, 2500, 187440, 64)
+    samples = struct.pack("<16384h", *range(-8192, 8192))
+    payload = metadata + samples
+    chunks = [metadata] + [samples[i:i + 64] for i in range(0, len(samples), 64)]
+    port = ReplayPort(
+        b"# radar_usb=1,tag=probe,gain_mv=2500,captures=1,chirps=64,interval_us=781,gap_ms=0\r\n"
+        + f"# capture=1,first_sample_us=10,bytes={len(payload)}\r\n".encode()
+        + b"".join(b"# data=" + chunk.hex().encode() + b"\r\n" for chunk in chunks)
+        + b"# status=complete,saved=1\r\n")
+    serial = SimpleNamespace(Serial=lambda *args, **kwargs: contextlib.nullcontext(port))
+    argv = ["capture_radar_usb.py", "COM1", "probe", "-o", str(self.output)]
+    stdout = io.StringIO()
+    with patch.dict(sys.modules, {"serial": serial}), patch.object(sys, "argv", argv), \
+        contextlib.redirect_stdout(stdout):
+      self.assertEqual(main(), 0)
+    self.assertEqual(port.commands, [b"run-usb probe 1 64 781 0\r"])
+    self.assertIn("128 samples/channel/chirp, 317.5 us sampled, 194.998 MHz programmed",
+                  stdout.getvalue())
+    manifest = self.output / "R0000000.CSV"
+    run = read_manifest(manifest.read_bytes())
+    self.assertEqual(run.status, "complete")
+    (path, header), = indexed_captures(manifest, run)
+    self.assertEqual((header.samples, header.chirp_count), (128, 64))
+    self.assertEqual(path.read_bytes(), payload)
 
   def test_legacy_error_uses_only_matching_status(self):
     footer = b"# status=capture_error,saved=0\r\n"

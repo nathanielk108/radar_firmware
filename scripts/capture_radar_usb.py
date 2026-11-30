@@ -21,7 +21,7 @@ FOOTER = re.compile(r"# status=(complete|stopped|capture_error|usb_error),saved=
 COLUMNS = "index,file,sequence,first_sample_us\n"
 
 
-def receive_lines(port, timeout):
+def receive_lines(port, timeout, progress_prefixes=(b"# radar_usb=", b"# capture=", b"# data=")):
   """Read whole lines without asking the serial driver for each byte."""
   pending = bytearray()
   deadline = time.monotonic() + timeout
@@ -30,7 +30,7 @@ def receive_lines(port, timeout):
     while b"\n" in pending:
       line, _, pending = pending.partition(b"\n")
       yield line.rstrip(b"\r").decode("ascii", errors="replace")
-      if line.startswith((b"# radar_usb=", b"# capture=", b"# data=")):
+      if line.startswith(progress_prefixes):
         deadline = time.monotonic() + timeout
     if len(pending) > 4096:
       raise ValueError("USB stream contains an overlong line")
@@ -61,7 +61,7 @@ def save_capture(payload, run, directory, index):
   with temporary.open("xb") as stream:
     stream.write(payload)
   temporary.rename(path)
-  return name, header.sequence
+  return name, header
 
 
 def query_capture_error(port, saved, requested):
@@ -116,10 +116,14 @@ def collect(lines, args, port=None):
           raise ValueError(f"capture {index} declared {size} bytes; received {len(frame)} bytes followed by {len(chunk)} more")
         frame.extend(chunk)
         if len(frame) == size:
-          name, sequence = save_capture(frame, run, args.output, index)
-          manifest.write(f"{index},{name},{sequence},{timestamp}\n")
+          name, header = save_capture(frame, run, args.output, index)
+          manifest.write(f"{index},{name},{header.sequence},{timestamp}\n")
           manifest.flush()
           completed += 1
+          if completed == 1:
+            duration_us = (header.samples - 1) * 1000000 / header.sample_rate_hz
+            print(f"Captured {header.chirp_count} chirp(s), {header.samples} samples/channel/chirp, "
+                  f"{duration_us:g} us sampled, {header.bandwidth_hz / 1e6:.3f} MHz programmed")
           frame = None
       elif line.startswith("# status="):
         match = FOOTER.fullmatch(line)
@@ -154,8 +158,10 @@ def main():
   parser.add_argument("port", help="USB CDC port, such as COM13")
   parser.add_argument("tag", help="run label, up to 16 letters, digits, hyphens or underscores")
   parser.add_argument("-n", "--captures", type=int, default=1)
-  parser.add_argument("--chirps", type=int, default=1, help="chirps per capture, 1 through 64")
-  parser.add_argument("--interval-us", type=int, help="chirp repetition interval for a train")
+  parser.add_argument("--chirps", type=int, default=64,
+                      help="chirps per frame, 1 through 64 (default: 64)")
+  parser.add_argument("--interval-us", type=int,
+                      help="chirp start-to-start interval in µs (default: 781 for a train, 0 for one chirp)")
   parser.add_argument("--gap-ms", type=int, default=0, help="delay between captures")
   parser.add_argument("--timeout", type=float, default=5, help="USB run inactivity timeout in seconds")
   parser.add_argument("-o", "--output", type=Path, required=True, help="new output directory")
@@ -165,7 +171,7 @@ def main():
   if not (1 <= args.captures <= 1000 and 1 <= args.chirps <= 64 and 0 <= args.gap_ms <= 60000):
     parser.error("use 1 to 1000 captures, 1 to 64 chirps and a gap of 0 to 60000 ms")
   if args.interval_us is None:
-    args.interval_us = 0 if args.chirps == 1 else 1000
+    args.interval_us = 0 if args.chirps == 1 else 781
   interval_min, interval_max = (0, 0) if args.chirps == 1 else (500, 10000)
   if not interval_min <= args.interval_us <= interval_max:
     parser.error(f"interval must be {interval_min} to {interval_max} µs with {args.chirps} chirps")
