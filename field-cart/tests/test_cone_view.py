@@ -1,7 +1,9 @@
 import math
 import unittest
 
-from radar.cone_view import cart_pixel, current_return, polar_pixel, render_cone
+from PIL import ImageColor
+
+from radar.cone_view import ASSUMED, cart_pixel, cone_display, current_return, polar_pixel, render_cone
 from radar.live_range_view import RangeHistory
 from test_live_range_view import frame
 
@@ -19,6 +21,53 @@ def sample(sequence, point=False, **fields):
 
 
 class ConeTests(unittest.TestCase):
+    def test_unresolved_range_is_drawn_at_its_own_distance(self):
+        for radius, status in ((6.,'provisional'), (18.5,'consensus')):
+            h=RangeHistory()
+            h.push(sample(16,display_range_ft=radius,range_display_status=status))
+            self.assertEqual(cone_display(h),dict(kind='assumed-center',point=None,age=None,
+                range_ft=radius,forward_ft=radius,right_ft=0.,bearing_deg=0.))
+            for size, origin, scale in [((460,300),(230,193),6.15), ((1100,545),(398,495),21.25)]:
+                im=render_cone(h,size)
+                self.assertEqual(im.getpixel(polar_pixel(origin,scale,radius,0)),ImageColor.getrgb(ASSUMED))
+            self.assertIsNone(h.frames[-1]['cone_point'])
+            self.assertFalse(h.frames[-1]['coordinates']['bearing_supported'])
+            self.assertEqual(current_return(h),(None,None))
+
+    def test_center_fill_requires_a_current_usable_range(self):
+        h=RangeHistory()
+        self.assertEqual(cone_display(h)['kind'],'none')
+        for fields in [dict(display_range_ft=None),dict(display_range_ft=float('nan')),dict(display_range_ft=21),
+                       dict(range_display_status='weak'),dict(range_display_status='waiting'),
+                       dict(range_display_status='unresolved'),dict(stale=True),dict(continuity_reset=True),
+                       dict(sequence_gap=True),dict(rx_valid=[True,False]),dict(axis_kind='apparent range')]:
+            with self.subTest(fields=fields):
+                h.reset()
+                h.push(sample(16,point=True))
+                h.push(sample(17,experimental_bearing_updated=True,**fields))
+                self.assertEqual(cone_display(h)['kind'],'none')
+        h.push(sample(18))
+        for state in ('Paused','Stopped','Awaiting fresh radar','Replay finished'):
+            h.mode=state
+            self.assertEqual(cone_display(h)['kind'],'none')
+        h.push(sample(19,replay=True))
+        h.mode='Replay finished'
+        self.assertEqual(cone_display(h)['kind'],'assumed-center')
+
+    def test_signed_or_centered_numerical_bearing_takes_precedence(self):
+        for angle in (-12.,0.,12.):
+            h=RangeHistory()
+            f=sample(16,point=True)
+            f['experimental_wall_point'].update(bearing_deg=angle,right_ft=10*math.sin(math.radians(angle)),
+                                              forward_ft=10*math.cos(math.radians(angle)))
+            h.push(f)
+            self.assertEqual(cone_display(h)['kind'],'point')
+            self.assertEqual(cone_display(h)['bearing_deg'],angle)
+            h.push(sample(17))
+            self.assertEqual(cone_display(h)['kind'],'point')
+            h.push(sample(18,experimental_bearing_updated=True))
+            self.assertEqual(cone_display(h)['kind'],'assumed-center')
+
     def test_signed_polar_coordinates_use_equal_scales(self):
         self.assertEqual(cart_pixel((250,510),20,10,-4), (170,310))
         self.assertEqual(cart_pixel((250,510),20,10,4), (330,310))

@@ -1,11 +1,11 @@
 {
-  "verified_utc": "2026-12-09T22:29:24.161723+00:00",
-  "verified_application_version": "1.6.2",
+  "verified_utc": "2026-12-09T22:46:24.737403+00:00",
+  "verified_application_version": "1.6.3",
   "method": "Windows AppContainer with no network capabilities. Normal-context positive controls used the same endpoints.",
   "package_sha256": {
     "Launch Field Cart.cmd": "3f3cfae7fe708533f9e6a1b276d54c824442abdad7e6dc75188f63e2699375a8",
-    "bin/FieldCart.exe": "15f3b3e0b170eee7a91011feee7860f4086c1e8e9fc97dc670bb93c5d12ba09f",
-    "runtime_tree": "67b3a81bffa454ec21510fc671b6d4a1f1fa471a3a063e0f0353d38b9b50bc34"
+    "bin/FieldCart.exe": "08159d08fcdb35f39325038849ec7bc2c6f4164995feb82017b78ec3ec0defd5",
+    "runtime_tree": "d4bac0d0b562dea8e4307e5393838656aa94a7ce975a72b4c3beedd4d61eef8b"
   },
   "results": {
     "physical_recording_identity": {
@@ -54,7 +54,7 @@
       "range_width": 1176,
       "opens_on_live_radar": true,
       "run_button": "\u25b6  Run",
-      "version": "1.6.2"
+      "version": "1.6.3"
     },
     "no_argument_launcher": {
       "appcontainer": 1,
@@ -444,7 +444,7 @@
             "at_sector_edge": false,
             "source_sequence": 16,
             "continuity_epoch": 1,
-            "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+            "model_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
             "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
             "branch": "far-local",
             "branch_id": "1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805",
@@ -510,6 +510,328 @@
       "run_enabled": true,
       "input": "Saved simultaneous scope recordings through the live replay reader"
     },
+    "cone_replays": [
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.6.3",
+          "session": "20261209T221711.098103Z-live-wall-range-749ea",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "current": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null
+            },
+            "image": "20261209T221711.098103Z-live-wall-range-749ea-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "c9aabe410f367660f5a0bc95a7ea091605befbc9905910b7d8295742ba727e1a"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null
+            },
+            "image": "20261209T221711.098103Z-live-wall-range-749ea-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          }
+        },
+        "raw_identity": {
+          "sha256": "1059891680479e1901d74a39e396b4e17bd9a81941b1a2d5f2614dee9834d818",
+          "files": 76,
+          "bytes": 17442118
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.6.3",
+          "session": "20261209T223246.351244Z-live-wall-range-2cd10",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "status": "experimental",
+                "bearing_deg": 18.55073045188206,
+                "forward_ft": 13.798997810955555,
+                "right_ft": 4.630669762637485,
+                "range_ft": 14.555254825572835,
+                "group_span_deg": [
+                  17.472387532105714,
+                  19.6153689712324
+                ],
+                "in_family": 4,
+                "range_domain_ft": [
+                  5.97802646162037,
+                  19.510986769189813
+                ],
+                "sector_deg": [
+                  -19.177030253251417,
+                  19.65382405805331
+                ],
+                "qualified": false,
+                "median_deg": 18.55073045188206,
+                "at_sector_edge": false,
+                "source_sequence": 16,
+                "continuity_epoch": 1,
+                "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+                "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                "branch": "mesh",
+                "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                "reason": "At least three disjoint groups agree within 5 degrees",
+                "registered": false
+              },
+              "age": 0.0,
+              "range_ft": 14.555254825572835,
+              "forward_ft": 13.798997810955555,
+              "right_ft": 4.630669762637485,
+              "bearing_deg": 18.55073045188206
+            },
+            "image": "20261209T223246.351244Z-live-wall-range-2cd10-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "2773de35e85368bb5d04d936b3b0b5b3e9c1ac2b32be0da02e58fe4b59b91b65"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null
+            },
+            "image": "20261209T223246.351244Z-live-wall-range-2cd10-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          }
+        },
+        "raw_identity": {
+          "sha256": "e97f389d707a5cd3cc284af96d2de39360ea6a66274ab79a0d2d7507a487d5e0",
+          "files": 77,
+          "bytes": 17469098
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.6.3",
+          "session": "20261209T223511.863269Z-live-wall-range-fcd51",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "current": {
+            "display": {
+              "kind": "assumed-center",
+              "point": null,
+              "age": null,
+              "range_ft": 18.494426370499156,
+              "forward_ft": 18.494426370499156,
+              "right_ft": 0.0,
+              "bearing_deg": 0.0
+            },
+            "image": "20261209T223511.863269Z-live-wall-range-fcd51-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "f4dcb943092700a346077ab31c572f32e53d8e86a1c800ae5f65582a26455065"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null
+            },
+            "image": "20261209T223511.863269Z-live-wall-range-fcd51-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          }
+        },
+        "raw_identity": {
+          "sha256": "9fca1754407ec01a911ccaff6168f65d34e49759622198fec79f4a7bcdc641bb",
+          "files": 77,
+          "bytes": 17469326
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.6.3",
+          "session": "20261209T223815.348027Z-live-wall-range-d89bd",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "current": {
+            "display": {
+              "kind": "assumed-center",
+              "point": null,
+              "age": null,
+              "range_ft": 18.049681196071987,
+              "forward_ft": 18.049681196071987,
+              "right_ft": 0.0,
+              "bearing_deg": 0.0
+            },
+            "image": "20261209T223815.348027Z-live-wall-range-d89bd-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "821f1dd81142eb42bf794305e16f1db83ca32b91e62f1793a4cec09168a6a593"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null
+            },
+            "image": "20261209T223815.348027Z-live-wall-range-d89bd-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          }
+        },
+        "raw_identity": {
+          "sha256": "7fe3e1b7997f59fee8327327dfe1472c739b6aeff457e59aa8fef3919b6c6a66",
+          "files": 77,
+          "bytes": 17469138
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      }
+    ],
     "profile_removed": true
-  }
+  },
+  "measured_cone_checks": [
+    {
+      "stage": "cone-repeat-01",
+      "session": "20261209T221711.098103Z-live-wall-range-749ea",
+      "display_kind": "none",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "rgb_sha256": "c9aabe410f367660f5a0bc95a7ea091605befbc9905910b7d8295742ba727e1a"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+        }
+      ]
+    },
+    {
+      "stage": "cone-repeat-04",
+      "session": "20261209T223246.351244Z-live-wall-range-2cd10",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 758,
+          "rgb_sha256": "2773de35e85368bb5d04d936b3b0b5b3e9c1ac2b32be0da02e58fe4b59b91b65"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+        }
+      ]
+    },
+    {
+      "stage": "cone-repeat-05",
+      "session": "20261209T223511.863269Z-live-wall-range-fcd51",
+      "display_kind": "assumed-center",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 219,
+          "point_pixels": 0,
+          "rgb_sha256": "f4dcb943092700a346077ab31c572f32e53d8e86a1c800ae5f65582a26455065"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+        }
+      ]
+    },
+    {
+      "stage": "cone-repeat-06",
+      "session": "20261209T223815.348027Z-live-wall-range-d89bd",
+      "display_kind": "assumed-center",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 223,
+          "point_pixels": 0,
+          "rgb_sha256": "821f1dd81142eb42bf794305e16f1db83ca32b91e62f1793a4cec09168a6a593"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+        }
+      ]
+    }
+  ]
 }

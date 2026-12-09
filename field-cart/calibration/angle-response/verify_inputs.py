@@ -25,6 +25,14 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def fixture_matches(path, expected):
+    """Git may check out the published Windows JSON with LF line endings."""
+    data=path.read_bytes()
+    if hashlib.sha256(data).hexdigest()==expected:
+        return True
+    return b'\r' not in data and hashlib.sha256(data.replace(b'\n',b'\r\n')).hexdigest()==expected
+
+
 def source_groups(session):
     """Four disjoint sets of four chronological signed waveforms, including their capture metadata."""
     groups = []
@@ -49,7 +57,7 @@ def verify(layout=None):
     for v in visits:
         path = HERE / "visits" / (v["key"] + ".json")
         d = read(path)
-        if (sha(path) != v["file_sha256"] or d["id"] != v["id"]
+        if (not fixture_matches(path,v["file_sha256"]) or d["id"] != v["id"]
                 or digest({k:x for k,x in d.items() if k != "id"}) != d["id"]
                 or d["key"] != v["key"] or d["session"] != v["session"]
                 or d["model_id"] != BASELINE_MODEL or len(d["groups"]) != 4):

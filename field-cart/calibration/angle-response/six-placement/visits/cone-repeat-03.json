@@ -1,0 +1,62 @@
+{
+  "key": "cone-repeat-03",
+  "session": "20261209T223102.876103Z-live-wall-range-e545b",
+  "survey_ft": [
+    14.0,
+    -3.0
+  ],
+  "groups": [
+    {
+      "feature": [
+        25.62567031920309,
+        1.445206636392343
+      ],
+      "range_ft": 14.618789850491002,
+      "min_power_over_empty_db": [
+        27.47362550423505,
+        23.89222296129502
+      ]
+    },
+    {
+      "feature": [
+        27.015043232973085,
+        1.171324443920348
+      ],
+      "range_ft": 13.60222945180034,
+      "min_power_over_empty_db": [
+        22.078567561675722,
+        14.20300024679739
+      ]
+    },
+    {
+      "feature": [
+        18.850033384709455,
+        0.5949259970844054
+      ],
+      "range_ft": 1.4035046675123897,
+      "min_power_over_empty_db": [
+        3.826833357886495,
+        4.477398507669526
+      ]
+    },
+    {
+      "feature": [
+        22.951554095639757,
+        1.7745222995571854
+      ],
+      "range_ft": 14.618789850491002,
+      "min_power_over_empty_db": [
+        20.576637395251403,
+        18.118434927931023
+      ]
+    }
+  ],
+  "range_ft": 14.27993638426078,
+  "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+  "point": null,
+  "diagnostic": null,
+  "projections": [],
+  "reason": "At least one paired range lies outside the surveyed radial coverage",
+  "prediction_id": "ecceb9bebc1f6a3a858b83d178aa1a4cbf7b3fe034e54101c54a8b07c53ed4e3",
+  "id": "36d8d507893ca7046b166061a79dded1db4fae2921adf54834cb4dcafbbbd705"
+}

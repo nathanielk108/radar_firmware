@@ -46,10 +46,19 @@ class SignedCalibrationTests(unittest.TestCase):
         rows=RIGHT_REPEAT
         result=predict_groups(load_profile(),rows)
         self.assertAlmostEqual(result['angle_response']['raw_bearing_deg'],6.20834253,places=5)
-        self.assertAlmostEqual(result['bearing_deg'],13.17395205,places=5)
+        self.assertAlmostEqual(result['bearing_deg'],12.93424230,places=5)
         self.assertAlmostEqual(math.hypot(result['forward_ft'],result['right_ft']),result['range_ft'])
         weak=[dict(r,min_power_over_empty_db=[3.1,6.2]) for r in rows]
         self.assertIsNone(predict_groups(load_profile(),weak)['bearing_deg'])
+
+    def test_six_placements_are_in_the_26_visit_release_cohort_once(self):
+        model=load_profile()
+        response=model['angle_response']
+        self.assertEqual(len(response['source_visit_ids']),26)
+        self.assertEqual(len(set(response['source_visit_ids'])),26)
+        self.assertEqual(response['previous_profile_id'],'32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada')
+        self.assertEqual(response['fit_sha256'],'bab4a434df4d3cb640600e704fed6cc991b687592212269701eac033f22faa2d')
+        self.assertEqual(model['id'],'b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc')
 
 
 RIGHT_REPEAT = [

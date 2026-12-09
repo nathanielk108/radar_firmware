@@ -1,0 +1,156 @@
+{
+  "key": "cone-repeat-04",
+  "session": "20261209T223246.351244Z-live-wall-range-2cd10",
+  "survey_ft": [
+    14.0,
+    3.0
+  ],
+  "groups": [
+    {
+      "feature": [
+        26.71765645139147,
+        1.1745457805406598
+      ],
+      "range_ft": 14.618789850491002,
+      "min_power_over_empty_db": [
+        19.439182988843854,
+        15.422757467344761
+      ]
+    },
+    {
+      "feature": [
+        27.768916619383162,
+        1.3737933204329007
+      ],
+      "range_ft": 14.364649750818337,
+      "min_power_over_empty_db": [
+        18.512544229746165,
+        12.02047122171078
+      ]
+    },
+    {
+      "feature": [
+        27.271721839747762,
+        1.152913786727183
+      ],
+      "range_ft": 14.618789850491002,
+      "min_power_over_empty_db": [
+        18.48730340541499,
+        12.999017098879236
+      ]
+    },
+    {
+      "feature": [
+        27.421524784973425,
+        1.3049896062312087
+      ],
+      "range_ft": 14.618789850491002,
+      "min_power_over_empty_db": [
+        22.536331474569074,
+        16.941226608956285
+      ]
+    }
+  ],
+  "range_ft": 14.555254825572835,
+  "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+  "point": {
+    "status": "experimental",
+    "bearing_deg": 18.55073045188206,
+    "forward_ft": 13.798997810955555,
+    "right_ft": 4.630669762637485,
+    "range_ft": 14.555254825572835,
+    "group_span_deg": [
+      17.472387532105714,
+      19.6153689712324
+    ],
+    "in_family": 4,
+    "range_domain_ft": [
+      5.97802646162037,
+      19.510986769189813
+    ],
+    "sector_deg": [
+      -19.177030253251417,
+      19.65382405805331
+    ],
+    "qualified": false,
+    "median_deg": 18.55073045188206,
+    "at_sector_edge": false,
+    "source_sequence": 16,
+    "continuity_epoch": 1,
+    "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+    "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+    "branch": "mesh",
+    "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+    "reason": "At least three disjoint groups agree within 5 degrees",
+    "registered": false
+  },
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": 17.472387532105714,
+      "nearest_deg": 13.34915004559087,
+      "distance_sd": 1.4873332673300617,
+      "sector_deg": [
+        -19.296228704451888,
+        19.636895235343154
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "",
+      "raw_angle_deg": 13.34915004559087
+    },
+    {
+      "angle": 19.6153689712324,
+      "nearest_deg": 19.5014646536619,
+      "distance_sd": 1.1453832007695113,
+      "sector_deg": [
+        -18.81943489965,
+        19.5014646536619
+      ],
+      "anchors": [
+        3,
+        6
+      ],
+      "reason": "",
+      "raw_angle_deg": 19.5014646536619
+    },
+    {
+      "angle": 17.98988310936076,
+      "nearest_deg": 14.508655935871996,
+      "distance_sd": 1.698994812678719,
+      "sector_deg": [
+        -19.296228704451888,
+        19.636895235343154
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "",
+      "raw_angle_deg": 14.508655935871996
+    },
+    {
+      "angle": 19.032591143302774,
+      "nearest_deg": 17.417991451819503,
+      "distance_sd": 1.2956367793346637,
+      "sector_deg": [
+        -19.296228704451888,
+        19.636895235343154
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "",
+      "raw_angle_deg": 17.417991451819503
+    }
+  ],
+  "reason": "At least three disjoint groups agree within 5 degrees",
+  "prediction_id": "40606ef736422180b0e20ba24ca83fcd3273a6975bd662eccecfcc754ddb986e",
+  "id": "e951627d80c128575ef74e2e774ad1a717a1ba7cc98b9750878c983700df5401"
+}

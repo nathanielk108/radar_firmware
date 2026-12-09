@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--app-source", type=Path, default=HERE.parent.parent,
                     help="Application source containing the released radar package")
+parser.add_argument("--layout", type=Path, help="Also verify signed native waveform and capture hashes")
 args = parser.parse_args()
 sys.path.insert(0, str(args.app_source.resolve()))
 from radar import store
@@ -36,9 +37,9 @@ PARENT = routed(read(HERE.parent/'mirror/parent-mesh.json'), '5f3722b80d6b9e9eec
 MAX_WING = max(a['radar_radius_ft'] for a in BASE['anchors'] if a['name'].startswith('short_outer')) + RESOLUTION/2
 
 
-def rows():
+def rows(files=None):
     result=[]
-    for f in sorted((HERE/'visits').glob('*.json')):
+    for f in sorted((HERE/'visits').glob('*.json')) if files is None else files:
         data=store.read(f)
         groups=data['groups']
         radii=[g['range_ft'] for g in groups if isinstance(g,dict) and g.get('range_ft') is not None]
@@ -111,7 +112,7 @@ def fit():
 
 
 if __name__ == "__main__":
-    catalog = verify()
+    catalog = verify(args.layout)
     result = fit()
     reference = read(HERE / "response-fit.json")
     if result != reference:

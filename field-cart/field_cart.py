@@ -901,6 +901,10 @@ def main():
         from radar.verify import run_tests
         dest=Path(sys.argv[sys.argv.index("--self-test")+1]);run_tests(dest);return
     root=tk.Tk();app=Console(root)
+    if "--verify-cone-recording" in sys.argv:
+        from radar.verify import replay_cone
+        i=sys.argv.index("--verify-cone-recording")
+        replay_cone(app,Path(sys.argv[i+1]),Path(sys.argv[i+2]))
     if "--verify-recording" in sys.argv:
         from radar.verify import replay_gui
         i=sys.argv.index("--verify-recording")

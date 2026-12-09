@@ -18,6 +18,7 @@ INK = '#ecf4ef'
 MUTED = '#a2b9be'
 TEAL = '#80d6cb'
 TARGET = '#ffdb83'
+ASSUMED = '#9ed7ff'
 HALF_ANGLE = 30
 MAX_FT = 20
 face = lru_cache(maxsize=48)(font)
@@ -86,6 +87,24 @@ def current_return(history):
     return None, None
 
 
+def cone_display(history):
+    """Describe this cone frame without writing display assumptions into the measurements."""
+    point, age = current_return(history)
+    if point:
+        return dict(kind='point', point=point, age=age, range_ft=point['range_ft'],
+                    forward_ft=point['forward_ft'], right_ft=point['right_ft'], bearing_deg=point['bearing_deg'])
+    if history.frames:
+        frame = history.frames[-1]
+        active = history.mode == 'Running' or (frame['replay'] and history.mode == 'Replay finished')
+        radius = frame['estimate']
+        if (active and radius is not None and not frame['cone_reset']
+                and frame['range_display_status'] in (None, 'consensus', 'provisional')):
+            return dict(kind='assumed-center', point=None, age=None, range_ft=radius,
+                        forward_ft=radius, right_ft=0., bearing_deg=0.)
+    return dict(kind='none', point=None, age=None, range_ft=None, forward_ft=None,
+                right_ft=None, bearing_deg=None)
+
+
 def render_cone(history, size=(1100,545)):
     w,h = (max(460,int(size[0])),max(300,int(size[1])))
     image = Image.new('RGB',(w,h),BG)
@@ -118,12 +137,12 @@ def render_cone(history, size=(1100,545)):
     frame = history.frames[-1] if history.frames else None
     replay = bool(frame and frame['replay'])
     show = bool(frame and (history.mode=='Running' or (replay and history.mode=='Replay finished')))
-    point,age = current_return(history)
-    radius = frame['estimate'] if show else None
+    display = cone_display(history)
+    point,age = display['point'],display['age']
+    radius = display['range_ft']
+    assumed = display['kind'] == 'assumed-center'
     # A custom layout can report a qualified angle outside this standard plan view.
     beyond_view = point is not None and abs(point['bearing_deg']) > HALF_ANGLE
-    if point is not None:
-        radius = point['range_ft']
     text((pad,10),'Cart-relative cone',19,INK,True)
     state = ('Replay' if replay and history.mode=='Running' else history.mode)
     text((w-pad,14),state,13,TEAL if show else MUTED,True,'ra')
@@ -160,23 +179,25 @@ def render_cone(history, size=(1100,545)):
             d.polygon([(tx,ty-6),(tx+6,ty),(tx,ty+6),(tx-6,ty)],outline=TARGET,width=2)
         else:
             d.ellipse((tx-6,ty-6,tx+6,ty+6),fill=TARGET,outline=BG,width=2)
-    elif radius is not None:
+    elif assumed:
         x,y=polar_pixel(origin,scale,radius,0)
-        label((x,y+13),feet(radius)+' range',TEAL,px=11)
+        d.ellipse((x-10,y-7,x+10,y+7),fill=ASSUMED,outline=BG,width=2)
+        label((x+14,y),feet(radius)+' range',ASSUMED,'lm',11)
     d.polygon([(origin[0],origin[1]-5),(origin[0]-5,origin[1]+4),(origin[0]+5,origin[1]+4)],fill=INK)
     text((origin[0],origin[1]+7),'RX midpoint',10,MUTED,False,'ma')
-    range_only = 'Provisional range' if frame and frame['range_display_status']=='provisional' else 'Range only'
+    provisional = bool(frame and frame['range_display_status']=='provisional')
     status = ('Outside cone view' if beyond_view else
               'Group median' if point and point.get('status')=='diagnostic' else
               'Recorded estimate' if point and replay else
-              'Position estimate' if point else range_only if radius is not None else
+              'Position estimate' if point else 'Center assumed' if assumed else
               'Awaiting a return' if history.mode=='Running' else history.mode)
     side = point['right_ft'] if point else None
     lateral = ('—' if side is None else 'Centered' if abs(side)<.5/12 else
                feet(abs(side))+(' right' if side>0 else ' left'))
-    values=[('Boresight',feet(point['forward_ft']) if point else '—'),
-            ('Lateral',lateral),('Angle',angle_text(point['bearing_deg']) if point else '—'),
-            ('Radial range',feet(radius) if radius is not None else '—')]
+    values=[('Boresight'+(' (assumed)' if assumed else ''),feet(display['forward_ft']) if radius is not None else '—'),
+            ('Lateral'+(' (assumed)' if assumed else ''),'0 in' if assumed else lateral),
+            ('Angle'+(' (assumed)' if assumed else ''),'0°' if assumed else angle_text(point['bearing_deg']) if point else '—'),
+            ('Provisional range' if provisional else 'Radial range',feet(radius) if radius is not None else '—')]
     if compact:
         col=(w-2*pad)/4
         for i,(name,value) in enumerate(values):
@@ -186,7 +207,7 @@ def render_cone(history, size=(1100,545)):
     else:
         left=plot_right+pad
         d.rounded_rectangle((left,top,w-pad,plot_bottom),12,fill=PANEL,outline=GRID)
-        text((left+15,top+13),status,14,TARGET if point else MUTED,True)
+        text((left+15,top+13),status,14,TARGET if point else ASSUMED if assumed else MUTED,True)
         row=min(77,(plot_bottom-top-43)/4)
         for i,(name,value) in enumerate(values):
             y=top+43+i*row
@@ -196,6 +217,6 @@ def render_cone(history, size=(1100,545)):
     footer_text='Boresight is straight ahead   ·   Distances from the receiver midpoint'
     if point and age and age>0.05:footer_text=f'Last bearing {age:.1f} s ago   ·   Distances from the receiver midpoint'
     elif beyond_view:footer_text='Return is outside the ±30° display sector'
-    elif compact and radius is not None and point is None:footer_text=range_only+'   ·   Bearing unresolved'
+    elif assumed:footer_text='Blue marker assumes center   ·   Bearing unresolved'
     text((pad,h-7),footer_text,11,MUTED,False,'lb')
     return image

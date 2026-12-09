@@ -1,0 +1,107 @@
+{
+  "key": "cone-repeat-06",
+  "session": "20261209T223815.348027Z-live-wall-range-d89bd",
+  "survey_ft": [
+    18.0,
+    4.0
+  ],
+  "groups": [
+    {
+      "feature": [
+        28.713547819801434,
+        1.3023411722921558
+      ],
+      "range_ft": 18.17675124590832,
+      "min_power_over_empty_db": [
+        23.27296049452725,
+        16.594416134872223
+      ]
+    },
+    {
+      "feature": [
+        28.381513685895943,
+        1.3480458747536308
+      ],
+      "range_ft": 17.66847104656299,
+      "min_power_over_empty_db": [
+        23.202079432248333,
+        16.087048047088814
+      ]
+    },
+    {
+      "feature": [
+        28.055532619098223,
+        1.2679354343469356
+      ],
+      "range_ft": 18.17675124590832,
+      "min_power_over_empty_db": [
+        23.51809514313853,
+        17.06388598477126
+      ]
+    },
+    {
+      "feature": [
+        27.64020129271257,
+        1.157958365708178
+      ],
+      "range_ft": 18.17675124590832,
+      "min_power_over_empty_db": [
+        23.607533743557596,
+        16.19894623867652
+      ]
+    }
+  ],
+  "range_ft": 18.049681196071987,
+  "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+  "point": null,
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": null,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 8.635943543533292,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": "Receiver response exceeds the far calibration curve allowance"
+    },
+    {
+      "angle": null,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 8.150847508094326,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": "Receiver response exceeds the far calibration curve allowance"
+    },
+    {
+      "angle": null,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 7.579452438745561,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": "Receiver response exceeds the far calibration curve allowance"
+    },
+    {
+      "angle": null,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 6.961012119309323,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": "Receiver response exceeds the far calibration curve allowance"
+    }
+  ],
+  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+  "prediction_id": "762662f337985bda246c8ad4ea6aaa6d9ef82caf1d0cdc90e04d8a3089f9d086",
+  "id": "1dc5b9c973d682513fdb9376e52655709f0e3d4dccb0bacc262b99b31fc06f38"
+}

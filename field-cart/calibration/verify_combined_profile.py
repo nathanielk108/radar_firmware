@@ -1,4 +1,4 @@
-"""Rebuild the measured cart calibration for Field Cart 1.6.0 through 1.6.2."""
+"""Rebuild the measured cart calibration for Field Cart 1.6.0 through 1.6.3."""
 import argparse
 from pathlib import Path
 import runpy
@@ -18,6 +18,8 @@ FROZEN = {
               '527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761'),
     '1.6.2': ('23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a',
               '32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada'),
+    '1.6.3': ('23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a',
+              'b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc'),
 }
 FAR = '1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805'
 
@@ -26,13 +28,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('layout', type=Path, help='Extracted cart-j14-right-left field-data directory')
     parser.add_argument('--app-source', type=Path, default=APP, help='App source containing the radar package')
-    parser.add_argument('--release', choices=FROZEN, default='1.6.2', help='Frozen release to verify')
+    parser.add_argument('--release', choices=FROZEN, default='1.6.3', help='Frozen release to verify')
     args = parser.parse_args()
     base, _ = build(args.layout, HERE, args.app_source)
     if base != read(MIRROR / 'parent-mesh.json') or base['id'] != FROZEN['1.6.0'][0]:
         raise ValueError('Field data did not reproduce the original 13-anchor mesh.')
     mesh = base
-    if args.release in ('1.6.1','1.6.2'):
+    if args.release!='1.6.0':
         training = {side:read(MIRROR / (side+'-live-features.json')) for side in ('left','right')}
         mesh = rebuild(base, read(MIRROR / 'policy.json'), training)
         if mesh != read(MIRROR / 'mesh.json'):
@@ -45,9 +47,12 @@ def main():
             or any(profile.get(k) != v for k, v in mesh.items() if k != 'id')
             or digest({k:v for k,v in profile.items() if k != 'id'}) != routed_id):
         raise ValueError('The measured calibration inputs differ from the bundled profile.')
-    if args.release == '1.6.2':
-        subprocess.run([sys.executable, '-B', str(HERE/'angle-response/fit_response.py'),
-                        '--app-source', str(args.app_source.resolve())], check=True)
+    if args.release in ('1.6.2','1.6.3'):
+        script='verify_six.py' if args.release=='1.6.3' else 'fit_response.py'
+        command=[sys.executable, '-B', str(HERE/'angle-response'/script),'--app-source',str(args.app_source.resolve())]
+        if args.release=='1.6.3':
+            command.extend(['--layout',str(args.layout.resolve())])
+        subprocess.run(command,check=True)
     print(f"Verified Field Cart {args.release}: {len(mesh['anchors'])} measured anchors, "
           f"{len(mesh['triangles'])} triangles, far rule and routed profile {routed_id}")
 

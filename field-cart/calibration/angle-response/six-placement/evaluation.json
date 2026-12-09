@@ -1,0 +1,778 @@
+{
+  "schema": "unchanged-angular-magnitude-poststudy-v1",
+  "candidate_only": true,
+  "frozen_profile_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+  "through_stage": "cone-repeat-06",
+  "assumptions": [
+    "All visits at the same nominal (forward,right) mark are withheld together from angular magnitude fitting.",
+    "The detector, angular response curves, range-only gates, and their historical calibration remain frozen in every fold.",
+    "Each physical recording contributes at most one angular response. Diagnostic angles use the original half weight.",
+    "Projected individual groups from a withheld visit do not supply training targets.",
+    "Fits that include the measurement being scored are retrospective training scores."
+  ],
+  "archived_eligible": 11,
+  "fresh_eligible": 1,
+  "original_gains": {
+    "neutral_deg": 2.5,
+    "mesh": [
+      {
+        "range_ft": 6.25,
+        "left": 1.0,
+        "right": 1.0
+      },
+      {
+        "range_ft": 10.55,
+        "left": 1.109569472067845,
+        "right": 5.370290011121054
+      },
+      {
+        "range_ft": 14.75,
+        "left": 1.2526644386241277,
+        "right": 3.9312823941810042
+      }
+    ],
+    "far": [
+      {
+        "range_ft": 18.5,
+        "left": 1.0,
+        "right": 1.0
+      }
+    ]
+  },
+  "candidate_gains": {
+    "neutral_deg": 2.5,
+    "mesh": [
+      {
+        "range_ft": 6.25,
+        "left": 1.0,
+        "right": 1.0
+      },
+      {
+        "range_ft": 10.55,
+        "left": 1.109569472067845,
+        "right": 5.098242509277047
+      },
+      {
+        "range_ft": 14.75,
+        "left": 1.2526644386241277,
+        "right": 3.3058012726168466
+      }
+    ],
+    "far": [
+      {
+        "range_ft": 18.5,
+        "left": 1.0,
+        "right": 1.0
+      }
+    ]
+  },
+  "visits": [
+    {
+      "key": "blind-01",
+      "session": "20261209T210029.552226Z-live-wall-range-34548",
+      "source_visit_id": "3ebeca291ec2e66a5bf30fa31a1191e1897c9f1bbfde1c565236787f46974c02",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        -2
+      ],
+      "measured_range_ft": 10.361943180973853,
+      "released_status": "tentative",
+      "reason": "Same-side group evidence on a sparsely checked range slice",
+      "target_deg": -11.309932474020213,
+      "fit_role": "point",
+      "frozen_162_deg": -11.770398107947377,
+      "full_candidate_training_deg": -11.770398107947377,
+      "original_holdout_deg": -12.077507438062932,
+      "augmented_holdout_deg": -12.077507438062932,
+      "raw_deg": -11.3099429697448
+    },
+    {
+      "key": "blind-02",
+      "session": "20261209T211109.684788Z-live-wall-range-3601d",
+      "source_visit_id": "22a35348c7db12558c42c706c10bd2adacb5adc8077124390355b6f44062d8e8",
+      "cohort": "archived",
+      "mark_ft": [
+        12,
+        4
+      ],
+      "measured_range_ft": 13.030414227536841,
+      "released_status": "unresolved",
+      "reason": "The group median lies outside the surveyed angular sector at the mean range",
+      "target_deg": 18.43494882292201,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "center-repeat",
+      "session": "20261209T203947.045420Z-live-wall-range-1a272",
+      "source_visit_id": "8322d780fa36012ff20c427b296d10e9a845db926275aaf5be8f1f5910064004",
+      "cohort": "archived",
+      "mark_ft": [
+        15,
+        0
+      ],
+      "measured_range_ft": 14.555254825572835,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 0.0,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "center",
+      "session": "20261209T203352.800371Z-live-wall-range-80949",
+      "source_visit_id": "5702dbc38044943360627b1163b32429a13e2b86a41e4ff0b7ba7415a1b76372",
+      "cohort": "archived",
+      "mark_ft": [
+        15,
+        0
+      ],
+      "measured_range_ft": 14.87292995016367,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": 0.0,
+      "fit_role": "point",
+      "frozen_162_deg": 2.2205947600423483,
+      "full_candidate_training_deg": 2.2205947600423483,
+      "original_holdout_deg": 2.2205947600423483,
+      "augmented_holdout_deg": 2.2205947600423483,
+      "raw_deg": 2.2205947600423483
+    },
+    {
+      "key": "cone-repeat-01",
+      "session": "20261209T221711.098103Z-live-wall-range-749ea",
+      "source_visit_id": "f09559140bf5a049d0dab568f2f1df4cc1384b9caa074c718fdecda1dfb352bb",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        -4
+      ],
+      "measured_range_ft": null,
+      "released_status": "unresolved",
+      "reason": "At least one paired range lies outside the surveyed radial coverage",
+      "target_deg": -21.80140948635181,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "cone-repeat-02",
+      "session": "20261209T221850.946804Z-live-wall-range-4c053",
+      "source_visit_id": "63880ac2cf091f38ceec51dcb702c46891b80482c5c8746fbdda71b28b265b18",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        4
+      ],
+      "measured_range_ft": 10.55254825572835,
+      "released_status": "tentative",
+      "reason": "Same-side group evidence on a sparsely checked range slice",
+      "target_deg": 21.80140948635181,
+      "fit_role": "point",
+      "frozen_162_deg": 13.173952054935938,
+      "full_candidate_training_deg": 12.934242299665902,
+      "original_holdout_deg": 7.2240150914007915,
+      "augmented_holdout_deg": 6.419185734551052,
+      "raw_deg": 6.208342529445292
+    },
+    {
+      "key": "ext-01",
+      "session": "20261209T212227.417510Z-live-wall-range-01338",
+      "source_visit_id": "f887a6dda4f2a4c4ed0a283e966c865075c3cafd2703570085e5289f520abd67",
+      "cohort": "archived",
+      "mark_ft": [
+        6,
+        0
+      ],
+      "measured_range_ft": 5.97802646162037,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 0.0,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "ext-02",
+      "session": "20261209T212336.670939Z-live-wall-range-613ec",
+      "source_visit_id": "d7532d7870d927fe99ff39fee038c6b535332c3862a196a0e8ec14a28167fae4",
+      "cohort": "archived",
+      "mark_ft": [
+        6,
+        -2
+      ],
+      "measured_range_ft": null,
+      "released_status": "unresolved",
+      "reason": "At least one paired range lies outside the surveyed radial coverage",
+      "target_deg": -18.43494882292201,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "ext-03",
+      "session": "20261209T212445.991373Z-live-wall-range-0c866",
+      "source_visit_id": "809861641d32dfe05a6278c8c01e2659e7ec7adedb403ec99ecbbd43e90161f9",
+      "cohort": "archived",
+      "mark_ft": [
+        6,
+        2
+      ],
+      "measured_range_ft": 6.571020027523256,
+      "released_status": "unresolved",
+      "reason": "A unique paired experimental range is required in each group",
+      "target_deg": 18.43494882292201,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "ext-04",
+      "session": "20261209T212645.549247Z-live-wall-range-35682",
+      "source_visit_id": "73fae0c2bfc87510bf76bad1cf850927d4d9a32917c90b948f7d6f2ae74913d8",
+      "cohort": "archived",
+      "mark_ft": [
+        18,
+        0
+      ],
+      "measured_range_ft": 18.049681196071987,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": 0.0,
+      "fit_role": "point",
+      "frozen_162_deg": 0.681378504551191,
+      "full_candidate_training_deg": 0.681378504551191,
+      "original_holdout_deg": 0.681378504551191,
+      "augmented_holdout_deg": 0.681378504551191,
+      "raw_deg": 0.681378504551191
+    },
+    {
+      "key": "ext-05",
+      "session": "20261209T212814.471492Z-live-wall-range-758f5",
+      "source_visit_id": "6edfdede9f273aff2faa3887a933197428175b047316c4a35b9c0b766a7cbfa8",
+      "cohort": "archived",
+      "mark_ft": [
+        18,
+        -6
+      ],
+      "measured_range_ft": 19.510986769189813,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": -18.43494882292201,
+      "fit_role": "point",
+      "frozen_162_deg": -18.43494882292201,
+      "full_candidate_training_deg": -18.43494882292201,
+      "original_holdout_deg": -18.43494882292201,
+      "augmented_holdout_deg": -18.43494882292201,
+      "raw_deg": -18.43494882292201
+    },
+    {
+      "key": "ext-06",
+      "session": "20261209T212944.016120Z-live-wall-range-e23f0",
+      "source_visit_id": "ef28aea31f3fe76cbbbceb2ca6abeae5ae6860022622faf780831286ee5bea66",
+      "cohort": "archived",
+      "mark_ft": [
+        18,
+        6
+      ],
+      "measured_range_ft": 19.12977661968082,
+      "released_status": "unresolved",
+      "reason": "The four groups lack a stable, supported direction",
+      "target_deg": 18.43494882292201,
+      "fit_role": "diagnostic",
+      "frozen_162_deg": 17.791575464107073,
+      "full_candidate_training_deg": 17.791575464107073,
+      "original_holdout_deg": 17.791575464107073,
+      "augmented_holdout_deg": 17.791575464107073,
+      "raw_deg": 17.791575464107073
+    },
+    {
+      "key": "left",
+      "session": "20261209T203558.716168Z-live-wall-range-3b883",
+      "source_visit_id": "1da080661c05dd596b114592f6e822d946739fd889918bc258dee2ce07110ce7",
+      "cohort": "archived",
+      "mark_ft": [
+        14,
+        -5
+      ],
+      "measured_range_ft": 14.809394925245503,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": -19.65382405805331,
+      "fit_role": "point",
+      "frozen_162_deg": -16.50432231653012,
+      "full_candidate_training_deg": -16.50432231653012,
+      "original_holdout_deg": -15.88346255887868,
+      "augmented_holdout_deg": -15.88346255887868,
+      "raw_deg": -15.88346255887868
+    },
+    {
+      "key": "mirror-01",
+      "session": "20261209T215842.585823Z-live-wall-range-98a4c",
+      "source_visit_id": "9bab20fdb024262213e7462aa61a704eca800020dcdef365a89e21ef9e387ecf",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        -4
+      ],
+      "measured_range_ft": 11.569108654419013,
+      "released_status": "unresolved",
+      "reason": "At least one paired range lies outside the surveyed radial coverage",
+      "target_deg": -21.80140948635181,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "mirror-02",
+      "session": "20261209T220017.797926Z-live-wall-range-20a59",
+      "source_visit_id": "138b1941edd052040c329873aaefca32bc88c29f897794b0473c95802242713c",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        4
+      ],
+      "measured_range_ft": 12.077388853764342,
+      "released_status": "unresolved",
+      "reason": "At least one paired range lies outside the surveyed radial coverage",
+      "target_deg": 21.80140948635181,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "postext-blind-01",
+      "session": "20261209T213916.296902Z-live-wall-range-1e5b6",
+      "source_visit_id": "c9e88773879263824ff7c07e9a3ab90378469fea0c12e7742985ba39124a3458",
+      "cohort": "archived",
+      "mark_ft": [
+        15,
+        5
+      ],
+      "measured_range_ft": 15.825955323936164,
+      "released_status": "unresolved",
+      "reason": "The four groups give conflicting directions at the measured range",
+      "target_deg": 18.43494882292201,
+      "fit_role": "diagnostic",
+      "frozen_162_deg": 13.362116234228907,
+      "full_candidate_training_deg": 12.680192724503973,
+      "original_holdout_deg": 12.2582972518705,
+      "augmented_holdout_deg": 10.886016322885851,
+      "raw_deg": 7.830401463032233
+    },
+    {
+      "key": "postext-blind-02-redo01",
+      "session": "20261209T215340.288794Z-live-wall-range-b64ae",
+      "source_visit_id": "8e90e5f56d2a0ce6cf27d6e957f35629fa870b6b99038b936a2a33d3120ea955",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        4
+      ],
+      "measured_range_ft": 11.378503579664514,
+      "released_status": "tentative",
+      "reason": "Same-side group evidence on a sparsely checked range slice",
+      "target_deg": 21.80140948635181,
+      "fit_role": "point",
+      "frozen_162_deg": 21.80140948635181,
+      "full_candidate_training_deg": 21.80140948635181,
+      "original_holdout_deg": 21.80140948635181,
+      "augmented_holdout_deg": 21.80140948635181,
+      "raw_deg": 21.80140948635181
+    },
+    {
+      "key": "repeatability-01",
+      "session": "20261209T204926.643378Z-live-wall-range-b91fe",
+      "source_visit_id": "2e88a4472817775238fd21575f8e0759012f02ebd050eb49a3c388268ff54f11",
+      "cohort": "archived",
+      "mark_ft": [
+        15,
+        0
+      ],
+      "measured_range_ft": 15.000000000000002,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 0.0,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "repeatability-02-redo",
+      "session": "20261209T205219.034012Z-live-wall-range-0d795",
+      "source_visit_id": "bcce0507f731abf0bb5c3e230f9e9af07c10ee48794c210d1b9bd34eaa8c997c",
+      "cohort": "archived",
+      "mark_ft": [
+        14,
+        -5
+      ],
+      "measured_range_ft": 14.555254825572835,
+      "released_status": "tentative",
+      "reason": "Same-side centroid with substantial group-to-group scatter",
+      "target_deg": -19.65382405805331,
+      "fit_role": "point",
+      "frozen_162_deg": -19.177030253251417,
+      "full_candidate_training_deg": -19.177030253251417,
+      "original_holdout_deg": -19.177030253251417,
+      "augmented_holdout_deg": -19.177030253251417,
+      "raw_deg": -19.177030253251417
+    },
+    {
+      "key": "repeatability-03",
+      "session": "20261209T205357.507698Z-live-wall-range-5394a",
+      "source_visit_id": "68548d0bdace05a43feb1c2fec846600178f6045d6a3d3a0c8dec878ccbf0d96",
+      "cohort": "archived",
+      "mark_ft": [
+        14,
+        5
+      ],
+      "measured_range_ft": 15.762420299017995,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 19.65382405805331,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "right",
+      "session": "20261209T203746.797020Z-live-wall-range-d0fc2",
+      "source_visit_id": "335822df99054ef0c0887a86feb382e9bef8d112d5940a34a1b1058217510888",
+      "cohort": "archived",
+      "mark_ft": [
+        14,
+        5
+      ],
+      "measured_range_ft": 14.555254825572835,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": 19.65382405805331,
+      "fit_role": "point",
+      "frozen_162_deg": 19.579378438933663,
+      "full_candidate_training_deg": 19.565859026118872,
+      "original_holdout_deg": 19.579378438933663,
+      "augmented_holdout_deg": 19.565859026118872,
+      "raw_deg": 19.36069560800156
+    },
+    {
+      "key": "short-train-right",
+      "session": "20261209T210800.086073Z-live-wall-range-c0e3d",
+      "source_visit_id": "039567e3d9ad4cfc683a72fea102f5b0d76dd8588ea0ba928fc3e099c5602d89",
+      "cohort": "archived",
+      "mark_ft": [
+        10,
+        2
+      ],
+      "measured_range_ft": 10.870223380319185,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 11.309932474020213,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "cone-repeat-03",
+      "session": "20261209T223102.876103Z-live-wall-range-e545b",
+      "source_visit_id": "36d8d507893ca7046b166061a79dded1db4fae2921adf54834cb4dcafbbbd705",
+      "cohort": "fresh",
+      "mark_ft": [
+        14.0,
+        -3.0
+      ],
+      "measured_range_ft": 14.27993638426078,
+      "released_status": "unresolved",
+      "reason": "At least one paired range lies outside the surveyed radial coverage",
+      "target_deg": -12.094757077012101,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "cone-repeat-04",
+      "session": "20261209T223246.351244Z-live-wall-range-2cd10",
+      "source_visit_id": "e951627d80c128575ef74e2e774ad1a717a1ba7cc98b9750878c983700df5401",
+      "cohort": "fresh",
+      "mark_ft": [
+        14.0,
+        3.0
+      ],
+      "measured_range_ft": 14.555254825572835,
+      "released_status": "experimental",
+      "reason": "At least three disjoint groups agree within 5 degrees",
+      "target_deg": 12.094757077012101,
+      "fit_role": "point",
+      "frozen_162_deg": 18.55073045188206,
+      "full_candidate_training_deg": 18.364509074595556,
+      "original_holdout_deg": 18.55073045188206,
+      "augmented_holdout_deg": 18.55073045188206,
+      "raw_deg": 15.96332369384575
+    },
+    {
+      "key": "cone-repeat-05",
+      "session": "20261209T223511.863269Z-live-wall-range-fcd51",
+      "source_visit_id": "bb5d4aa023ab1bb030a6f2b50e385e09213cfd277830f0a97ed79072b347049e",
+      "cohort": "fresh",
+      "mark_ft": [
+        18.0,
+        -4.0
+      ],
+      "measured_range_ft": 18.494426370499156,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": -12.528807709151511,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    },
+    {
+      "key": "cone-repeat-06",
+      "session": "20261209T223815.348027Z-live-wall-range-d89bd",
+      "source_visit_id": "1dc5b9c973d682513fdb9376e52655709f0e3d4dccb0bacc262b99b31fc06f38",
+      "cohort": "fresh",
+      "mark_ft": [
+        18.0,
+        4.0
+      ],
+      "measured_range_ft": 18.049681196071987,
+      "released_status": "unresolved",
+      "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+      "target_deg": 12.528807709151511,
+      "fit_role": null,
+      "frozen_162_deg": null,
+      "full_candidate_training_deg": null,
+      "original_holdout_deg": null,
+      "augmented_holdout_deg": null
+    }
+  ],
+  "scores": {
+    "archived": {
+      "frozen_162_deg": {
+        "point": {
+          "visits": 22,
+          "outputs": 9,
+          "distinct_marks": 7,
+          "visit_mae_deg": 1.7434041661534785,
+          "mark_mae_deg": 1.3662515723586897
+        },
+        "diagnostic": {
+          "visits": 22,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 2.8581029737540202,
+          "mark_mae_deg": 2.8581029737540202
+        }
+      },
+      "full_candidate_training_deg": {
+        "point": {
+          "visits": 22,
+          "outputs": 9,
+          "distinct_marks": 7,
+          "visit_mae_deg": 1.771540740385126,
+          "mark_mae_deg": 1.385305042422948
+        },
+        "diagnostic": {
+          "visits": 22,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 3.199064728616487,
+          "mark_mae_deg": 3.199064728616487
+        }
+      },
+      "original_holdout_deg": {
+        "point": {
+          "visits": 22,
+          "outputs": 9,
+          "distinct_marks": 7,
+          "visit_mae_deg": 2.5076159496314943,
+          "mark_mae_deg": 1.8794669567456683
+        },
+        "diagnostic": {
+          "visits": 22,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 3.4100124649332235,
+          "mark_mae_deg": 3.4100124649332235
+        }
+      },
+      "augmented_holdout_deg": {
+        "point": {
+          "visits": 22,
+          "outputs": 9,
+          "distinct_marks": 7,
+          "visit_mae_deg": 2.598543590705331,
+          "mark_mae_deg": 1.9388861126370482
+        },
+        "diagnostic": {
+          "visits": 22,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 4.096152929425548,
+          "mark_mae_deg": 4.096152929425548
+        }
+      }
+    },
+    "fresh": {
+      "frozen_162_deg": {
+        "point": {
+          "visits": 4,
+          "outputs": 1,
+          "distinct_marks": 1,
+          "visit_mae_deg": 6.455973374869959,
+          "mark_mae_deg": 6.455973374869959
+        },
+        "diagnostic": {
+          "visits": 4,
+          "outputs": 0,
+          "distinct_marks": 0,
+          "visit_mae_deg": null,
+          "mark_mae_deg": null
+        }
+      },
+      "full_candidate_training_deg": {
+        "point": {
+          "visits": 4,
+          "outputs": 1,
+          "distinct_marks": 1,
+          "visit_mae_deg": 6.269751997583455,
+          "mark_mae_deg": 6.269751997583455
+        },
+        "diagnostic": {
+          "visits": 4,
+          "outputs": 0,
+          "distinct_marks": 0,
+          "visit_mae_deg": null,
+          "mark_mae_deg": null
+        }
+      },
+      "original_holdout_deg": {
+        "point": {
+          "visits": 4,
+          "outputs": 1,
+          "distinct_marks": 1,
+          "visit_mae_deg": 6.455973374869959,
+          "mark_mae_deg": 6.455973374869959
+        },
+        "diagnostic": {
+          "visits": 4,
+          "outputs": 0,
+          "distinct_marks": 0,
+          "visit_mae_deg": null,
+          "mark_mae_deg": null
+        }
+      },
+      "augmented_holdout_deg": {
+        "point": {
+          "visits": 4,
+          "outputs": 1,
+          "distinct_marks": 1,
+          "visit_mae_deg": 6.455973374869959,
+          "mark_mae_deg": 6.455973374869959
+        },
+        "diagnostic": {
+          "visits": 4,
+          "outputs": 0,
+          "distinct_marks": 0,
+          "visit_mae_deg": null,
+          "mark_mae_deg": null
+        }
+      }
+    },
+    "all": {
+      "frozen_162_deg": {
+        "point": {
+          "visits": 26,
+          "outputs": 10,
+          "distinct_marks": 8,
+          "visit_mae_deg": 2.2146610870251267,
+          "mark_mae_deg": 2.0024667976725983
+        },
+        "diagnostic": {
+          "visits": 26,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 2.8581029737540202,
+          "mark_mae_deg": 2.8581029737540202
+        }
+      },
+      "full_candidate_training_deg": {
+        "point": {
+          "visits": 26,
+          "outputs": 10,
+          "distinct_marks": 8,
+          "visit_mae_deg": 2.221361866104959,
+          "mark_mae_deg": 1.9958609118180115
+        },
+        "diagnostic": {
+          "visits": 26,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 3.199064728616487,
+          "mark_mae_deg": 3.199064728616487
+        }
+      },
+      "original_holdout_deg": {
+        "point": {
+          "visits": 26,
+          "outputs": 10,
+          "distinct_marks": 8,
+          "visit_mae_deg": 2.9024516921553407,
+          "mark_mae_deg": 2.4515302590112045
+        },
+        "diagnostic": {
+          "visits": 26,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 3.4100124649332235,
+          "mark_mae_deg": 3.4100124649332235
+        }
+      },
+      "augmented_holdout_deg": {
+        "point": {
+          "visits": 26,
+          "outputs": 10,
+          "distinct_marks": 8,
+          "visit_mae_deg": 2.9842865691217937,
+          "mark_mae_deg": 2.5035220204161623
+        },
+        "diagnostic": {
+          "visits": 26,
+          "outputs": 2,
+          "distinct_marks": 2,
+          "visit_mae_deg": 4.096152929425548,
+          "mark_mae_deg": 4.096152929425548
+        }
+      }
+    }
+  },
+  "id": "bab4a434df4d3cb640600e704fed6cc991b687592212269701eac033f22faa2d"
+}

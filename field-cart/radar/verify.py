@@ -8,6 +8,72 @@ import numpy as np
 from . import engine, store
 
 
+def replay_cone(app, source, destination):
+    """Record the actual Tk cone after an ordinary replay and after its freshness timer expires."""
+    from PIL import ImageTk
+    from . import capture
+    from .cone_view import cone_display
+    from . import VERSION
+
+    source, destination = Path(source), Path(destination)
+    manifest = store.read(source / "manifest.json")
+    if (manifest.get("synthetic") or manifest.get("purpose") != "live-wall-range" or
+            manifest.get("state") != "closed" or not manifest.get("windows")):
+        raise ValueError("A closed physical live recording is required")
+    capture._ports = lambda: []
+    root, view = app.root, app.range_view
+    seen = []
+    original_push = view.push
+    def observe(frame):
+        original_push(frame)
+        seen.append((frame.get("capture_sequence"), frame.get("replay", False)))
+    view.push = observe
+    deadline = time.monotonic() + 35
+    def snapshot(label):
+        root.update_idletasks()
+        canvas = view.canvas
+        if (app.nb.select() != str(view) or view.view.get() != "cone" or not canvas.winfo_ismapped()
+                or view._image is None or canvas.itemcget(view._item, "image") != str(view._image)):
+            raise ValueError("The actual replay cone canvas is not visible")
+        image = ImageTk.getimage(view._image).convert("RGB")
+        if image.tobytes() != view.render_image().convert("RGB").tobytes():
+            raise ValueError("Tk pixels differ from the current cone")
+        filename = destination.with_name(destination.stem + "-" + label + ".png")
+        image.save(filename)
+        return dict(display=cone_display(view.history), image=filename.name, size=list(image.size),
+                    rgb_sha256=hashlib.sha256(image.tobytes()).hexdigest())
+    def finish():
+        try:
+            if app.last_error: raise ValueError(app.last_error)
+            if app.busy or not seen:
+                if time.monotonic() >= deadline: raise TimeoutError("Saved replay did not complete")
+                root.after(80, finish)
+                return
+            if (not all(replay for _,replay in seen) or len(seen)!=manifest["windows"]
+                    or [seq for seq,_ in seen]!=list(range(1,len(seen)+1))):
+                raise ValueError("Incomplete native replay sequence")
+            current = snapshot("current")
+            view._expire()
+            stale = snapshot("stale")
+            if stale["display"]["kind"] != "none":
+                raise ValueError("The expired receiver display retained a marker")
+            report = dict(status="complete",version=VERSION,session=source.name,mode="recorded calibration",
+                          windows=len(seen),current=current,stale=stale)
+        except Exception as error:
+            report = dict(status="failed",session=source.name,reason=str(error))
+        store.write(destination,report)
+        root.after_idle(root.destroy)
+    def start():
+        try:
+            app.start_live_range(replay_path=source)
+        except Exception as error:
+            store.write(destination,dict(status="failed",session=source.name,reason=str(error)))
+            root.after_idle(root.destroy)
+            return
+        root.after(100,finish)
+    root.after_idle(start)
+
+
 def replay_gui(app,path,destination):
     """Replay the selected physical directory through the ordinary Tk handler.
 
