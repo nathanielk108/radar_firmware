@@ -1,0 +1,121 @@
+{
+  "key": "blind-02",
+  "session": "20261209T211109.684788Z-live-wall-range-3601d",
+  "survey_ft": [
+    12,
+    4
+  ],
+  "groups": [
+    {
+      "feature": [
+        23.63409023617807,
+        1.2123546225558857
+      ],
+      "range_ft": 12.839809152782344,
+      "min_power_over_empty_db": [
+        24.051966442235436,
+        20.45584100706083
+      ]
+    },
+    {
+      "feature": [
+        24.681095317671485,
+        1.1710988273033258
+      ],
+      "range_ft": 12.839809152782344,
+      "min_power_over_empty_db": [
+        23.159990865267226,
+        19.293297837140983
+      ]
+    },
+    {
+      "feature": [
+        25.081990184478826,
+        1.1791273655575676
+      ],
+      "range_ft": 13.093949252455008,
+      "min_power_over_empty_db": [
+        23.04795213703911,
+        19.91196774733344
+      ]
+    },
+    {
+      "feature": [
+        26.20316996024064,
+        1.324397812778854
+      ],
+      "range_ft": 13.348089352127673,
+      "min_power_over_empty_db": [
+        24.15235468452706,
+        19.136596032748827
+      ]
+    }
+  ],
+  "range_ft": 13.030414227536841,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": null,
+      "nearest_deg": 12.641507310298982,
+      "distance_sd": 0.11281314974597757,
+      "sector_deg": [
+        -20.959219122313183,
+        18.82338659177929
+      ],
+      "anchors": [
+        2,
+        3,
+        5
+      ],
+      "reason": "different bearings fit within one noise unit"
+    },
+    {
+      "angle": 18.638321535047524,
+      "nearest_deg": 18.638321535047524,
+      "distance_sd": 0.13096995468564682,
+      "sector_deg": [
+        -20.959219122313183,
+        18.82338659177929
+      ],
+      "anchors": [
+        2,
+        3,
+        14
+      ],
+      "reason": ""
+    },
+    {
+      "angle": 17.875047344270975,
+      "nearest_deg": 17.875047344270975,
+      "distance_sd": 0.206130670412067,
+      "sector_deg": [
+        -20.79078104950546,
+        18.485735291052478
+      ],
+      "anchors": [
+        3,
+        5,
+        6
+      ],
+      "reason": ""
+    },
+    {
+      "angle": 18.688881163574365,
+      "nearest_deg": 18.688881163574365,
+      "distance_sd": 1.1500683647731595,
+      "sector_deg": [
+        -20.62234297669773,
+        18.688881163574365
+      ],
+      "anchors": [
+        3,
+        6
+      ],
+      "reason": ""
+    }
+  ],
+  "reason": "The group median lies outside the surveyed angular sector at the mean range",
+  "id": "22a35348c7db12558c42c706c10bd2adacb5adc8077124390355b6f44062d8e8"
+}

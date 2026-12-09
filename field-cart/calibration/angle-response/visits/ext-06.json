@@ -1,0 +1,119 @@
+{
+  "key": "ext-06",
+  "session": "20261209T212944.016120Z-live-wall-range-e23f0",
+  "survey_ft": [
+    18,
+    6
+  ],
+  "groups": [
+    {
+      "feature": [
+        21.99583972662378,
+        1.2788570829811476
+      ],
+      "range_ft": 18.939171544926317,
+      "min_power_over_empty_db": [
+        13.910352183774602,
+        13.903954867520685
+      ]
+    },
+    {
+      "feature": [
+        23.273644922160564,
+        1.5169340522768298
+      ],
+      "range_ft": 18.685031445253653,
+      "min_power_over_empty_db": [
+        12.433226993547775,
+        10.23879797078256
+      ]
+    },
+    {
+      "feature": [
+        23.79246703451061,
+        1.1465219169633547
+      ],
+      "range_ft": 19.44745174427165,
+      "min_power_over_empty_db": [
+        22.596400952136744,
+        20.278477520758198
+      ]
+    },
+    {
+      "feature": [
+        23.94740663719842,
+        1.2398514276781942
+      ],
+      "range_ft": 19.44745174427165,
+      "min_power_over_empty_db": [
+        10.60961640717775,
+        11.44023690096092
+      ]
+    }
+  ],
+  "range_ft": 19.12977661968082,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": {
+    "status": "diagnostic",
+    "bearing_deg": 17.791575464107073,
+    "range_ft": 19.129776619680815,
+    "forward_ft": 18.214882247959128,
+    "right_ft": 5.845204719414888,
+    "group_span_deg": [
+      9.553852732485701,
+      18.43494882292201
+    ],
+    "in_family": 3,
+    "reason": "The four groups lack a stable, supported direction",
+    "registered": false
+  },
+  "projections": [
+    {
+      "angle": 9.553852732485701,
+      "nearest_deg": 9.553852732485701,
+      "distance_sd": 0.4547966406532928,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": 17.791575464107073,
+      "nearest_deg": 17.791575464107073,
+      "distance_sd": 1.9522154340249533,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": 18.43494882292201,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 1.5201962672127158,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": null,
+      "nearest_deg": 18.43494882292201,
+      "distance_sd": 1.1734587389734559,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": "Receiver response exceeds the far sector edge allowance"
+    }
+  ],
+  "reason": "The four groups lack a stable, supported direction",
+  "id": "ef28aea31f3fe76cbbbceb2ca6abeae5ae6860022622faf780831286ee5bea66"
+}

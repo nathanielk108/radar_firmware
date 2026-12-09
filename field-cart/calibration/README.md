@@ -1,6 +1,10 @@
 # Field Cart calibration
 
-Field Cart 1.6.1 estimates an experimental bearing for a single stationary reflector from two signed receiver channels. Its measured range and surveyed bearing mesh contains 15 physical marks and 18 triangles. When all four measured ranges fall inside the far calibration interval, the app uses the original far rule. Other visits use the mesh. Both paths retain the four-group acceptance tests.
+Field Cart estimates an experimental bearing for a single stationary reflector from two signed receiver channels. Its measured range and surveyed bearing mesh contains 15 physical marks and 18 triangles. When all four measured ranges fall inside the far calibration interval, the app uses the original far rule. Other visits use the mesh. Both paths retain the four-group acceptance tests.
+
+## Version 1.6.2 angular response
+
+Version 1.6.2 calibrates the magnitude on each side as a function of measured range. At middle ranges above the support of the new short outer anchors, it uses the 13-anchor geometry. The far calibration still uses its separately surveyed range. From the field-cart source directory, run `py calibration/angle-response/fit_response.py` to rebuild and check the current combined profile using all 22 shipped visit fixtures. The per-visit outputs identify the nine points, two diagnostics and eleven unresolved observations. [Reproduction steps and hashes](angle-response/README.md) · [Angular field results](../reports/Angle%20response%20and%20field%20validation.md)
 
 ## Reproduce the release
 
@@ -10,13 +14,14 @@ Run these commands from the `field-cart` source directory. The full check requir
 py -3 calibration/verify_combined_profile.py "$env:USERPROFILE/Documents/radar-field-data/cart-j14-right-left"
 ```
 
-This rebuilds the 13-anchor parent from the original field records, replays the mirror update, verifies the unchanged far rule and checks the complete bundled profile. For a separate installation, append `--app-source "path/to/RadarMapper"`. To verify the previous release, use `--release 1.6.0 --app-source "path/to/1.6.0/source"`.
+This rebuilds the 13-anchor parent from the original field records, replays the mirror update, verifies the far rule and checks the response fit against the complete 1.6.2 profile. For a separate installation, append `--app-source "path/to/RadarMapper"`. To verify an older release, use `--release 1.6.1 --app-source "path/to/1.6.1/source"` or the corresponding 1.6.0 arguments.
 
 | Frozen component | Canonical SHA-256 |
 |---|---|
 | 1.6.0 parent mesh | `548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0` |
 | 1.6.1 measured mesh | `23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a` |
 | Far calibration | `1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805` |
+| Complete 1.6.2 profile | `32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada` |
 | Complete 1.6.1 profile | `527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761` |
 
 For a standalone check from the archived JSON, run the following command. It needs only Python's standard library. Add `--routed "path/to/combined-bearing.json"` to also compare a saved routing profile. Receipt IDs hash the sorted, compact JSON object with its own `id` field removed.

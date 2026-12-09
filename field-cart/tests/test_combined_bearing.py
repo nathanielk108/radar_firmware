@@ -29,6 +29,8 @@ class CombinedBearingTests(unittest.TestCase):
         # Make a second valid calibration identity. The snapshot must win even when
         # a newer bundled calibration exists with identical receiver readbacks.
         archived=deepcopy(load_profile())
+        archived.pop('angle_response',None)
+        archived.pop('angle_response',None)
         archived['routing']['snapshot_fixture']='version retained in this recording'
         archived['id']=store.digest({k:v for k,v in archived.items() if k!='id'})
         axis=np.linspace(0,50000,51)
@@ -93,7 +95,7 @@ class CombinedBearingTests(unittest.TestCase):
         rows=[group(r,far_center) for r in [cut-.15,cut,cut+.15,cut+.15]]
         score=predict_groups(rule,rows)
         self.assertEqual(score['branch'],'mesh')
-        self.assertEqual(score['branch_id'],rule['mesh_id'])
+        self.assertEqual(score['branch_id'],rule['parent_mesh_id'])
         self.assertEqual(len(score['projections']),4)
         for r in (cut,19.9,20.):
             rows=[group(r,far_center) for _ in range(4)]
@@ -160,7 +162,7 @@ class CombinedBearingTests(unittest.TestCase):
         cases=[('20261209T212814.471492Z-live-wall-range-758f5','far-local',-18.435),
                ('20261209T212645.549247Z-live-wall-range-35682','far-local',.6814),
                ('20261209T212944.016120Z-live-wall-range-e23f0','far-local',None),
-               ('20261209T210029.552226Z-live-wall-range-34548','mesh',-11.3099),
+               ('20261209T210029.552226Z-live-wall-range-34548','mesh',-11.7704),
                ('20261209T211109.684788Z-live-wall-range-3601d','mesh',None),
                ('20261209T203352.800371Z-live-wall-range-80949','mesh',2.2206),
                ('20261209T212227.417510Z-live-wall-range-01338','mesh',None),

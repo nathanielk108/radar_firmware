@@ -1,0 +1,118 @@
+{
+  "key": "repeatability-03",
+  "session": "20261209T205357.507698Z-live-wall-range-5394a",
+  "survey_ft": [
+    14,
+    5
+  ],
+  "groups": [
+    {
+      "feature": [
+        26.6076095883227,
+        1.5977359320030078
+      ],
+      "range_ft": 15.889490348854327,
+      "min_power_over_empty_db": [
+        31.008950472995124,
+        26.16138411608099
+      ]
+    },
+    {
+      "feature": [
+        26.775555522013207,
+        1.6793128297531055
+      ],
+      "range_ft": 15.889490348854327,
+      "min_power_over_empty_db": [
+        23.727278757277382,
+        19.16086429632766
+      ]
+    },
+    {
+      "feature": [
+        26.701396995316877,
+        1.7299806743908936
+      ],
+      "range_ft": 15.381210149508998,
+      "min_power_over_empty_db": [
+        21.868866626459628,
+        17.364559701010926
+      ]
+    },
+    {
+      "feature": [
+        25.563078078394888,
+        1.72374165332403
+      ],
+      "range_ft": 15.889490348854327,
+      "min_power_over_empty_db": [
+        21.512604155132458,
+        16.783190712611045
+      ]
+    }
+  ],
+  "range_ft": 15.762420299017995,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": 19.298318781140015,
+      "nearest_deg": 19.298318781140015,
+      "distance_sd": 1.5901209136201848,
+      "sector_deg": [
+        -19.37381217971234,
+        19.298318781140015
+      ],
+      "anchors": [
+        6,
+        12
+      ],
+      "reason": ""
+    },
+    {
+      "angle": null,
+      "nearest_deg": 19.298318781140015,
+      "distance_sd": 2.2518405792338716,
+      "sector_deg": [
+        -19.37381217971234,
+        19.298318781140015
+      ],
+      "anchors": [
+        6,
+        12
+      ],
+      "reason": "response projects over 5 degrees beyond the measured segment"
+    },
+    {
+      "angle": null,
+      "nearest_deg": 19.433749362821267,
+      "distance_sd": 1.9160939063691362,
+      "sector_deg": [
+        -19.505582475402207,
+        19.433749362821267
+      ],
+      "anchors": [
+        6,
+        12
+      ],
+      "reason": "response projects over 5 degrees beyond the measured segment"
+    },
+    {
+      "angle": 19.298318781140015,
+      "nearest_deg": 19.298318781140015,
+      "distance_sd": 1.3762555775966918,
+      "sector_deg": [
+        -19.37381217971234,
+        19.298318781140015
+      ],
+      "anchors": [
+        6,
+        12
+      ],
+      "reason": ""
+    }
+  ],
+  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+  "id": "68548d0bdace05a43feb1c2fec846600178f6045d6a3d3a0c8dec878ccbf0d96"
+}

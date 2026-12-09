@@ -1,5 +1,7 @@
 # Field Cart outdoor recordings
 
+The six-position cone study publishes each completed visit with both receivers' raw windows, survey, control acquisition and locked prediction in the [cone-repeat data release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-cone-repeat-data-2026-12-09). The first two repeats were collected with version 1.6.1. Their original predictions are preserved. Version 1.6.2 uses their labeled evidence in its [range- and side-dependent angular calibration](../../field-cart/reports/Angle%20response%20and%20field%20validation.md).
+
 ## Labeled mirror recordings and Field Cart 1.6.1 replay
 
 The cart stayed parked while the operator placed the reflector 10 ft forward and 4 ft to either side of the receiver midpoint. Each placement produced 16 simultaneous two-receiver live windows and 16 separate waveform-control windows. The fit used the new left visit and the earlier revealed right visit. The operator then returned the reflector to the right mark for an independent test. The original right training recording and its pre-reveal prediction remain in the [data-only blind-trials release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.0-blind-trials).

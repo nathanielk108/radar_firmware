@@ -1,0 +1,78 @@
+{
+  "key": "ext-01",
+  "session": "20261209T212227.417510Z-live-wall-range-01338",
+  "survey_ft": [
+    6,
+    0
+  ],
+  "groups": [
+    {
+      "feature": [
+        22.140121570339595,
+        1.6508295701301976
+      ],
+      "range_ft": 5.97802646162037,
+      "min_power_over_empty_db": [
+        19.74500886416944,
+        21.456465756139885
+      ]
+    },
+    {
+      "feature": [
+        22.47038135166097,
+        1.613463274069298
+      ],
+      "range_ft": 5.97802646162037,
+      "min_power_over_empty_db": [
+        20.21439396399785,
+        21.65635137317928
+      ]
+    },
+    {
+      "feature": [
+        22.802426916349678,
+        1.4673524304406935
+      ],
+      "range_ft": 5.97802646162037,
+      "min_power_over_empty_db": [
+        17.269149536399212,
+        19.210543787368863
+      ]
+    },
+    {
+      "feature": [
+        21.949055570751664,
+        1.5125591234060058
+      ],
+      "range_ft": 5.97802646162037,
+      "min_power_over_empty_db": [
+        17.76589940574349,
+        19.935587808859193
+      ]
+    }
+  ],
+  "range_ft": 5.97802646162037,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": null,
+      "reason": "No measured angular interval at this range"
+    },
+    {
+      "angle": null,
+      "reason": "No measured angular interval at this range"
+    },
+    {
+      "angle": null,
+      "reason": "No measured angular interval at this range"
+    },
+    {
+      "angle": null,
+      "reason": "No measured angular interval at this range"
+    }
+  ],
+  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+  "id": "f887a6dda4f2a4c4ed0a283e966c865075c3cafd2703570085e5289f520abd67"
+}

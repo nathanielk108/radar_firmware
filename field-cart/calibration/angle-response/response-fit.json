@@ -1,0 +1,326 @@
+{
+  "model": {
+    "neutral_deg": 2.5,
+    "mesh": [
+      {
+        "range_ft": 6.25,
+        "left": 1.0,
+        "right": 1.0
+      },
+      {
+        "range_ft": 10.55,
+        "left": 1.109569472067845,
+        "right": 5.370290011121054
+      },
+      {
+        "range_ft": 14.75,
+        "left": 1.2526644386241277,
+        "right": 3.9312823941810042
+      }
+    ],
+    "far": [
+      {
+        "range_ft": 18.5,
+        "left": 1.0,
+        "right": 1.0
+      }
+    ]
+  },
+  "candidate_mae_deg": {
+    "base": 3.116659562723421,
+    "pooled": 2.838197423472481,
+    "side": 2.409433461952132,
+    "distance-and-side": 2.671688043322718
+  },
+  "rows": {
+    "blind-01": {
+      "key": "blind-01",
+      "session": "20261209T210029.552226Z-live-wall-range-34548",
+      "radius": 10.361943180973853,
+      "angle": -11.3099429697448,
+      "target": -11.309932474020213,
+      "sector": [
+        -21.03994814581412,
+        21.089558773379874
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        10,
+        -2
+      ],
+      "group_median": -11.001806398452885,
+      "centroid": -11.3099429697448,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": -11.770398107947377,
+      "heldout": {
+        "pooled": -18.098299834094107,
+        "side": -12.672109971250372,
+        "distance-and-side": -12.077507438062932
+      }
+    },
+    "center": {
+      "key": "center",
+      "session": "20261209T203352.800371Z-live-wall-range-80949",
+      "radius": 14.87292995016367,
+      "angle": 2.2205947600423483,
+      "target": 0.0,
+      "sector": [
+        -19.637352771092075,
+        19.569179944502523
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        15,
+        0
+      ],
+      "group_median": 2.2205947600423483,
+      "centroid": 0.0,
+      "range_profile": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+      "corrected": 2.2205947600423483,
+      "heldout": {
+        "pooled": 2.2205947600423483,
+        "side": 2.2205947600423483,
+        "distance-and-side": 2.2205947600423483
+      }
+    },
+    "cone-repeat-02": {
+      "key": "cone-repeat-02",
+      "session": "20261209T221850.946804Z-live-wall-range-4c053",
+      "radius": 10.55254825572835,
+      "angle": 6.208342529445292,
+      "target": 21.80140948635181,
+      "sector": [
+        -21.16017888379375,
+        21.223030782062107
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        10,
+        4
+      ],
+      "group_median": 6.418052357139379,
+      "centroid": 6.208342529445292,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": 13.173952054935938,
+      "heldout": {
+        "pooled": 7.92764303224624,
+        "side": 8.618969365945743,
+        "distance-and-side": 7.2240150914007915
+      }
+    },
+    "ext-04": {
+      "key": "ext-04",
+      "session": "20261209T212645.549247Z-live-wall-range-35682",
+      "radius": 18.049681196071987,
+      "angle": 0.681378504551191,
+      "target": 0.0,
+      "sector": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "far": true,
+      "kind": "point",
+      "mark": [
+        18,
+        0
+      ],
+      "group_median": 0.681378504551191,
+      "centroid": 0.0,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": 0.681378504551191,
+      "heldout": {
+        "pooled": 0.681378504551191,
+        "side": 0.681378504551191,
+        "distance-and-side": 0.681378504551191
+      }
+    },
+    "ext-05": {
+      "key": "ext-05",
+      "session": "20261209T212814.471492Z-live-wall-range-758f5",
+      "radius": 19.510986769189813,
+      "angle": -18.43494882292201,
+      "target": -18.43494882292201,
+      "sector": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "far": true,
+      "kind": "point",
+      "mark": [
+        18,
+        -6
+      ],
+      "group_median": -18.43494882292201,
+      "centroid": -18.43494882292201,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": -18.43494882292201,
+      "heldout": {
+        "pooled": -18.43494882292201,
+        "side": -18.43494882292201,
+        "distance-and-side": -18.43494882292201
+      }
+    },
+    "ext-06": {
+      "key": "ext-06",
+      "session": "20261209T212944.016120Z-live-wall-range-e23f0",
+      "radius": 19.12977661968082,
+      "angle": 17.791575464107073,
+      "target": 18.43494882292201,
+      "sector": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "far": true,
+      "kind": "diagnostic",
+      "mark": [
+        18,
+        6
+      ],
+      "group_median": 17.791575464107073,
+      "centroid": 18.434942118270815,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": 17.791575464107073,
+      "heldout": {
+        "pooled": 17.791575464107073,
+        "side": 17.791575464107073,
+        "distance-and-side": 17.791575464107073
+      }
+    },
+    "left": {
+      "key": "left",
+      "session": "20261209T203558.716168Z-live-wall-range-3b883",
+      "radius": 14.809394925245503,
+      "angle": -15.88346255887868,
+      "target": -19.65382405805331,
+      "sector": [
+        -19.65382405805331,
+        19.586108767212682
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        14,
+        -5
+      ],
+      "group_median": -15.88346255887868,
+      "centroid": -19.65382405805331,
+      "range_profile": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+      "corrected": -16.50432231653012,
+      "heldout": {
+        "pooled": -18.596100475830653,
+        "side": -15.88346255887868,
+        "distance-and-side": -15.88346255887868
+      }
+    },
+    "postext-blind-01": {
+      "key": "postext-blind-01",
+      "session": "20261209T213916.296902Z-live-wall-range-1e5b6",
+      "radius": 15.825955323936164,
+      "angle": 7.830401463032233,
+      "target": 18.43494882292201,
+      "sector": [
+        -19.39028346667357,
+        19.31524760385017
+      ],
+      "far": false,
+      "kind": "diagnostic",
+      "mark": [
+        15,
+        5
+      ],
+      "group_median": 7.830401463032233,
+      "centroid": 6.286488812934608,
+      "range_profile": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+      "corrected": 13.362116234228907,
+      "heldout": {
+        "pooled": 13.024871868701736,
+        "side": 14.319957726219467,
+        "distance-and-side": 12.2582972518705
+      }
+    },
+    "postext-blind-02-redo01": {
+      "key": "postext-blind-02-redo01",
+      "session": "20261209T215340.288794Z-live-wall-range-b64ae",
+      "radius": 11.378503579664514,
+      "angle": 21.80140948635181,
+      "target": 21.80140948635181,
+      "sector": [
+        -21.681178748372176,
+        21.80140948635181
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        10,
+        4
+      ],
+      "group_median": 21.23700541544978,
+      "centroid": 21.80140948635181,
+      "range_profile": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+      "corrected": 21.80140948635181,
+      "heldout": {
+        "pooled": 21.80140948635181,
+        "side": 21.80140948635181,
+        "distance-and-side": 21.80140948635181
+      }
+    },
+    "repeatability-02-redo": {
+      "key": "repeatability-02-redo",
+      "session": "20261209T205219.034012Z-live-wall-range-0d795",
+      "radius": 14.555254825572835,
+      "angle": -19.177030253251417,
+      "target": -19.65382405805331,
+      "sector": [
+        -19.177030253251417,
+        19.65382405805331
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        14,
+        -5
+      ],
+      "group_median": -14.702235800442136,
+      "centroid": -19.177030253251417,
+      "range_profile": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+      "corrected": -19.177030253251417,
+      "heldout": {
+        "pooled": -19.177030253251417,
+        "side": -19.177030253251417,
+        "distance-and-side": -19.177030253251417
+      }
+    },
+    "right": {
+      "key": "right",
+      "session": "20261209T203746.797020Z-live-wall-range-d0fc2",
+      "radius": 14.555254825572835,
+      "angle": 19.36069560800156,
+      "target": 19.65382405805331,
+      "sector": [
+        -19.177030253251417,
+        19.65382405805331
+      ],
+      "far": false,
+      "kind": "point",
+      "mark": [
+        14,
+        5
+      ],
+      "group_median": 19.36069560800156,
+      "centroid": 19.65382120247956,
+      "range_profile": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+      "corrected": 19.579378438933663,
+      "heldout": {
+        "pooled": 19.585727178688785,
+        "side": 19.602166618303627,
+        "distance-and-side": 19.579378438933663
+      }
+    }
+  },
+  "mesh_wing_max_ft": 13.052641412831724,
+  "source_model": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "parent_mesh": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0"
+}

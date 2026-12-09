@@ -67,6 +67,8 @@ def diagnostic_position(frame):
     if len(angles) < 3:
         return None
     angle = float(np.median(angles))
+    if frame.get('experimental_bearing_angle_response') and frame.get('experimental_bearing_median_deg') is not None:
+        angle = float(frame['experimental_bearing_median_deg'])
     radius = _number(frame.get('experimental_bearing_range_ft'))
     latest = _number(frame.get('estimate_ft'))
     domain = frame.get('experimental_bearing_domain_ft') or []

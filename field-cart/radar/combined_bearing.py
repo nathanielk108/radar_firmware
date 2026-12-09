@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import store
+from . import store, angle_response
 from .experimental_bearing import ExperimentalBearing, _projections
 
 
@@ -33,12 +33,14 @@ def load_profile(source=None):
             raise ValueError('Degenerate surveyed bearing triangle')
     if 'routing' in rule:
         far = rule['far_rule']
-        mesh = {k:v for k,v in rule.items() if k not in ('id','mesh_id','routing','far_rule')}
+        mesh = {k:v for k,v in rule.items() if k not in ('id','mesh_id','routing','far_rule','angle_response')}
         if (rule['routing'].get('version') not in (1,2) or rule['mesh_id']!=store.digest(mesh)
                 or far['id']!=store.digest({k:v for k,v in far.items() if k!='id'})
                 or far['range_profile_id']!=rule['range_profile_id']
                 or far['range_gate_ft']!=rule['routing']['far_gate_ft']):
             raise ValueError('Combined bearing routing or constituent calibration integrity check failed')
+    if 'angle_response' in rule:
+        angle_response.validate(rule['angle_response'],{k:v for k,v in rule.items() if k not in ('id','angle_response')})
     return rule
 
 
@@ -138,6 +140,12 @@ def _local_far(far, feature):
 
 def predict_groups(rule, groups):
     """Score four disjoint group observations in acquisition order, without survey labels."""
+    score = _raw_score(rule, groups)
+    correction = rule.get('angle_response')
+    return angle_response.apply(score,correction) if correction else score
+
+
+def _raw_score(rule,groups):
     result = _status(rule, 'Four disjoint groups with unique, usable paired ranges are required')
     if len(groups)!=4 or any(not isinstance(g,dict) for g in groups):
         return result
@@ -186,6 +194,11 @@ def predict_groups(rule, groups):
         projections = [_local_far(far,x) for x in features]
         center = _local_far(far,features.mean(axis=0))
     else:
+        calibration=rule.get('angle_response')
+        if calibration and min(radii)>calibration['outer_support_max_ft']:
+            # The two short-range extensions have no measured support on this middle range slice.
+            rule=dict(rule,triangles=[f for f in rule['triangles'] if max(f)<calibration['parent_anchors']])
+            result['branch_id']=rule['parent_mesh_id']
         projections = [_project(rule,r,x) for r,x in zip(radii,features)]
         center = _project(rule,radius,features.mean(axis=0))
     eligible = [p for p in projections if p['angle'] is not None]
@@ -287,6 +300,7 @@ class CombinedBearing(ExperimentalBearing):
                    experimental_bearing_range_ft=score['range_ft'],experimental_bearing_sector_deg=score['sector_deg'],
                    experimental_bearing_group_span_deg=score['group_span_deg'],
                    experimental_bearing_median_deg=score['median_deg'],
+                   experimental_bearing_angle_response=score.get('angle_response'),
                    experimental_bearing_tentative_deg=score['tentative_deg'],
                    experimental_bearing_centroid_deg=score['centroid_deg'],
                    experimental_bearing_centroid_eligible=score['centroid_eligible'],

@@ -4,18 +4,19 @@ import os
 from pathlib import Path
 import tempfile
 
-from . import VERSION, paired_range, store
+from . import VERSION, paired_range, session_calibration, store
 from .live_range import LiveRange
 from .target_coordinates import diagnostic_position
 
 
-def predict_recording(session):
+def predict_recording(session,*,current=False):
     session = Path(session).resolve()
     manifest = store.read(session / 'manifest.json')
     if (manifest.get('purpose') != 'live-wall-range' or manifest.get('state') != 'closed'
             or manifest.get('synthetic') or manifest.get('session') != session.name):
         raise ValueError('Choose a closed physical live range recording.')
-    engine = LiveRange(session / 'calibration' / 'parked-range.json')
+    rule,provenance = session_calibration.select(session,current=current)
+    engine = LiveRange(session / 'calibration' / 'parked-range.json',combined_profile=rule)
     if manifest.get('layout_hash') != engine.profile['settings']['layout_hash']:
         raise ValueError('The antenna layout differs from the recorded range calibration.')
     folders = sorted((session / 'slope-windows').glob('window-*'))[:16]
@@ -55,16 +56,16 @@ def predict_recording(session):
         bearing_deg=point['bearing_deg'] if point else None, forward_ft=point['forward_ft'] if point else None,
         right_ft=point['right_ft'] if point else None, status=point['status'] if point else 'unresolved',
         point=point, diagnostic_position=diagnostic_position(frame) if point is None and range_ft is not None else None,
-        bearing_evidence=evidence, operator_coordinates_used=False))
+        bearing_evidence=evidence, operator_coordinates_used=False,**provenance))
     result['id'] = store.digest(result)
     return result
 
 
-def lock_prediction(session, destination):
+def lock_prediction(session, destination,*,current=False):
     path = Path(destination)
     if path.exists():
         raise FileExistsError(path)
-    result = predict_recording(session)
+    result = predict_recording(session,current=current)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf8', dir=path.parent, delete=False) as file:
         temporary = Path(file.name)

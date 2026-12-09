@@ -1,0 +1,135 @@
+{
+  "key": "postext-blind-01",
+  "session": "20261209T213916.296902Z-live-wall-range-1e5b6",
+  "survey_ft": [
+    15,
+    5
+  ],
+  "groups": [
+    {
+      "feature": [
+        21.449808907590523,
+        1.0112588872679773
+      ],
+      "range_ft": 16.143630448526995,
+      "min_power_over_empty_db": [
+        14.292955159917039,
+        15.085275102120237
+      ]
+    },
+    {
+      "feature": [
+        24.764184222351965,
+        0.8158449997685168
+      ],
+      "range_ft": 15.889490348854327,
+      "min_power_over_empty_db": [
+        13.93085024169978,
+        11.016161898621968
+      ]
+    },
+    {
+      "feature": [
+        25.365773620781717,
+        1.0934141982931638
+      ],
+      "range_ft": 15.635350249181666,
+      "min_power_over_empty_db": [
+        14.899474507945152,
+        11.809871258896854
+      ]
+    },
+    {
+      "feature": [
+        21.91600851188802,
+        1.4652224706638992
+      ],
+      "range_ft": 15.635350249181663,
+      "min_power_over_empty_db": [
+        7.242438377546884,
+        11.258284498816245
+      ]
+    }
+  ],
+  "range_ft": 15.825955323936164,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": {
+    "status": "diagnostic",
+    "bearing_deg": 7.830401463032233,
+    "range_ft": 15.825955323936162,
+    "forward_ft": 15.678389203480616,
+    "right_ft": 2.156147930779745,
+    "group_span_deg": [
+      -8.830313984312813,
+      11.15218969965013
+    ],
+    "in_family": 3,
+    "reason": "The four groups give conflicting directions at the measured range",
+    "registered": false
+  },
+  "projections": [
+    {
+      "angle": -8.830313984312813,
+      "nearest_deg": -8.830313984312813,
+      "distance_sd": 0.3880916889974113,
+      "sector_deg": [
+        -19.3079270318674,
+        19.230603490299387
+      ],
+      "anchors": [
+        4,
+        5,
+        10
+      ],
+      "reason": ""
+    },
+    {
+      "angle": null,
+      "nearest_deg": 5.653020375607005,
+      "distance_sd": 1.951847368131228,
+      "sector_deg": [
+        -19.37381217971234,
+        19.298318781140015
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "different bearings fit within one noise unit"
+    },
+    {
+      "angle": 11.15218969965013,
+      "nearest_deg": 11.15218969965013,
+      "distance_sd": 1.3151975605439343,
+      "sector_deg": [
+        -19.43969732755727,
+        19.36603407198064
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": ""
+    },
+    {
+      "angle": 7.830401463032233,
+      "nearest_deg": 7.830401463032233,
+      "distance_sd": 0.6942283301128224,
+      "sector_deg": [
+        -19.439697327557273,
+        19.366034071980643
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": ""
+    }
+  ],
+  "reason": "The four groups give conflicting directions at the measured range",
+  "id": "c9e88773879263824ff7c07e9a3ab90378469fea0c12e7742985ba39124a3458"
+}

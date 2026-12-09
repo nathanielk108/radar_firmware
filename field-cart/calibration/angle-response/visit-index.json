@@ -1,0 +1,346 @@
+{
+  "schema": "field-cart-1.6.2-angle-response-inputs-v1",
+  "baseline_version": "1.6.1",
+  "baseline_executable_sha256": "f141914824a3ca3ecfb185b719dc9b022c05bfc9cbec45918954c6db4e8c20f8",
+  "files_per_window": [
+    "analog-ch1.bin",
+    "analog-ch2.bin",
+    "capture.json",
+    "waveform.json"
+  ],
+  "groups_per_visit": 4,
+  "windows_per_group": 4,
+  "visits": [
+    {
+      "key": "blind-01",
+      "session": "20261209T210029.552226Z-live-wall-range-34548",
+      "id": "3ebeca291ec2e66a5bf30fa31a1191e1897c9f1bbfde1c565236787f46974c02",
+      "file_sha256": "c81fd0e1f6a0d874c8cd30fc2f9da66fdb3532b9d3f1382dd8ca69f30b81da74",
+      "baseline_point_deg": -11.3099429697448,
+      "baseline_range_ft": 10.361943180973853,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "5a5a416f94b52a56bb8d38fc86cad20a61ade7fce052264f312b1bef5a9646f8",
+        "fbc7ecf2963da3acae0d264653dd2cc1f4a4ddaeff35f973017b4228c3d199c6",
+        "ee40b612d3a7ef1584d4b44adb077c0c49e3f1ab2793641e95c0f6917af691d6",
+        "90378094b3bc53bf570b05ec80c64d720e20891619f45566c7df0cd28e858ad6"
+      ]
+    },
+    {
+      "key": "blind-02",
+      "session": "20261209T211109.684788Z-live-wall-range-3601d",
+      "id": "22a35348c7db12558c42c706c10bd2adacb5adc8077124390355b6f44062d8e8",
+      "file_sha256": "154f759ee4b8558cda98799c8460ec587611db900068327e282b12214081498e",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 13.030414227536841,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "2425256f4ef56f3d7e01c0a2754d84ae5fcaa7bccf046c780cf00cbd066d154c",
+        "ad8528ec7ddaba3d7b44a2f8a7df545dd7930dfb493562e40f2cbca557b8db4d",
+        "d81a91aed0edb5134a0753094693e9464a18941c4c1f54c305e6017d495ad135",
+        "4a5f65770cef27baecaa7c74835dfad2a3e63ab85e65c0ca445a85fdc567be89"
+      ]
+    },
+    {
+      "key": "center-repeat",
+      "session": "20261209T203947.045420Z-live-wall-range-1a272",
+      "id": "8322d780fa36012ff20c427b296d10e9a845db926275aaf5be8f1f5910064004",
+      "file_sha256": "b881a3876d3d57d19990ec68728bb29e42b094b85ae3c1fe3116b08e5a9bab11",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 14.555254825572835,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "ccf1771030a7e7a7e83c6eddd68abb522af169c18ee8602a4c49abf6d707c9c9",
+        "05eb3577d4893d7c6b044ca475b1217c1d2b10a00859436900ec8e99956a5c06",
+        "7d4864ed8b8e01fc9d1a91b6e1f0dd69ab58b27485c1aaf7aab3d82da9510e71",
+        "94f4f623f6e3be39f38be96e3c2b2b706885ca0e47b3e1615a7f9669b5d42531"
+      ]
+    },
+    {
+      "key": "center",
+      "session": "20261209T203352.800371Z-live-wall-range-80949",
+      "id": "5702dbc38044943360627b1163b32429a13e2b86a41e4ff0b7ba7415a1b76372",
+      "file_sha256": "132f61d68c47de128e018652714e950fbf783785f7039d60ae17f6f207cae27a",
+      "baseline_point_deg": 2.2205947600423483,
+      "baseline_range_ft": 14.87292995016367,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "547d81993239f8f7f7509ad885c495a49269aa155c1d6a8ff9c1bc5cea34a5e2",
+        "00453ec5d757ed7af52d084f6b6ddb0386d780d2fa5387806436b0625387252f",
+        "4e615c412c18dc5ad7f01a47fb61978a23bae86b3c3bbe9263bf50a77c705c3c",
+        "a04f5a2c24b3720d071e9cb981f8f94cb65ac031c4d51fccc37e49cd624c8a84"
+      ]
+    },
+    {
+      "key": "cone-repeat-01",
+      "session": "20261209T221711.098103Z-live-wall-range-749ea",
+      "id": "f09559140bf5a049d0dab568f2f1df4cc1384b9caa074c718fdecda1dfb352bb",
+      "file_sha256": "5427a7f24ac93a44635422ae27d83dfa19801a34a5db127bf6ac758c9bb7b587",
+      "baseline_point_deg": null,
+      "baseline_range_ft": null,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "44184e47fea797eadf7a9cca4e5af4c969585962e7dbd33f0f163716931fc7e8",
+        "4362279e7cba7e92bb1f157107be4da483432b1d7faa4e6fd62b0ca2f3035109",
+        "c5d2faed25f709a6cacdcab48e08b82bbe162b6b91781b8fa281f91d11610564",
+        "0f6e29612332a7fe10334e2049962134cf4c268c5db0b22c50b9137382dedc46"
+      ]
+    },
+    {
+      "key": "cone-repeat-02",
+      "session": "20261209T221850.946804Z-live-wall-range-4c053",
+      "id": "63880ac2cf091f38ceec51dcb702c46891b80482c5c8746fbdda71b28b265b18",
+      "file_sha256": "adf7b42f32d3edbbc86b3f890fe5f152e96624f7bb84ee2e9e71aec6d84995c7",
+      "baseline_point_deg": 6.208342529445292,
+      "baseline_range_ft": 10.55254825572835,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "4ab570ad02aa23868fadad80c15fbdf33e71cb2ee8da6d9c2a83e30a5bd660a9",
+        "9ebc9047cf06a1023e8be72d8e3d60e2da551df635311daaa83a6164c7ba5d8b",
+        "1e95affc08e74f17116a9a511a6ea7a2af5c2869744e874c546f7509ea1aa615",
+        "3f8cc652b75420bf13713a4fbf9258c78c4c836a07b98789a442d691b5ac0dce"
+      ]
+    },
+    {
+      "key": "ext-01",
+      "session": "20261209T212227.417510Z-live-wall-range-01338",
+      "id": "f887a6dda4f2a4c4ed0a283e966c865075c3cafd2703570085e5289f520abd67",
+      "file_sha256": "4b9245f25266daa709132a258c14db4bf51c59f4153120f24baae43574cae616",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 5.97802646162037,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "86eccb825a4e673a7f39626f761156bafec331c50a2fd665509a6fc913eef177",
+        "08099821db93e91542f78ecd200f2d91eabdfdb0301b8074e2026473ff8e9c0f",
+        "42be4545c4997708304a94d166c11080309298095a4c936e2355991a97134d23",
+        "fcabab214940a18c9e64bfec50a301e0cffceb259ba9451c086d54d72a7af13d"
+      ]
+    },
+    {
+      "key": "ext-02",
+      "session": "20261209T212336.670939Z-live-wall-range-613ec",
+      "id": "d7532d7870d927fe99ff39fee038c6b535332c3862a196a0e8ec14a28167fae4",
+      "file_sha256": "a7ec74f04d78459280336dfe967e532b9224ce004d6f13bc16001ec57629408d",
+      "baseline_point_deg": null,
+      "baseline_range_ft": null,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "96e748d00ec574dcde977405f2b8380dd88a164c8b2670acea424566f0acaa33",
+        "a7c56228bf4fa0024935607efbfc1d8db504192d6d8e9593199a0b3c63d7e39f",
+        "8ddbc0e226858d2b38c5857e904f9eaeff232198f65adcdc2ee9d2ce900e4ff9",
+        "0bdd7a3352e13ee0f58cbeaaaf9cb1c68b23b4a61d87e5970779aabb02f308fb"
+      ]
+    },
+    {
+      "key": "ext-03",
+      "session": "20261209T212445.991373Z-live-wall-range-0c866",
+      "id": "809861641d32dfe05a6278c8c01e2659e7ec7adedb403ec99ecbbd43e90161f9",
+      "file_sha256": "ee7421104ed04795ca6c6daa95a7e30931f2d805fd1ef24e4549bbd23cf06444",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 6.571020027523256,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "d177a2328162eec7b9c58ff694dbca3fd106fcf1745e8aad6a6c8caa7109a68d",
+        "7c0f3553b26c0c500b862e3d4653f652b8984409d8fda0f981adc90fd368b1ea",
+        "e424783bf226b082da862d724275bfaab75069a1bf0a2408362f17310e58b7e7",
+        "454c174c96b04b08302226a8842a477e845d245bd7d9cd919a5eef6d6cbdf118"
+      ]
+    },
+    {
+      "key": "ext-04",
+      "session": "20261209T212645.549247Z-live-wall-range-35682",
+      "id": "73fae0c2bfc87510bf76bad1cf850927d4d9a32917c90b948f7d6f2ae74913d8",
+      "file_sha256": "6f4c9ffa830038189b915e4eddcea641e679ec0801f848f518e95744e98051d5",
+      "baseline_point_deg": 0.681378504551191,
+      "baseline_range_ft": 18.049681196071987,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "b492de0a696fa6b1f5051e228abae3d493343f0b46be35e5859a591df5198ed1",
+        "1c9cf81c187892e84b5bdb75e27df8a134af449a8a502b11697c11d40e5de7d9",
+        "edae3c6d49ef0ead02be85f827580b5f061b71c487cf67cfadc35947efa45bb9",
+        "707fccebb734906b081c31496048c8dc84227aa6a4a7db1c213ce5ada9585bc0"
+      ]
+    },
+    {
+      "key": "ext-05",
+      "session": "20261209T212814.471492Z-live-wall-range-758f5",
+      "id": "6edfdede9f273aff2faa3887a933197428175b047316c4a35b9c0b766a7cbfa8",
+      "file_sha256": "f56b763879d95144bc94b5b0fb5f118017386f736f2f16e33c8e37d88472cf30",
+      "baseline_point_deg": -18.43494882292201,
+      "baseline_range_ft": 19.510986769189813,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "8b6f5e552dd34ed2358430482efab439f6b8f9e3d13e6457e19d9a2657bbddd7",
+        "008adb87ad51f3713c9efea72fd2a7a5dc610f1ed68cc49d838c0c858e966f5f",
+        "db2e074e0ddca189e2389aeb6556f9aa57d9a878ef90fc5f6199e59a7e3c415c",
+        "4b8493135f410c4f3253a166bd5e8972078bb41dc02be587dc83bf913476c084"
+      ]
+    },
+    {
+      "key": "ext-06",
+      "session": "20261209T212944.016120Z-live-wall-range-e23f0",
+      "id": "ef28aea31f3fe76cbbbceb2ca6abeae5ae6860022622faf780831286ee5bea66",
+      "file_sha256": "fd0048a6221ae774542f33be93c9b6f4bd8a901a40dcde508029b4f2c60d7798",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 19.12977661968082,
+      "baseline_diagnostic_deg": 17.791575464107073,
+      "native_group_sha256": [
+        "893d6f78f5c28cefb2d5933d418034a4dc6d080745cc33c1c8e436edbc3d3111",
+        "f5d721e0622600f24ad456c64e9fd6843e2702987d5d7df2e2ace42d53d8714a",
+        "c0f45feaa4e6e5db215c150b183c659f051878317da7a959e908285800774db6",
+        "c308a27f0720f4e95df5b534f9c57093a1da4a94f807b255e91ea3ec1ce69561"
+      ]
+    },
+    {
+      "key": "left",
+      "session": "20261209T203558.716168Z-live-wall-range-3b883",
+      "id": "1da080661c05dd596b114592f6e822d946739fd889918bc258dee2ce07110ce7",
+      "file_sha256": "ee94b6390fbb06103bdd4dc95158b876bfdf85dac7b75a4bf99376c14d62d428",
+      "baseline_point_deg": -15.88346255887868,
+      "baseline_range_ft": 14.809394925245503,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "b4ebd7f9c54e80f2237d9707949f24d0da7f1a7911cb98dda14b17c905330a6e",
+        "0173218551f4b9f87e66b9aeede4ef3a06a2299b9b606dfc549db482fe5540bd",
+        "0c79b1ef58a36ef6fa9c9325498d6cab20a86152203a6a6ef7d6399008125e2e",
+        "a447e9bf8d36b56989055685966e405566f51fe2ee2a9e5b1d624d0e778eb07a"
+      ]
+    },
+    {
+      "key": "mirror-01",
+      "session": "20261209T215842.585823Z-live-wall-range-98a4c",
+      "id": "9bab20fdb024262213e7462aa61a704eca800020dcdef365a89e21ef9e387ecf",
+      "file_sha256": "c8668ad35ea57dea4a994800c87888ec42bf24e1d43997e1463f1e9ee7248e62",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 11.569108654419013,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "4b5f4edc5211cdf71c44d1acf0ca55647df1c3ccf1a922b9ab46a280d75f1f80",
+        "33024abe7e103f4c6df4795bc818b86e2a6b299f8e344cf1024079248fbdac20",
+        "82ea4e4e04463f7f15a2a607bf66de0b02baa40576fb4355980b5a175743bb3a",
+        "299b97de253e91081ec9dbacbb8df44bcc1d817d42027435549aa80fef49abe1"
+      ]
+    },
+    {
+      "key": "mirror-02",
+      "session": "20261209T220017.797926Z-live-wall-range-20a59",
+      "id": "138b1941edd052040c329873aaefca32bc88c29f897794b0473c95802242713c",
+      "file_sha256": "e97804428944b395b6e450dc398ee233e7fa904c5af1e2302940143a2fe2a144",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 12.077388853764342,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "156bef65795bf3a77987afd0197353b6f5771f6138c37969eefbc3031669aea4",
+        "84528e95fcc78de909c37fdfb30a5920d6d5ea3cbba87e795eecfe1c4c797e8a",
+        "67f17bb95fe178faf7be85ae11f0102837170c6cf36a3a802e85b16e91a094d2",
+        "eeaea16071effada5d3ad604cb4e0c56346c910c848c5c6c1f7a1c473fd516e7"
+      ]
+    },
+    {
+      "key": "postext-blind-01",
+      "session": "20261209T213916.296902Z-live-wall-range-1e5b6",
+      "id": "c9e88773879263824ff7c07e9a3ab90378469fea0c12e7742985ba39124a3458",
+      "file_sha256": "d1073f0f4f9202a3cff7b12120d09412824ca53ae4a58ed04bf7b60820941da0",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 15.825955323936164,
+      "baseline_diagnostic_deg": 7.830401463032233,
+      "native_group_sha256": [
+        "019ed784477cf87a57b13bed628fafa11a1858e3ca3dd459d693c4a93adaf79e",
+        "68e82020da91b9e0687958bf8f094cbc04a4d6d2c735f559138aba28edea8696",
+        "1ef0db6a1c0622d5c36315e89662ea009ed58d96bd88854faebd8035f17b7590",
+        "9910462d4d0acc181063d270d025e01e0221c2be6a1e15540ff52833a6f1d7f3"
+      ]
+    },
+    {
+      "key": "postext-blind-02-redo01",
+      "session": "20261209T215340.288794Z-live-wall-range-b64ae",
+      "id": "8e90e5f56d2a0ce6cf27d6e957f35629fa870b6b99038b936a2a33d3120ea955",
+      "file_sha256": "00ede869a35fe2a4fe3f17a5aea26b290a242c94b238c58025861607b2d8e4c1",
+      "baseline_point_deg": 21.80140948635181,
+      "baseline_range_ft": 11.378503579664514,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "894d187e926bfaf29946de62e2ef6ed51021fe0a2a739abb3a34b48a5077aeb8",
+        "8da687d065cdc6c07574ee04c439e0a85fa2c607f619f863e54af992eb3e83e6",
+        "c11a1055d99d5dcfc1fa9ba6fbcdc31ebd78521b645a7180d76b743ad8526a92",
+        "33dd215655951e360d872a96e82a7eadae3e2eb496de3f36b3925686ac0e1e87"
+      ]
+    },
+    {
+      "key": "repeatability-01",
+      "session": "20261209T204926.643378Z-live-wall-range-b91fe",
+      "id": "2e88a4472817775238fd21575f8e0759012f02ebd050eb49a3c388268ff54f11",
+      "file_sha256": "39bc68827302f319f71f721bb80aa24d35501b69a5145f0903d3e8ea127c9018",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 15.000000000000002,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "40c63b49434dcc3cd6e1383d35d3fdb11fcda0f114cc33c45af9451d3c10344b",
+        "81959d8f7ea215afb8440212000f79a1fac47cfcb089afbfb5d26bd3db235cdf",
+        "b9032c13831c82e1850c67eb1571e14c83261f76b68cc2befd3e799f61b89b95",
+        "cb48082831de3f039c9c261534c409dd7ba0b0aaa8cf3154bf4e70c1c7c87328"
+      ]
+    },
+    {
+      "key": "repeatability-02-redo",
+      "session": "20261209T205219.034012Z-live-wall-range-0d795",
+      "id": "bcce0507f731abf0bb5c3e230f9e9af07c10ee48794c210d1b9bd34eaa8c997c",
+      "file_sha256": "3b4ff566c852fca2f9fd4dbad9a4412799b9b93efac71466bcaa3692511f8727",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 14.555254825572835,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "3b3bd866705d92d2033717c64c31e3430e0bbba2b8ff9e141af15bcdd4eef578",
+        "6b9ff37dc609c76819b2f807c0d6c62850a32f0fc7725798e85bfbd904497f7b",
+        "97e4e5162eb2fa3fe6134e103596a45a02b74d99c6dd1bd32ff3a6152b914b0d",
+        "495a58a9f779d219f5f5c1bb42951050c7a9a0a39d985268f4fa7b6ab0f954dd"
+      ]
+    },
+    {
+      "key": "repeatability-03",
+      "session": "20261209T205357.507698Z-live-wall-range-5394a",
+      "id": "68548d0bdace05a43feb1c2fec846600178f6045d6a3d3a0c8dec878ccbf0d96",
+      "file_sha256": "fccc3d645ac712dc734366ae274781df09dffcd25ef257728aa91bb260fdd785",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 15.762420299017995,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "0b94a21f25471f3492ea9ba4bb9368244c6616200e76fe3fc91bb75201a846c9",
+        "0841bb9cd1359a9e9ed877eab289036073f6f56cba7c13cb282a57fc2f6aed13",
+        "3a0e547ed4dd4a9a1bb7ac906cb212aef9719f3fcfa35cec541cba3017922b0c",
+        "33ede2c47f645267a1cdf8efdf5dcfaf1c4e59a0dd3f3ab1470c6e8dc9b05306"
+      ]
+    },
+    {
+      "key": "right",
+      "session": "20261209T203746.797020Z-live-wall-range-d0fc2",
+      "id": "335822df99054ef0c0887a86feb382e9bef8d112d5940a34a1b1058217510888",
+      "file_sha256": "5c0aa67ba00f111bfcf60d012e8f358ca63accd314745a1d532a14f9eb14f83d",
+      "baseline_point_deg": 19.36069560800156,
+      "baseline_range_ft": 14.555254825572835,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "6039d93933d1e279a4c067bd8475578f7b2c4d58ae773176fc9e7e7982de2d40",
+        "fd820481c0659ca0ae18792bef81966254828aef67b48b01a514f8ea40a57423",
+        "fe896b1a7979e439e79e9b6f79143af2fdc54baf8655aa7d65e70226a1185e5f",
+        "2da5e77435884b8bf6a04d72fe5295bb755f6b86cbd115509dcd47312fb3190e"
+      ]
+    },
+    {
+      "key": "short-train-right",
+      "session": "20261209T210800.086073Z-live-wall-range-c0e3d",
+      "id": "039567e3d9ad4cfc683a72fea102f5b0d76dd8588ea0ba928fc3e099c5602d89",
+      "file_sha256": "b91dec133a27891ac7a2fe2dc9880a13ae10edaa225993f9407a1026e5418bfe",
+      "baseline_point_deg": null,
+      "baseline_range_ft": 10.870223380319185,
+      "baseline_diagnostic_deg": null,
+      "native_group_sha256": [
+        "fa0062890498801d3fe9fa89b26d92685e82d93ea2e5e08bb11503a5c330e049",
+        "c339a07ca1a71449d18466b2172c584a036cba03e205841fe26246cb6b94bef6",
+        "e106d126fa9daa22fce6f36be095290e8020c13eeb2ba2ad565a8c290906e238",
+        "539e0a39d1b0c9374f8ccc79319525e8cf4e8c776747949eb99cccc67ab3a01e"
+      ]
+    }
+  ],
+  "id": "e0c30acd93fccb05ef7f2254e1a52970491d2f1e29b7cf14910c2261f618c88a"
+}

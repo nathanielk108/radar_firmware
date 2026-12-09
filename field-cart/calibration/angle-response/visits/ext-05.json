@@ -1,0 +1,136 @@
+{
+  "key": "ext-05",
+  "session": "20261209T212814.471492Z-live-wall-range-758f5",
+  "survey_ft": [
+    18,
+    -6
+  ],
+  "groups": [
+    {
+      "feature": [
+        20.636309241948503,
+        0.9968053650175104
+      ],
+      "range_ft": 19.701591843944314,
+      "min_power_over_empty_db": [
+        24.31504360133942,
+        25.431223768522337
+      ]
+    },
+    {
+      "feature": [
+        21.154599013317828,
+        0.9914339907060837
+      ],
+      "range_ft": 19.701591843944314,
+      "min_power_over_empty_db": [
+        21.761665158813607,
+        21.27504056810657
+      ]
+    },
+    {
+      "feature": [
+        20.677747537965537,
+        1.0518724188480613
+      ],
+      "range_ft": 19.19331164459898,
+      "min_power_over_empty_db": [
+        21.38266095253435,
+        22.15498649577516
+      ]
+    },
+    {
+      "feature": [
+        19.898791680267983,
+        1.0219145364069606
+      ],
+      "range_ft": 19.44745174427165,
+      "min_power_over_empty_db": [
+        22.46411822760384,
+        24.29370111171724
+      ]
+    }
+  ],
+  "range_ft": 19.510986769189813,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": {
+    "status": "experimental",
+    "bearing_deg": -18.43494882292201,
+    "forward_ft": 18.50974727641493,
+    "right_ft": -6.169915758804981,
+    "range_ft": 19.510986769189813,
+    "group_span_deg": [
+      -18.43494882292201,
+      -16.442599229661894
+    ],
+    "in_family": 4,
+    "range_domain_ft": [
+      16.51646724158729,
+      20.0
+    ],
+    "sector_deg": [
+      -18.43494882292201,
+      18.43494882292201
+    ],
+    "qualified": false,
+    "median_deg": -18.43494882292201,
+    "at_sector_edge": true,
+    "source_sequence": 16,
+    "continuity_epoch": 1,
+    "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+    "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+    "branch": "far-local",
+    "branch_id": "1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805",
+    "reason": "At least three disjoint groups agree within 5 degrees",
+    "registered": false
+  },
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": -18.43494882292201,
+      "nearest_deg": -18.43494882292201,
+      "distance_sd": 0.1751052060688419,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": -18.43494882292201,
+      "nearest_deg": -18.43494882292201,
+      "distance_sd": 0.9006605841077778,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": -16.442599229661894,
+      "nearest_deg": -16.442599229661894,
+      "distance_sd": 0.11759698689420785,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    },
+    {
+      "angle": -18.43494882292201,
+      "nearest_deg": -18.43494882292201,
+      "distance_sd": 1.0931438825526782,
+      "sector_deg": [
+        -18.43494882292201,
+        18.43494882292201
+      ],
+      "anchors": [],
+      "reason": ""
+    }
+  ],
+  "reason": "At least three disjoint groups agree within 5 degrees",
+  "id": "6edfdede9f273aff2faa3887a933197428175b047316c4a35b9c0b766a7cbfa8"
+}

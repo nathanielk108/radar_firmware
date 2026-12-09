@@ -1,0 +1,53 @@
+{
+  "key": "ext-03",
+  "session": "20261209T212445.991373Z-live-wall-range-0c866",
+  "survey_ft": [
+    6,
+    2
+  ],
+  "groups": [
+    {
+      "feature": [
+        24.905922852647684,
+        1.172391164461766
+      ],
+      "range_ft": 6.486306660965702,
+      "min_power_over_empty_db": [
+        15.107986756735926,
+        16.11612748968096
+      ]
+    },
+    {
+      "feature": [
+        24.229723673281743,
+        1.4190668828622943
+      ],
+      "range_ft": 6.740446760638366,
+      "min_power_over_empty_db": [
+        15.909808923646253,
+        18.298846776743417
+      ]
+    },
+    {
+      "invalid_reason": "A unique paired experimental range is required in each group"
+    },
+    {
+      "feature": [
+        23.68984736320376,
+        1.6328213467086083
+      ],
+      "range_ft": 6.486306660965702,
+      "min_power_over_empty_db": [
+        10.540137383159376,
+        14.146590214502531
+      ]
+    }
+  ],
+  "range_ft": 6.571020027523256,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": null,
+  "projections": [],
+  "reason": "A unique paired experimental range is required in each group",
+  "id": "809861641d32dfe05a6278c8c01e2659e7ec7adedb403ec99ecbbd43e90161f9"
+}

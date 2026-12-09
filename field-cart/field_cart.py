@@ -888,10 +888,12 @@ class Console:
 
 
 def main():
-    if "--predict-recording" in sys.argv:
+    modes=[flag for flag in ("--predict-recording","--predict-current") if flag in sys.argv]
+    if modes:
+        if len(modes)!=1 or len(sys.argv)!=4 or sys.argv[1]!=modes[0]:
+            raise SystemExit("Choose one prediction mode followed by the session and a new output file")
         from radar.recording_prediction import lock_prediction
-        i=sys.argv.index("--predict-recording")
-        lock_prediction(Path(sys.argv[i+1]),Path(sys.argv[i+2]));return
+        lock_prediction(Path(sys.argv[2]),Path(sys.argv[3]),current=modes[0]=="--predict-current");return
     if "--check-devices" in sys.argv:
         from radar.capture import discover
         store.write(Path(sys.argv[sys.argv.index("--check-devices")+1]),discover());return

@@ -1,10 +1,9 @@
 """Standalone recording and deterministic replay of timed dual-receiver range frames."""
 import json
-import hashlib
 from pathlib import Path
 import time
 
-from . import store
+from . import session_calibration, store
 from .live_range import LiveRange
 from .parked_range import load_profile
 
@@ -29,15 +28,8 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
             frame_spacing_goal_s=1.,range_profile_id=profile["id"],probe_ratio=10))
         profile=load_profile(path/"calibration"/"parked-range.json")
     bearing_file=path/"calibration"/"live-bearing.json"
-    combined_file=path/"calibration"/"combined-bearing.json"
-    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,
-                        combined_profile=combined_file if combined_file.is_file() else None)
-    if not replay and estimator.experimental_bearing.available:
-        rule=estimator.experimental_bearing.rule
-        store.write(combined_file,rule)
-        refs=store.read(path/"manifest.json").get("calibration_files",{})
-        refs[combined_file.name]=hashlib.sha256(combined_file.read_bytes()).hexdigest()
-        store.change_manifest(path,calibration_files=refs,experimental_bearing_profile_id=rule["id"])
+    rule=session_calibration.select(path)[0] if replay else session_calibration.snapshot_bundled(path)
+    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule)
     first_sample=None
     windows=0
     started=time.perf_counter()
@@ -100,9 +92,8 @@ def replay_placements(layout,pause,cancel,display,log):
         folder=root/row["session"]
         if folder.resolve().parent!=root.resolve():raise ValueError("Replay session must belong to the selected layout.")
         bearing_file=folder/"calibration"/"live-bearing.json"
-        combined_file=folder/"calibration"/"combined-bearing.json"
-        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,
-                            combined_profile=combined_file if combined_file.is_file() else None)
+        rule,_=session_calibration.select(folder)
+        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule)
         log("Field replay · "+row["name"])
         n=0
         for window in sorted((folder/"slope-windows").glob("window-*")):

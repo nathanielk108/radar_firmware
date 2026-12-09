@@ -1,0 +1,121 @@
+{
+  "key": "repeatability-01",
+  "session": "20261209T204926.643378Z-live-wall-range-b91fe",
+  "survey_ft": [
+    15,
+    0
+  ],
+  "groups": [
+    {
+      "feature": [
+        19.678136601080183,
+        1.1420213276857396
+      ],
+      "range_ft": 15.381210149508998,
+      "min_power_over_empty_db": [
+        24.225273566027088,
+        26.701342896119083
+      ]
+    },
+    {
+      "feature": [
+        19.93386712160616,
+        1.423784796045133
+      ],
+      "range_ft": 14.87292995016367,
+      "min_power_over_empty_db": [
+        21.255706109869834,
+        24.51460014078791
+      ]
+    },
+    {
+      "feature": [
+        21.006053676730836,
+        1.579531475570679
+      ],
+      "range_ft": 14.87292995016367,
+      "min_power_over_empty_db": [
+        21.77188041570702,
+        23.158145550019427
+      ]
+    },
+    {
+      "feature": [
+        20.383340276310964,
+        1.7014918220792903
+      ],
+      "range_ft": 14.87292995016367,
+      "min_power_over_empty_db": [
+        20.18909990339116,
+        22.254611885875097
+      ]
+    }
+  ],
+  "range_ft": 15.000000000000002,
+  "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+  "point": null,
+  "diagnostic": null,
+  "projections": [
+    {
+      "angle": -12.370901477438753,
+      "nearest_deg": -12.370901477438753,
+      "distance_sd": 0.8781919446561731,
+      "sector_deg": [
+        -19.505582475402207,
+        19.433749362821267
+      ],
+      "anchors": [
+        4,
+        5,
+        10
+      ],
+      "reason": ""
+    },
+    {
+      "angle": 0.0,
+      "nearest_deg": 0.0,
+      "distance_sd": 1.077916583904437,
+      "sector_deg": [
+        -19.637352771092075,
+        19.569179944502523
+      ],
+      "anchors": [
+        5,
+        10
+      ],
+      "reason": ""
+    },
+    {
+      "angle": null,
+      "nearest_deg": 5.096102345842668,
+      "distance_sd": 1.2369259466062883,
+      "sector_deg": [
+        -19.637352771092075,
+        19.569179944502523
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "different bearings fit within one noise unit"
+    },
+    {
+      "angle": null,
+      "nearest_deg": 5.397999667161513,
+      "distance_sd": 1.7596019776342775,
+      "sector_deg": [
+        -19.637352771092075,
+        19.569179944502523
+      ],
+      "anchors": [
+        5,
+        6,
+        12
+      ],
+      "reason": "different bearings fit within one noise unit"
+    }
+  ],
+  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+  "id": "2e88a4472817775238fd21575f8e0759012f02ebd050eb49a3c388268ff54f11"
+}
