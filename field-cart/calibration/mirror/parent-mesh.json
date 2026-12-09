@@ -1,0 +1,610 @@
+{
+  "schema": "combined-measured-triangle-bearing-v1",
+  "status": "experimental; no independent validation of combined fit",
+  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+  "empty_profile_id": "a4d48f4f5a5ba53ab05e74a263828a159b72fe7fe89f89a8b5face4aaf086224",
+  "layout_hash": "cf08779c66821b58cf1eb23e15f67ec6a7724eeefe86ab5ecf47b4a197bf524d",
+  "feature_names": [
+    "excess CH1/CH2 power ratio dB",
+    "Fisher transformed empty-corrected coherence magnitude"
+  ],
+  "coordinate_system": "Feet from RX midpoint, bearing in degrees positive to cart right",
+  "anchors": [
+    {
+      "name": "short_left",
+      "bearing_deg": -11.309932474020213,
+      "survey_radius_ft": 10.198039027185569,
+      "radar_radius_ft": 10.361943180973853,
+      "feature": [
+        17.53097255376129,
+        1.677600330427485
+      ],
+      "group_range_ft": [
+        10.298408156055686,
+        10.55254825572835
+      ],
+      "group_count": 4,
+      "feature_min": [
+        16.61036613500147,
+        1.3385855570795255
+      ],
+      "feature_max": [
+        18.20202087987697,
+        1.9525437704485835
+      ],
+      "min_power_over_blank_db": 16.66946569779331,
+      "source_ids": [
+        "643c4c7da60138f8111d175233589afbc1bfe26f048a839c020ee29a6a0b78f1"
+      ],
+      "source_sessions": [
+        "20261209T210029.552226Z-live-wall-range-34548"
+      ],
+      "quality": "One surveyed four-group visit",
+      "tentative_only": false
+    },
+    {
+      "name": "short_center",
+      "bearing_deg": 0.0,
+      "survey_radius_ft": 10.0,
+      "radar_radius_ft": 10.55254825572835,
+      "feature": [
+        24.087912838120054,
+        2.213416857634571
+      ],
+      "group_range_ft": [
+        10.55254825572835,
+        10.55254825572835
+      ],
+      "group_count": 1,
+      "feature_min": [
+        24.087912838120054,
+        2.213416857634571
+      ],
+      "feature_max": [
+        24.087912838120054,
+        2.213416857634571
+      ],
+      "min_power_over_blank_db": 15.695564346711656,
+      "source_ids": [
+        "a5a6f171630ac2c92c831ad2cd4465cc4043fbe2eb5079a19197e97b1a5c7ce6"
+      ],
+      "source_sessions": [
+        "20261209T194923.662257Z-slope-10-level-86151"
+      ],
+      "quality": "Single four-window prior control visit",
+      "tentative_only": true
+    },
+    {
+      "name": "short_right",
+      "bearing_deg": 11.309932474020213,
+      "survey_radius_ft": 10.198039027185569,
+      "radar_radius_ft": 10.870223380319185,
+      "feature": [
+        22.29990613098092,
+        1.297845736924041
+      ],
+      "group_range_ft": [
+        10.806688355401018,
+        11.060828455073683
+      ],
+      "group_count": 4,
+      "feature_min": [
+        21.538966397378946,
+        0.92636021094686
+      ],
+      "feature_max": [
+        22.63762575982676,
+        1.635551551684777
+      ],
+      "min_power_over_blank_db": 22.060716535715976,
+      "source_ids": [
+        "a7709e5aedbf2ecd70e6b9ee91d0da3fb5006a2c11494dcbf962c8f878023c5b"
+      ],
+      "source_sessions": [
+        "20261209T210800.086073Z-live-wall-range-c0e3d"
+      ],
+      "quality": "One surveyed four-group visit",
+      "tentative_only": false
+    },
+    {
+      "name": "mid_right",
+      "bearing_deg": 18.43494882292201,
+      "survey_radius_ft": 12.649110640673518,
+      "radar_radius_ft": 13.030414227536841,
+      "feature": [
+        24.900087834957684,
+        1.2217450496982682
+      ],
+      "group_range_ft": [
+        12.839809152782344,
+        13.348089352127673
+      ],
+      "group_count": 4,
+      "feature_min": [
+        23.634092112919667,
+        1.171099083604045
+      ],
+      "feature_max": [
+        26.203171076713918,
+        1.3243984761062135
+      ],
+      "min_power_over_blank_db": 19.13659712510009,
+      "source_ids": [
+        "2095d26eed83202fbb5a1a0a8c730a82dc6891d4cb98673b3ede3310fd9ac5fb",
+        "7d75974875210f063f2abe9d5dd81009de2c1522fd1e9bb345495d919824bb31",
+        "233c5de163d328e4abdad0099c69c0c786c5bc996788778ea680b8e065101825"
+      ],
+      "source_sessions": [
+        "20261209T211109.684788Z-live-wall-range-3601d"
+      ],
+      "quality": "Approximate survey revealed after the original blind prediction; right-side vertex only",
+      "tentative_only": false
+    },
+    {
+      "name": "middle_left",
+      "bearing_deg": -19.65382405805331,
+      "survey_radius_ft": 14.866068747318506,
+      "radar_radius_ft": 14.809394925245503,
+      "feature": [
+        20.858827760524406,
+        0.7894161145153926
+      ],
+      "group_range_ft": [
+        14.618789850491002,
+        14.87292995016367
+      ],
+      "group_count": 4,
+      "feature_min": [
+        20.38802327334535,
+        0.6564736246133053
+      ],
+      "feature_max": [
+        21.540725679269798,
+        0.9591121547485205
+      ],
+      "min_power_over_blank_db": 21.64531898520987,
+      "source_ids": [
+        "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b",
+        "0034a3a20d9e6290fcaae466e90e1c00ab149cc906fecc7290f088aba073ce38"
+      ],
+      "source_sessions": [
+        "20261209T203558.716168Z-live-wall-range-3b883"
+      ],
+      "quality": "One surveyed four-group visit",
+      "tentative_only": false
+    },
+    {
+      "name": "middle_center",
+      "bearing_deg": 0.0,
+      "survey_radius_ft": 15.0,
+      "radar_radius_ft": 14.714092387868252,
+      "feature": [
+        21.54238768133102,
+        1.2072064280502155
+      ],
+      "group_range_ft": [
+        14.364649750818337,
+        14.87292995016367
+      ],
+      "group_count": 8,
+      "feature_min": [
+        18.742728619947723,
+        0.8619988938821782
+      ],
+      "feature_max": [
+        23.93671835532892,
+        1.617157881260222
+      ],
+      "min_power_over_blank_db": 9.144567547880861,
+      "source_ids": [
+        "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b",
+        "0034a3a20d9e6290fcaae466e90e1c00ab149cc906fecc7290f088aba073ce38"
+      ],
+      "source_sessions": [
+        "20261209T203352.800371Z-live-wall-range-80949",
+        "20261209T203947.045420Z-live-wall-range-1a272"
+      ],
+      "quality": "Equal weight to the two independent center visits",
+      "tentative_only": false
+    },
+    {
+      "name": "middle_right",
+      "bearing_deg": 19.65382405805331,
+      "survey_radius_ft": 14.866068747318506,
+      "radar_radius_ft": 14.555254825572835,
+      "feature": [
+        26.26612532104955,
+        1.6439958535868475
+      ],
+      "group_range_ft": [
+        14.364649750818337,
+        14.618789850491002
+      ],
+      "group_count": 4,
+      "feature_min": [
+        25.86409325412818,
+        1.4770166538222673
+      ],
+      "feature_max": [
+        26.787072357998692,
+        1.825534247080516
+      ],
+      "min_power_over_blank_db": 21.968024590309383,
+      "source_ids": [
+        "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b",
+        "0034a3a20d9e6290fcaae466e90e1c00ab149cc906fecc7290f088aba073ce38"
+      ],
+      "source_sessions": [
+        "20261209T203746.797020Z-live-wall-range-d0fc2"
+      ],
+      "quality": "One surveyed four-group visit",
+      "tentative_only": false
+    },
+    {
+      "name": "near_center",
+      "bearing_deg": 0.0,
+      "survey_radius_ft": 6.0,
+      "radar_radius_ft": 5.97802646162037,
+      "feature": [
+        22.34049608558966,
+        1.5610511332654942
+      ],
+      "group_range_ft": [
+        5.97802646162037,
+        5.97802646162037
+      ],
+      "group_count": 4,
+      "feature_min": [
+        21.949055374454506,
+        1.4673524694765046
+      ],
+      "feature_max": [
+        22.802426829974316,
+        1.6508295768770822
+      ],
+      "min_power_over_blank_db": 17.2691494811998,
+      "source_ids": [
+        "b8198e043db467d7266ceda105e260ea7799222c07e031d6e6465c6de4a60bc3",
+        "b8db0f2ff86167a9974c1f153d2d4035e6331eecb01487e6ffb206ee0dab4ffb",
+        "6eb2ba86d713bb01f9af76ee173f66543c42afa94ff25acb857e36f510812717"
+      ],
+      "source_sessions": [
+        "20261209T212227.417510Z-live-wall-range-01338"
+      ],
+      "quality": "Separate same-placement center group disagreed on bearing",
+      "tentative_only": true
+    },
+    {
+      "name": "near_left",
+      "bearing_deg": -18.43494882292201,
+      "survey_radius_ft": 6.324555320336759,
+      "radar_radius_ft": 6.2321665612930355,
+      "feature": [
+        16.7780244478956,
+        0.9647750934403525
+      ],
+      "group_range_ft": [
+        6.2321665612930355,
+        6.2321665612930355
+      ],
+      "group_count": 1,
+      "feature_min": [
+        16.7780244478956,
+        0.9647750934403525
+      ],
+      "feature_max": [
+        16.7780244478956,
+        0.9647750934403525
+      ],
+      "min_power_over_blank_db": 6.894065862643954,
+      "source_ids": [
+        "9152cf0e6c1f58cfc813bbf708bb7391a9c57578fabcd0c90578dd4ccb4d65a2",
+        "566f56288177345a694babde94a7cd67dd02a5b5e6b064b42cd82af7c9f2da08",
+        "6a71fe498c5503af019d60b023087d22797be12c53441547ee05468c323be149"
+      ],
+      "source_sessions": [
+        "20261209T212349.231455Z-bearing-waveform-check-eff47"
+      ],
+      "quality": "Separate single four-window control; all four live groups selected the wrong range",
+      "tentative_only": true
+    },
+    {
+      "name": "near_right",
+      "bearing_deg": 18.43494882292201,
+      "survey_radius_ft": 6.324555320336759,
+      "radar_radius_ft": 6.571020027523256,
+      "feature": [
+        24.27516469846496,
+        1.408093105409037
+      ],
+      "group_range_ft": [
+        6.486306660965702,
+        6.740446760638366
+      ],
+      "group_count": 3,
+      "feature_min": [
+        23.68984845589385,
+        1.1723911430026828
+      ],
+      "feature_max": [
+        24.905922690319613,
+        1.632821280696638
+      ],
+      "min_power_over_blank_db": 10.540138448187546,
+      "source_ids": [
+        "85716acecd68a1a27236962ce6f495e9588431ea61df9bdd7bb5cef3320c1df8",
+        "b5fb1cd1b46b1a69341891564d78e0520871872400bdf941283ca584e0e7099c",
+        "996ed01d0bce814cb3f369bb0a781880f2d3128b13c475837e389d06c4512c13"
+      ],
+      "source_sessions": [
+        "20261209T212445.991373Z-live-wall-range-0c866"
+      ],
+      "quality": "Three of four live groups; separate control lacked paired target",
+      "tentative_only": true
+    },
+    {
+      "name": "far_center",
+      "bearing_deg": 0.0,
+      "survey_radius_ft": 18.0,
+      "radar_radius_ft": 18.049681196071987,
+      "feature": [
+        20.69757516944528,
+        1.366767372910474
+      ],
+      "group_range_ft": [
+        17.922611146235656,
+        18.17675124590832
+      ],
+      "group_count": 4,
+      "feature_min": [
+        20.214232823179525,
+        1.2048601780438264
+      ],
+      "feature_max": [
+        21.098559246529128,
+        1.4694424667300146
+      ],
+      "min_power_over_blank_db": 10.439662468519991,
+      "source_ids": [
+        "f1e31d62000e16d0332b0f8b26cfe8f1d54d7a3cac515d9563a707f6a2754df6",
+        "54a421bdcb97bba53209a687f47eb581a1a591ce28cd12f4bab063bfb22529ce",
+        "a12e09cf8037324ff9ee58631d6a3cb64284adcd44dd06c2fe7354912fb6d6d8"
+      ],
+      "source_sessions": [
+        "20261209T212645.549247Z-live-wall-range-35682"
+      ],
+      "quality": "One surveyed four-group live visit; separate same-placement controls available",
+      "tentative_only": false
+    },
+    {
+      "name": "far_left",
+      "bearing_deg": -18.43494882292201,
+      "survey_radius_ft": 18.973665961010276,
+      "radar_radius_ft": 19.510986769189813,
+      "feature": [
+        20.591862945782783,
+        1.015506774454925
+      ],
+      "group_range_ft": [
+        19.19331164459898,
+        19.701591843944314
+      ],
+      "group_count": 4,
+      "feature_min": [
+        19.89879187403744,
+        0.9914339407019189
+      ],
+      "feature_max": [
+        21.15460001738995,
+        1.0518729283412964
+      ],
+      "min_power_over_blank_db": 21.275041298760886,
+      "source_ids": [
+        "0f4ced7623a5b40ee6a2443f6a4964d2465cf4ced0cf945dbed4ff081ff3c259",
+        "c549926ff1e3c724d7e9e54b539530a536b69287ec1f77add3ae8423364e91d6",
+        "97715a4b3c7f7dec81f3f5565aeb89362ce919f18ab63a4f5c4f9ccaf8e48c9a"
+      ],
+      "source_sessions": [
+        "20261209T212814.471492Z-live-wall-range-758f5"
+      ],
+      "quality": "One surveyed four-group live visit; separate same-placement controls available",
+      "tentative_only": false
+    },
+    {
+      "name": "far_right",
+      "bearing_deg": 18.43494882292201,
+      "survey_radius_ft": 18.973665961010276,
+      "radar_radius_ft": 19.129776619680815,
+      "feature": [
+        23.25234055953835,
+        1.2955411936825274
+      ],
+      "group_range_ft": [
+        18.685031445253653,
+        19.44745174427165
+      ],
+      "group_count": 4,
+      "feature_min": [
+        21.99584103458932,
+        1.1465220684015192
+      ],
+      "feature_max": [
+        23.947407867923896,
+        1.5169342752037407
+      ],
+      "min_power_over_blank_db": 10.23879756082053,
+      "source_ids": [
+        "d650f0a28b1fd72c323d069c4f312ddd4266a09586bf5b1b3c053b5441054d6b",
+        "267cfd1774df68d547115574894cdd4cf701b150c47ff9c5920038ab8b8fdebb",
+        "2366fb24bbb9f0f4002c3e9757eaaa3bd0c53566522f5d7e099cb0c5b0a9dde1"
+      ],
+      "source_sessions": [
+        "20261209T212944.016120Z-live-wall-range-e23f0"
+      ],
+      "quality": "One surveyed four-group live visit; separate same-placement controls available",
+      "tentative_only": false
+    }
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      5,
+      4
+    ],
+    [
+      1,
+      2,
+      5
+    ],
+    [
+      2,
+      3,
+      5
+    ],
+    [
+      3,
+      6,
+      5
+    ],
+    [
+      8,
+      7,
+      1
+    ],
+    [
+      8,
+      1,
+      0
+    ],
+    [
+      7,
+      9,
+      2
+    ],
+    [
+      7,
+      2,
+      1
+    ],
+    [
+      4,
+      5,
+      10
+    ],
+    [
+      4,
+      10,
+      11
+    ],
+    [
+      5,
+      6,
+      12
+    ],
+    [
+      5,
+      12,
+      10
+    ],
+    [
+      11,
+      12,
+      10
+    ]
+  ],
+  "inverse_cov": [
+    [
+      1.108409179340097,
+      5.44849912825087
+    ],
+    [
+      5.44849912825087,
+      45.95848161071453
+    ]
+  ],
+  "metric_source_id": "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b",
+  "middle_mesh_id": "35a121c8f4093ee0c355b6f0b850ffd62809dc7e32b6975edbb9dc9d639dd810",
+  "gates": {
+    "min_signal_over_blank_db": 6.0,
+    "max_range_span_ft": 2.9670655168254205,
+    "max_off_curve": 3.0,
+    "max_extrapolated_angle_deg": 5.0,
+    "competing_prediction_deg": 5.0,
+    "competing_distance_difference": 1.0,
+    "agreement_deg": 5.0,
+    "min_groups_in_family": 3,
+    "groups_per_visit": 4,
+    "windows_per_group": 4
+  },
+  "range_domain_ft": [
+    5.97802646162037,
+    19.510986769189813
+  ],
+  "operating_conditions": "One stationary receiver-height reflector; cart parked, unchanged RF rig and matched paired range; each group has four complete clipped-free windows",
+  "interpolation": "Piecewise linear in measured radar radius and surveyed bearing. Intersect each measured triangle at the observed radar radius. No radial or sector extrapolation.",
+  "uncertainty": "Within-placement repeatability and nearest-feature residual only; no calibrated accuracy interval. Near anchors are tentative. Interior right mark is an approximate survey; leftward interpolation there has no same-range mirror mark.",
+  "excluded_training_sessions": {
+    "20261209T212336.670939Z-live-wall-range-613ec": {
+      "source_id": "2e2e3ecedcb7a3664860bfc0605e55826bf9056f285f76d241962b67b5ee9a5a",
+      "reason": "Separate single four-window control; all four live groups selected the wrong range",
+      "selected_ranges_ft": [
+        1.6576447671850554,
+        1.6576447671850554,
+        1.6576447671850554,
+        1.6576447671850554
+      ]
+    }
+  },
+  "local_assessments": {
+    "near": {
+      "training_id": "17cbc81759c50fa60213cb74d3092ed1f7a036c9e80c05cbfeca2349e6f2c17a",
+      "assessment_id": "a016925496402e73142893cc80b2308426f0e6e5a97f7edfa2afe9565de8cc77",
+      "same_placement_checks": {
+        "groups_checked": 1,
+        "marks_checked": [
+          "ext-01"
+        ],
+        "covariance_max_abs_error_deg": 12.814991078254678,
+        "half_ramp_phase_max_abs_error_deg": 18.726088784804627
+      },
+      "independent_bearing_qualified": false
+    },
+    "far": {
+      "training_id": "ef9fc6159f61d9985537ed0f9370cabe2608281c303a7eb4266743d5d33cc819",
+      "assessment_id": "407fa642b37eaa22fc6fca4a6ec8a517a187dcb748d620533072c73a0e6aeceb",
+      "same_placement_checks": {
+        "groups_checked": 3,
+        "marks_checked": [
+          "ext-04",
+          "ext-05",
+          "ext-06"
+        ],
+        "covariance_max_abs_error_deg": 4.19621090524892,
+        "half_ramp_phase_max_abs_error_deg": 13.737749270816899
+      },
+      "independent_bearing_qualified": false
+    }
+  },
+  "training_sessions": [
+    "20261209T194923.662257Z-slope-10-level-86151",
+    "20261209T203352.800371Z-live-wall-range-80949",
+    "20261209T203558.716168Z-live-wall-range-3b883",
+    "20261209T203746.797020Z-live-wall-range-d0fc2",
+    "20261209T203947.045420Z-live-wall-range-1a272",
+    "20261209T210029.552226Z-live-wall-range-34548",
+    "20261209T210800.086073Z-live-wall-range-c0e3d",
+    "20261209T211109.684788Z-live-wall-range-3601d",
+    "20261209T212227.417510Z-live-wall-range-01338",
+    "20261209T212349.231455Z-bearing-waveform-check-eff47",
+    "20261209T212445.991373Z-live-wall-range-0c866",
+    "20261209T212645.549247Z-live-wall-range-35682",
+    "20261209T212814.471492Z-live-wall-range-758f5",
+    "20261209T212944.016120Z-live-wall-range-e23f0"
+  ],
+  "id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0"
+}

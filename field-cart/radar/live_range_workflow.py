@@ -53,7 +53,8 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
                      window_host_s=stamp,source_session=path.name)
         windows+=1
         if not replay:
-            summary={k:frame.get(k) for k in ("elapsed_s","estimate_ft","reason","windows_used","rx_valid",
+            summary={k:frame.get(k) for k in ("elapsed_s","estimate_ft","display_range_ft","range_display_status",
+                    "range_consensus","reason","windows_used","rx_valid",
                     "newest_window","range_cell_ft","window_host_s","source_session","bearing_signature",
                     "bearing_supported","bearing_profile_id","bearing_reason","bearing_interval_deg",
                     "target_forward_ft","target_right_ft","target_bearing_deg")}

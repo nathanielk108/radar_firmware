@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from . import VERSION, store
+from . import VERSION, paired_range, store
 from .live_range import LiveRange
 from .target_coordinates import diagnostic_position
 
@@ -34,17 +34,24 @@ def predict_recording(session):
             raise ValueError('The first sixteen windows are incomplete or their sequence is interrupted.')
         frame = engine.feed(folder)
         if (i + 1) % 4 == 0:
+            observed = paired_range.observation(frame)
             groups.append(dict(end_sequence=sequence, range_ft=frame.get('estimate_ft'),
-                               reason=frame.get('reason'), rx_valid=frame.get('rx_valid')))
+                               reason=frame.get('reason'), rx_valid=frame.get('rx_valid'),
+                               paired_contrast_db=observed['paired_contrast_db'],strong=observed['strong'],
+                               strength_reason=observed['reason'],used=False))
 
-    valid = [g['range_ft'] for g in groups if g['range_ft'] is not None and all(g['rx_valid'])]
-    range_ft = None
-    if len(valid) >= 3 and max(valid) - min(valid) <= frame['range_cell_ft']:
-        range_ft = sum(valid) / len(valid)
+    consensus = frame['range_consensus']
+    range_ft = consensus['range_ft'] if consensus['ready'] and consensus['updated'] else None
+    # Raw groups remain readable even when a clipped window restarted the live consensus.
+    details = {row['end_sequence']:row for row in consensus['groups']}
+    for group in groups:
+        row = details.get(group['end_sequence'])
+        if row:group['used'] = row['used']
     point = frame.get('experimental_wall_point') if range_ft is not None else None
     evidence = {k: v for k, v in frame.items() if k.startswith('experimental_bearing_')}
     result = store.jsonable(dict(session=session.name, application=VERSION, recorded_windows=[p.name for p in folders],
         range_profile_id=engine.profile['id'], created_utc=store.stamp(), groups=groups, range_ft=range_ft,
+        range_consensus=consensus,
         bearing_deg=point['bearing_deg'] if point else None, forward_ft=point['forward_ft'] if point else None,
         right_ft=point['right_ft'] if point else None, status=point['status'] if point else 'unresolved',
         point=point, diagnostic_position=diagnostic_position(frame) if point is None and range_ft is not None else None,

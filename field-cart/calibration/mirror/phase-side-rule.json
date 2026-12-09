@@ -1,0 +1,30 @@
+{
+  "schema": "training-only-empirical-electrical-phase-side-v1",
+  "calibration_ids": {
+    "left-live-features": "4f4b77abcd03e93fa6b5cf8389c66cdc6e81b646c04453265e90d20ccffa77d7",
+    "right-live-features": "1fbfd7d9a274c5ac0762a6f0bc1e0ef608e0f9ffb91211a61830c137bf9b9f70",
+    "old10-left-features": "57e2a107565969242316e4b37177e2b23f8704c40e3b846338c538659b177689",
+    "old10-center-features": "1f362c5e7b6be35406a50adf98c78122e7abbb851e25b051f7c8a4f1f623171c",
+    "old10-right-features": "354e6480d111cbc8d022722ea19ad2807d7e219def99fd11ad6497e95e5f9b36"
+  },
+  "range_ft": [
+    10.298408156055686,
+    11.82324875409168
+  ],
+  "center_electrical_deg": [
+    -2.124776339626122,
+    11.913966648254174
+  ],
+  "left_electrical_deg": [
+    0.3878027643042208,
+    31.970584001451225
+  ],
+  "right_electrical_deg": [
+    -49.585485616491844,
+    -15.869430347519106
+  ],
+  "range_cell_ft": 2.9670655168254205,
+  "rule": "Group requires >=6 dB on each RX, an independently selected paired range within observed calibration min/max, >=3 aligned windows, in measured phase envelope of one side and outside the centered/opposite envelope. To emit a visit side require 3 separate group votes, same sign, max one cell span among strong returns, no opposite votes; any fourth strong group must lie within the trained radial region and one cell. Never produces bearing or coordinates. Single-site preliminary check.",
+  "outputs_location": false,
+  "id": "14ee895ea330f6cb4f65d15dbbe9cbc9fb31e916663b106c5a31b02731224ce9"
+}

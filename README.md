@@ -3,7 +3,7 @@
 ## Field Cart for Windows
 
 [Field Cart source and build instructions](field-cart/README.md) cover the standalone radar display, live range acquisition, and offline replay.
-The [Field Cart 1.5.1 release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.5.1) contains the Windows application, the 900 mA firmware image, and checksummed field recordings.
+Download the live cone display, mirrored field measurements and validation evidence from the [Field Cart 1.6.1 release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.1). The matching 900 mA firmware image and base field recordings are in the [Field Cart 1.5.1 release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.5.1).
 The [December field collection](data/field_cart_2026_12/README.md) describes the antenna layout and measurement results.
 
 Bare-metal STM32H743 firmware using CMSIS, CMSIS-DSP, STM32CubeH7, TinyUSB CDC,

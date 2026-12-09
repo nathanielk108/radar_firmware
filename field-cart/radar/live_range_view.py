@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageTk
 from .display import font
 from .units import length
 from .target_coordinates import frame_coordinates,coordinate_text,angle_text,diagnostic_position
+from .cone_view import render_cone
 
 
 BG = "#0d202a"
@@ -95,7 +96,7 @@ def normalize(frame):
         ratio=1+energy/reference
         contrast=10*np.log10(np.maximum(ratio,1e-12))
     common=np.minimum(contrast[0],contrast[1])
-    estimate=number(frame.get("estimate_ft"))
+    estimate=number(frame.get("display_range_ft",frame.get("estimate_ft")))
     reason=frame.get("reason") or ""
     if estimate is not None and (estimate<0 or estimate>20 or not available.all()):
         estimate=None
@@ -123,6 +124,15 @@ def normalize(frame):
     readout=point
     if readout is None and estimate is not None and available.all():
         readout=diagnostic_position(frame)
+    coords=frame_coordinates(frame,estimate)
+    cone_point=readout
+    if cone_point and any(number(cone_point.get(key)) is None for key in
+                          ('range_ft','bearing_deg','forward_ft','right_ft')):
+        cone_point=None
+    if coords['bearing_supported']:
+        cone_point=dict(status='measured',bearing_deg=coords['target_bearing_deg'],forward_ft=coords['target_forward_ft'],
+                        right_ft=coords['target_right_ft'],range_ft=estimate)
+    stale=any(frame.get(k) for k in ('target_stale','pose_stale','bearing_stale','stale'))
     predicted=prediction_text(readout) if readout is not None else None
     predictor_reason=(point or {}).get("reason") or frame.get("experimental_bearing_reason")
     if (point is None and frame.get("experimental_bearing_ready") and not frame.get("experimental_bearing_updated")
@@ -132,7 +142,12 @@ def normalize(frame):
                 predicted=predicted,prediction_point=point if predicted else None,
                 prediction_reason=predictor_reason,
                 prediction_groups=frame.get("experimental_bearing_groups"),replay=bool(frame.get("replay")),
-                coordinates=frame_coordinates(frame,estimate),
+                coordinates=coords,cone_point=cone_point,sequence=frame.get('capture_sequence'),
+                cone_key=(frame.get('source_session'),frame.get('continuity_epoch'),frame.get('primary_profile_id'),
+                          frame.get('experimental_bearing_profile_id')),
+                bearing_updated=bool(frame.get('experimental_bearing_updated')),
+                cone_reset=bool(stale or frame.get('continuity_reset') or frame.get('sequence_gap') or not available.all()),
+                range_display_status=frame.get('range_display_status'),
                 bearing_reason=frame.get("bearing_reason") or "Bearing calibration needed",
                 bearing_interval=interval if interval and all(x is not None for x in interval) else None,
                 estimate=estimate,reason=str(reason),cell=number(frame.get("range_cell_ft")),
@@ -380,6 +395,12 @@ class LiveRangeView(ttk.Frame):
     def __init__(self,parent):
         super().__init__(parent)
         self.history=RangeHistory()
+        self.view=tk.StringVar(value='cone')
+        toolbar=ttk.Frame(self)
+        toolbar.pack(fill='x',pady=(0,4))
+        for label,value in (('Cone map','cone'),('Receiver history','history')):
+            ttk.Radiobutton(toolbar,text=label,variable=self.view,value=value,command=self._schedule,
+                            style='Toolbutton').pack(side='left',padx=(0,4))
         self.canvas=tk.Canvas(self,background=BG,highlightthickness=0)
         self.canvas.pack(fill="both",expand=True)
         self._image=None;self._item=None;self._pending=None
@@ -416,7 +437,7 @@ class LiveRangeView(ttk.Frame):
 
     def render_image(self,size=None):
         if size is None:size=(self.canvas.winfo_width(),self.canvas.winfo_height())
-        return render_history(self.history,size)
+        return render_cone(self.history,size) if self.view.get()=='cone' else render_history(self.history,size)
 
     def _schedule(self):
         if self._pending is None:self._pending=self.after_idle(self._draw)

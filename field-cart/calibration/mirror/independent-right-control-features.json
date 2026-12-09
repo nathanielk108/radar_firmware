@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "session": "20261209T220030.321396Z-bearing-waveform-check-13cb4",
+  "kind": "controls",
+  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+  "signed_window_sha256": {
+    "window-0003": {
+      "capture.json": "7a6975138287550e28264bfcde69eee7215e98d07e9803f524299cba0d1b2658",
+      "waveform.json": "d72999ee7840b5e374a14e6cb981afb3f85daa9c7ddbce21062bfc70903fce34",
+      "analog-ch1.bin": "cf02cbc42c849cb13e25641f326e66d8a34cb6eb43615b981b3a17899717225e",
+      "analog-ch2.bin": "f2d60f8f666691fda4de1cdf1c79df1141ca7b8bc2c88aec6ff0a616b5bd6251"
+    },
+    "window-0008": {
+      "capture.json": "163835c521ecfb6b4bb907e6575b6bb71396925c61e3ea50608ba4c15cb61784",
+      "waveform.json": "d054543db53ee9be4d31c933ad4337f8fdefd5ef798db9a8008b22dea286d6b4",
+      "analog-ch1.bin": "5cc2cd21a6a348fa8d9a674fdedf7b12dbb1f3d72ac9ae6959bb6f2cfb44ae59",
+      "analog-ch2.bin": "7f7194a2d30bd07936af015801cc4c1a90314065510431dc49d1fd362f50e867"
+    },
+    "window-0010": {
+      "capture.json": "0854bcba71ccfd6260e04c1d6576c75fd9203a874f370913001a2a8376547263",
+      "waveform.json": "864c484b2ed3778d0cd6b561535721c5132f04c5cf56089017578e84cfff87c1",
+      "analog-ch1.bin": "fa5bee769d81830692654659acacdaeaf23d02a5d7e053d081bf40d8a76d5641",
+      "analog-ch2.bin": "a9287a77168cc282ab586c0e000484d3895128f32f04b7a7d7b652c17d8d341b"
+    },
+    "window-0013": {
+      "capture.json": "2941ca58f92139f2446a907fc7f062a51aa9e53d7edcb809c20bf13294b06c19",
+      "waveform.json": "9b81d2f45f7fc801bf6fd12c151ef11c4c498ff4c0229810e915aa559b6e9ef5",
+      "analog-ch1.bin": "0fa828751a8ed6df338fdc78014a836dba5ef41683c53267afbd71bc4663f895",
+      "analog-ch2.bin": "4bcca3862c04789fc1d61e023e933061d4558dea4cd34cd96aa82be072c84884"
+    }
+  },
+  "rows": [
+    {
+      "windows": [
+        "window-0003",
+        "window-0008",
+        "window-0010",
+        "window-0013"
+      ],
+      "range_ft": 12.077388853764344,
+      "apparent_ft": 13.723565382323942,
+      "reason": null,
+      "feature": [
+        26.801260996021,
+        1.175137297161834
+      ],
+      "min_power_over_empty_db": [
+        29.958467493443276,
+        22.5457405276954
+      ],
+      "phase_deg": -21.670719923015636,
+      "phase_aligned": 4,
+      "phase_band_hz": [
+        15258.7890625,
+        17700.1953125
+      ],
+      "phase_leg_deg": [
+        -21.456005225618473,
+        21.885434620412795
+      ],
+      "phase_by_record_deg": [
+        -23.562639507224173,
+        -23.776109936839163,
+        -22.002087254599267,
+        -17.338696739308116
+      ]
+    }
+  ],
+  "id": "77c35bb7f12930f909a378bfa062fd4b0b200116592d1b6b55bbf08d212df32e"
+}

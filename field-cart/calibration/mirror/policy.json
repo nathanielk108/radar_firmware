@@ -1,0 +1,21 @@
+{
+  "schema": "fixed-short-outer-arc-update-policy-v1",
+  "prior_mesh": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+  "stages": {
+    "left": "20261209T215842.585823Z-live-wall-range-98a4c",
+    "right": "20261209T215340.288794Z-live-wall-range-b64ae"
+  },
+  "outer_offsets_ft": {
+    "left": [
+      10,
+      -4
+    ],
+    "right": [
+      10,
+      4
+    ]
+  },
+  "rules": "Use only the sixteen live windows at each designated physical mark. Preserve all four original disjoint groups. For training require at least three unambiguous independently selected paired ranges with both receivers above the original 6 dB floor, each within half one native range cell of the surveyed calibration radius, with retained span at most one cell. Average the retained measured receiver features and radar radii per physical mark. This matches the prior near training inclusion, including flagged partial marks. Append two boundary triangles per side adjacent to existing same-side marks. Preserve prior mesh faces, whitening, bounds, ambiguity and four-group inference gates. New anchors tentative only. No phase fallback unless separately validated by fresh independent placement. Unique left control untouched until candidate freeze; right control was previously examined in a different post-reveal analysis.",
+  "evaluation": "Separate four-window controls provide one group check each. Score all previous narrow ten-foot groups, three independent fifteen-foot repeat visits, far eighteen-foot marked visits and previous far-local outcome unchanged. No four-group evidence from a single four-window control.",
+  "id": "a1747ed38f88f9ddff5e1833e90954670650cdd3ce73aedb414381c4cf5787a9"
+}

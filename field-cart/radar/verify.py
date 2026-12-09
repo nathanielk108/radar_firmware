@@ -92,6 +92,23 @@ def _live_gui_controls(app,source,destination):
     push=app.range_view.push
     frames=[]
     clicks=[]
+    cone_checks=[]
+    def cone_proof(stage):
+        from PIL import ImageTk
+        from .cone_view import render_cone
+        view=app.range_view
+        root.update_idletasks()
+        canvas=view.canvas
+        if (view.view.get()!='cone' or app.nb.select()!=str(view) or not canvas.winfo_ismapped()
+                or view._image is None or canvas.type(view._item)!='image'
+                or canvas.itemcget(view._item,'image')!=str(view._image)):
+            raise ValueError(f'The default radar cone is not visible at {stage}')
+        live=ImageTk.getimage(view._image).convert('RGB')
+        expected=render_cone(view.history,(canvas.winfo_width(),canvas.winfo_height()))
+        actual=hashlib.sha256(live.tobytes()).hexdigest()
+        if live.size!=expected.size or actual!=hashlib.sha256(expected.tobytes()).hexdigest():
+            raise ValueError(f'The displayed canvas differs from the cone view at {stage}')
+        cone_checks.append(dict(stage=stage,mode=view.view.get(),pixels=list(live.size),pixel_sha256=actual))
     trial=store.read(source/"manifest.json")
     check_wall=trial.get("purpose")=="live-wall-range" and trial.get("windows",0)>=16
     def observed(frame):
@@ -106,7 +123,7 @@ def _live_gui_controls(app,source,destination):
     app.range_view.push=observed
     started=time.monotonic()
     def finish(**items):
-        store.write(destination,dict(source_session=source.name,controls=clicks,frames=frames,**items))
+        store.write(destination,dict(source_session=source.name,controls=clicks,frames=frames,cone_checks=cone_checks,**items))
         root.after_idle(root.destroy)
     def drive():
         try:
@@ -114,22 +131,30 @@ def _live_gui_controls(app,source,destination):
             if time.monotonic()-started>35:raise TimeoutError("Live controls did not finish")
             if not clicks:
                 if app.nb.select()!=str(app.range_view):raise ValueError("Default tab differs from Live radar")
+                if not app.range_view.canvas.winfo_ismapped() or app.range_view._image is None:
+                    root.after(35,drive)
+                    return
+                cone_proof('Startup')
                 clicks.append("Run");app.run_button.invoke()
             elif clicks[-1]=="Run" and frames:
+                cone_proof('Run')
                 app.pause_button.invoke()
                 if not app.pause.is_set():raise ValueError("Pause event missing")
                 clicks.append("Pause")
                 root.after(220,drive)
                 return
             elif clicks[-1]=="Pause":
+                cone_proof('Pause')
                 app.pause_button.invoke()
                 if app.pause.is_set():raise ValueError("Resume event missing")
                 clicks.append("Resume")
             elif clicks[-1]=="Resume" and any(f["experimental_ready"] if check_wall else f["estimate_ft"] is not None for f in frames):
+                cone_proof('Resume')
                 app.stop_button.invoke()
                 if not app.cancel.is_set():raise ValueError("Stop event missing")
                 clicks.append("Stop")
             elif clicks[-1]=="Stop" and not app.busy:
+                cone_proof('Stop')
                 if not all(f["replay"] and all(f["rx_valid"]) for f in frames):
                     raise ValueError("Recorded paired scope inputs unavailable")
                 if not all(f["bearing_supported"] or (f["target_forward_ft"] is None and f["target_right_ft"] is None) for f in frames):

@@ -7,6 +7,7 @@ import time
 import numpy as np
 from . import parked_range as parked
 from . import bearing
+from . import paired_range
 from .combined_bearing import CombinedBearing
 from .target_coordinates import from_polar
 from . import store
@@ -45,6 +46,7 @@ class LiveRange:
         self.freq_grid=(self.range_ft+(self.offset or 0.))*parked.FT*2*slope/parked.C
         self.floor=self._display_grid(self.reference)
         self.group=deque(maxlen=4)
+        self.range_groups=deque(maxlen=paired_range.RULE['groups_per_visit'])
         self.session=None
         self.epoch=None
         self.last_sequence=None
@@ -59,6 +61,7 @@ class LiveRange:
     def reset(self):
         """Discard the current rolling estimate at an explicit pause or loss of continuity."""
         self.group.clear()
+        self.range_groups.clear()
         self.epoch_window_count=0
         self.experimental_bearing.reset()
 
@@ -73,7 +76,9 @@ class LiveRange:
                     heatmap_source='newest window only',bearing_supported=False,field_pose_supported=False,
                     target_forward_ft=None,target_right_ft=None,target_bearing_deg=None,bearing_interval_deg=None,
                     bearing_signature=None,bearing_profile_id=None,bearing_reason=self.bearing_note,
-                    motion_validated=False,strict_estimate_ft=None,amplitude_model_estimate_ft=None)
+                    motion_validated=False,strict_estimate_ft=None,amplitude_model_estimate_ft=None,
+                    display_range_ft=None,range_display_status='waiting',
+                    range_consensus=paired_range.aggregate([],self.cell,sequence))
 
     def feed(self,folder,*,sequence=None,epoch=None):
         """Read a committed triangle record once. Returned PSD rows use fixed linear V²/Hz."""
@@ -103,7 +108,8 @@ class LiveRange:
         epoch=epoch if epoch is not None else w.get('continuity_epoch',0)
         if self.last_path==path and self.last_frame is not None and epoch==self.epoch:
             return dict(self.last_frame,new_measurement=False,duplicate=True,experimental_bearing_updated=False,
-                        experimental_wall_point=None)
+                        experimental_wall_point=None,display_range_ft=None,range_display_status='unresolved',
+                        range_consensus=dict(self.last_frame['range_consensus'],updated=False))
         frame=self._blank(path,sequence,epoch)
         frame['replay_sequence_override']=override
         if root==self.session and (epoch in self.closed_epochs or (
@@ -154,6 +160,18 @@ class LiveRange:
                             if 0<=est<=20:frame[field]=est
                     if frame["estimate_ft"] is not None:
                         self._locate(frame,ctx["power"],root)
+                    paired=paired_range.observation(frame)
+                    committed=self.epoch_window_count%paired_range.RULE['windows_per_group']==0
+                    if committed:self.range_groups.append(paired)
+                    consensus=paired_range.aggregate(self.range_groups,self.cell,sequence,committed)
+                    frame['range_consensus']=consensus
+                    if consensus['ready']:
+                        frame['display_range_ft']=consensus['range_ft']
+                        frame['range_display_status']='consensus' if consensus['range_ft'] is not None else 'unresolved'
+                    elif paired['strong']:
+                        frame.update(display_range_ft=paired['range_ft'],range_display_status='provisional')
+                    else:
+                        frame['range_display_status']='weak' if paired['range_ft'] is not None else 'unresolved'
                 else:
                     frame['reason']=f'New dual IF spectrum · {len(self.group)}/4 consecutive usable windows'
         except (OSError,ValueError,IndexError,KeyError,TypeError,ArithmeticError) as exc:

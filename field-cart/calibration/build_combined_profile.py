@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import pprint
 import sys
 
@@ -12,7 +12,7 @@ import numpy as np
 
 WORK = Path(__file__).resolve().parent
 DEFAULT_LAYOUT = Path.home() / "Documents/radar-field-data/cart-j14-right-left"
-DEFAULT_APP = WORK.parent / "outputs/RadarMapper"
+DEFAULT_APP = WORK.parent
 
 
 def digest(value):
@@ -82,7 +82,7 @@ def build(layout, work, app):
         groups = [(g["feature"], g["measured_range_ft"], g["weakest_dual_power_over_blank_db"]) for g in data["groups"]]
         name = "short_" + side
         add(name, data["nominal_angle_deg"], data["nominal_range_ft"], groups, [data["id"]],
-            [Path(g["window_ids"][0]).parent.parent.name for g in data["groups"]],
+            [PureWindowsPath(g["window_ids"][0]).parent.parent.name for g in data["groups"]],
             "Single four-window prior control visit" if side == "center" else "One surveyed four-group visit",
             side == "center")
         assert np.allclose(anchors[name]["feature"], old["feature"])
@@ -93,7 +93,7 @@ def build(layout, work, app):
     add("mid_right", measured_mid["nominal_survey_bearing_deg"], measured_mid["nominal_survey_radius_ft"],
         [(g["feature"], g["radar_range_ft"], g["min_receiver_power_over_both_empty_db"]) for g in measured_mid["group_features"]],
         [measured_mid["id"], measured_mid["input_feature_score_id"], measured_mid["survey"]["id"]],
-        [Path(measured_mid["live_source"]).name], "Approximate survey revealed after the original blind prediction; right-side vertex only", False)
+        [PureWindowsPath(measured_mid["live_source"]).name], "Approximate survey revealed after the original blind prediction; right-side vertex only", False)
 
     observations = read(work / "bearing-live-complex.json", False)
     original = read(work / "bearing-field.json", False)
@@ -105,7 +105,7 @@ def build(layout, work, app):
         groups = [(feature(g), g["estimate_ft"], g["min_power_over_empty_db"]) for stage in stages for g in observations[stage]]
         name = "middle_" + side
         add(name, old["bearing_deg"], old["survey_radius_ft"], groups, [long["id"], digest(observations)],
-            [Path(original[s]["live"]).name for s in stages],
+            [PureWindowsPath(original[s]["live"]).name for s in stages],
             "Equal weight to the two independent center visits" if side == "center" else "One surveyed four-group visit", False)
         assert all(len(observations[s]) == 4 for s in stages)
         assert np.allclose(anchors[name]["feature"], old["feature"]) and math.isclose(anchors[name]["radar_radius_ft"], old["radar_radius_ft"])
@@ -127,7 +127,7 @@ def build(layout, work, app):
             rec = read(feats / f"{stage}-{kind}.json")
             same_profile(rec, rp)
             assert rec["id"] == training["source_feature_ids"][f"{stage}-{kind}"] and rec["range_receipt_id"] == merged["id"]
-            assert not rec["tape_used_in_detector"] and sorted(rec["matched_empty_sources"]) == sorted(Path(s).name for s in blank["empty_sessions"])
+            assert not rec["tape_used_in_detector"] and sorted(rec["matched_empty_sources"]) == sorted(PureWindowsPath(s).name for s in blank["empty_sessions"])
             groups = [(g["features"]["covariance_feature"], g["range_ft"], g["features"]["min_power_over_stronger_empty_db"])
                       for g in rec["groups"] if usable(g, rec, survey)]
             note = {"ext-01":"Separate same-placement center group disagreed on bearing",

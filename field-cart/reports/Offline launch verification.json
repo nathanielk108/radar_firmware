@@ -1,11 +1,11 @@
 {
-  "verified_utc": "2026-12-09T21:46:09.864299+00:00",
-  "verified_application_version": "1.6.0",
+  "verified_utc": "2026-12-09T22:11:43.389714+00:00",
+  "verified_application_version": "1.6.1",
   "method": "Windows AppContainer with no network capabilities. Normal-context positive controls used the same endpoints.",
   "package_sha256": {
     "Launch Field Cart.cmd": "3f3cfae7fe708533f9e6a1b276d54c824442abdad7e6dc75188f63e2699375a8",
-    "bin/FieldCart.exe": "5380e111fd9453afc3593d12cb25c68a7fc5a883c814045cf5a3355d0248c1e7",
-    "runtime_tree": "89fd429f192bc4ef93af38bcf1d300fb6eccac41aa8f6993b23b290879f0e81d"
+    "bin/FieldCart.exe": "f141914824a3ca3ecfb185b719dc9b022c05bfc9cbec45918954c6db4e8c20f8",
+    "runtime_tree": "1bfecd3a5c6eb9974fca9a5b04adf37f1f7ec41fc2abc9cee44cbbdcab2ae0ad"
   },
   "results": {
     "physical_recording_identity": {
@@ -54,7 +54,7 @@
       "range_width": 1176,
       "opens_on_live_radar": true,
       "run_button": "\u25b6  Run",
-      "version": "1.6.0"
+      "version": "1.6.1"
     },
     "no_argument_launcher": {
       "appcontainer": 1,
@@ -444,7 +444,7 @@
             "at_sector_edge": false,
             "source_sequence": 16,
             "continuity_epoch": 1,
-            "model_id": "5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78",
+            "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
             "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
             "branch": "far-local",
             "branch_id": "1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805",
@@ -457,6 +457,53 @@
             "0.7\u00b0 right   \u00b7   18 ft 1 in forward   \u00b7   3 in right",
             "Group span 8.6\u00b0 left to 2.5\u00b0 right   \u00b7   Median 0.7\u00b0 right   \u00b7   4/4 groups in family"
           ]
+        }
+      ],
+      "cone_checks": [
+        {
+          "stage": "Startup",
+          "mode": "cone",
+          "pixels": [
+            1176,
+            572
+          ],
+          "pixel_sha256": "9e4cda1b4277151835a07c9e19d299a4f5cd516a528b80d998ab0584dcf82be5"
+        },
+        {
+          "stage": "Run",
+          "mode": "cone",
+          "pixels": [
+            1176,
+            572
+          ],
+          "pixel_sha256": "782cee940b84648d585fc3af8ec9ad2cb6aa0ccbfbf34d8b5a406399de4eb059"
+        },
+        {
+          "stage": "Pause",
+          "mode": "cone",
+          "pixels": [
+            1176,
+            572
+          ],
+          "pixel_sha256": "ac00a77d6298eebfec8e580ad2f04f4655f99a40f126b244dc558032f187b6ef"
+        },
+        {
+          "stage": "Resume",
+          "mode": "cone",
+          "pixels": [
+            1176,
+            572
+          ],
+          "pixel_sha256": "0f952e635435c2c2af1928d7769bbc9d0630c445cb31d6d3656eb10828cbb22d"
+        },
+        {
+          "stage": "Stop",
+          "mode": "cone",
+          "pixels": [
+            1176,
+            572
+          ],
+          "pixel_sha256": "c35610152ba9cda8be484ed38eb9150a48d810045daa66c79f61b4d8fc333bfd"
         }
       ],
       "status": "complete",

@@ -199,7 +199,10 @@ def predict_groups(rule, groups):
         return result
     median = float(np.median(votes))
     result['median_deg'] = median
-    if not sector[0]-1e-8 <= median <= sector[1]+1e-8 or (min(votes)<-5 and max(votes)>5):
+    if not sector[0]-1e-8 <= median <= sector[1]+1e-8:
+        result['reason'] = 'The group median lies outside the surveyed angular sector at the mean range'
+        return result
+    if min(votes)<-5 and max(votes)>5:
         result['reason'] = 'The four groups give conflicting directions at the measured range'
         return result
     centroid = center['angle']

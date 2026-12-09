@@ -1,27 +1,48 @@
-"""Reproduce the mesh and verify both calibrations inside the shipped routing profile."""
+"""Rebuild the archived calibration and verify a Field Cart 1.6.0 or 1.6.1 routing profile."""
 import argparse
 from pathlib import Path
-import sys
+import runpy
 
 from build_combined_profile import build, digest, read
+from mirror.verify_mirror_profile import rebuild
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parent
-sys.path.insert(0, str(APP))
-from radar._combined_bearing_profile import PROFILE
+MIRROR = HERE / 'mirror'
+FROZEN = {
+    '1.6.0': ('548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0',
+              '5f3722b80d6b9e9eecd25c907c5e471455ca073f3bfdfcfe58c2343825d1af78'),
+    '1.6.1': ('23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a',
+              '527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761'),
+}
+FAR = '1b61ecf64957c2b5ed85a5a611e36f5bb149652652434389826a022fd666b805'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('layout', type=Path, help='Extracted cart-j14-right-left field-data directory')
+    parser.add_argument('--app-source', type=Path, default=APP, help='App source containing the radar package')
+    parser.add_argument('--release', choices=FROZEN, default='1.6.1', help='Frozen release to verify')
     args = parser.parse_args()
-    mesh, _ = build(args.layout, HERE, APP)
+    base, _ = build(args.layout, HERE, args.app_source)
+    if base != read(MIRROR / 'parent-mesh.json') or base['id'] != FROZEN['1.6.0'][0]:
+        raise ValueError('Field data did not reproduce the original 13-anchor mesh.')
+    mesh = base
+    if args.release == '1.6.1':
+        training = {side:read(MIRROR / (side+'-live-features.json')) for side in ('left','right')}
+        mesh = rebuild(base, read(MIRROR / 'policy.json'), training)
+        if mesh != read(MIRROR / 'mesh.json'):
+            raise ValueError('Mirror training receipts did not reproduce the 15-anchor mesh.')
+    profile = runpy.run_path(str(args.app_source / 'radar/_combined_bearing_profile.py'))['PROFILE']
     far = read(args.layout / 'field-supplements/range-extension-after-blind-02/angle-features/far-predictor/far-rule.json')
-    if (PROFILE['mesh_id'] != mesh['id'] or PROFILE['far_rule'] != far
-            or any(PROFILE.get(k) != v for k, v in mesh.items() if k != 'id')
-            or digest({k:v for k,v in PROFILE.items() if k != 'id'}) != PROFILE['id']):
+    mesh_id, routed_id = FROZEN[args.release]
+    if (mesh['id'] != mesh_id or profile['mesh_id'] != mesh_id or profile['id'] != routed_id
+            or profile['far_rule'] != far or far['id'] != FAR or profile['routing']['version'] != 2
+            or any(profile.get(k) != v for k, v in mesh.items() if k != 'id')
+            or digest({k:v for k,v in profile.items() if k != 'id'}) != routed_id):
         raise ValueError('The measured calibration inputs differ from the bundled profile.')
-    print(f"Verified {len(mesh['anchors'])} calibration anchors, far rule and routed profile {PROFILE['id']}")
+    print(f"Verified Field Cart {args.release}: {len(mesh['anchors'])} measured anchors, "
+          f"{len(mesh['triangles'])} triangles, far rule and routed profile {routed_id}")
 
 
 if __name__ == '__main__':

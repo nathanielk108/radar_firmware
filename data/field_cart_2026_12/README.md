@@ -1,5 +1,20 @@
 # Field Cart outdoor recordings
 
+## Labeled mirror recordings and Field Cart 1.6.1 replay
+
+The cart stayed parked while the operator placed the reflector 10 ft forward and 4 ft to either side of the receiver midpoint. Each placement produced 16 simultaneous two-receiver live windows and 16 separate waveform-control windows. The fit used the new left visit and the earlier revealed right visit. The operator then returned the reflector to the right mark for an independent test. The original right training recording and its pre-reveal prediction remain in the [data-only blind-trials release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.0-blind-trials).
+
+On that independent right visit, the packaged application retained 3 of 4 range groups and measured **12.08 ft** against a nominal slant range of **10.77 ft**. It reported radial range alone because the bearing evidence did not support a point. The same range rule rejected all four groups behind the earlier 1.66 ft false return at the 6 ft forward, 2 ft left mark. Each group's weaker receiver had only 3.25–5.20 dB of contrast against the matched empty scene. The rule requires at least 6 dB on both receivers and agreement within one range cell across at least three groups.
+
+| Download | Contents | Integrity |
+| --- | --- | --- |
+| [field-cart-labeled-mirror-raw-r01.zip](https://github.com/nathanielk108/radar_firmware/releases/download/field-cart-v1.6.1/field-cart-labeled-mirror-raw-r01.zip) | 64 dual-receiver windows, scope settings, survey and acquisition records | [Raw file SHA-256 index](https://github.com/nathanielk108/radar_firmware/releases/download/field-cart-v1.6.1/field-cart-labeled-mirror-raw-r01.sha256.json) |
+| [field-cart-labeled-mirror-evidence-r01.zip](https://github.com/nathanielk108/radar_firmware/releases/download/field-cart-v1.6.1/field-cart-labeled-mirror-evidence-r01.zip) | Frozen 15-anchor model, nine measured feature fixtures, per-group replay results, independent test and packaged executable receipt | [Evidence file SHA-256 index](https://github.com/nathanielk108/radar_firmware/releases/download/field-cart-v1.6.1/field-cart-labeled-mirror-evidence-r01.sha256.json) |
+
+Open `REPRODUCE.md` in the evidence ZIP for the standard-library Python command to rebuild the model from the measured features. `SOURCE-REFERENCES.json` identifies the original ZIP and SHA-256 for every acquisition record and receiver file used by each fixture.
+
+## Earlier field campaigns
+
 The six additional parked placements at 6 ft and 18 ft forward have their own [measurement table and download instructions](range_extension/README.md).
 
 The subsequent blind visit is bundled separately with its pre-reveal predictions, raw two-channel data and post-reveal training observation. The [combined bearing field check](../../field-cart/reports/Combined%20bearing%20field%20check.md) gives tape offsets, estimator decisions and the measured inward error. Both ZIPs and their file-level hash indexes are attached to [Field Cart 1.6.0](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.0).
