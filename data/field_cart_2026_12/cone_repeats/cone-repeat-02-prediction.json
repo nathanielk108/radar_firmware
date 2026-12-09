@@ -1,0 +1,287 @@
+{
+  "session": "20261209T221850.946804Z-live-wall-range-4c053",
+  "application": "1.6.1",
+  "recorded_windows": [
+    "window-000001",
+    "window-000002",
+    "window-000003",
+    "window-000004",
+    "window-000005",
+    "window-000006",
+    "window-000007",
+    "window-000008",
+    "window-000009",
+    "window-000010",
+    "window-000011",
+    "window-000012",
+    "window-000013",
+    "window-000014",
+    "window-000015",
+    "window-000016"
+  ],
+  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+  "created_utc": "20261209T221909.337904Z",
+  "groups": [
+    {
+      "end_sequence": 4,
+      "range_ft": 10.55254825572835,
+      "reason": "Experimental paired triangle range",
+      "rx_valid": [
+        true,
+        true
+      ],
+      "paired_contrast_db": [
+        27.38814021084291,
+        21.246925767421367
+      ],
+      "strong": true,
+      "strength_reason": "Both paired receiver peaks meet 6 dB",
+      "used": true
+    },
+    {
+      "end_sequence": 8,
+      "range_ft": 10.55254825572835,
+      "reason": "Experimental paired triangle range",
+      "rx_valid": [
+        true,
+        true
+      ],
+      "paired_contrast_db": [
+        25.862460493757343,
+        19.617115593803604
+      ],
+      "strong": true,
+      "strength_reason": "Both paired receiver peaks meet 6 dB",
+      "used": true
+    },
+    {
+      "end_sequence": 12,
+      "range_ft": 10.298408156055686,
+      "reason": "Experimental paired triangle range",
+      "rx_valid": [
+        true,
+        true
+      ],
+      "paired_contrast_db": [
+        23.7278990323164,
+        18.97069430844996
+      ],
+      "strong": true,
+      "strength_reason": "Both paired receiver peaks meet 6 dB",
+      "used": true
+    },
+    {
+      "end_sequence": 16,
+      "range_ft": 10.806688355401018,
+      "reason": "Experimental paired triangle range",
+      "rx_valid": [
+        true,
+        true
+      ],
+      "paired_contrast_db": [
+        25.430656138219582,
+        20.028041317918813
+      ],
+      "strong": true,
+      "strength_reason": "Both paired receiver peaks meet 6 dB",
+      "used": true
+    }
+  ],
+  "range_ft": 10.55254825572835,
+  "range_consensus": {
+    "rule_id": "0c0907ed737f298355b846a04cfe01de427d8b46c791da0c0f0d4435df7d66e2",
+    "range_ft": 10.55254825572835,
+    "groups": [
+      {
+        "end_sequence": 4,
+        "range_ft": 10.55254825572835,
+        "paired_contrast_db": [
+          27.38814021084291,
+          21.246925767421367
+        ],
+        "strong": true,
+        "used": true,
+        "reason": "Both paired receiver peaks meet 6 dB"
+      },
+      {
+        "end_sequence": 8,
+        "range_ft": 10.55254825572835,
+        "paired_contrast_db": [
+          25.862460493757343,
+          19.617115593803604
+        ],
+        "strong": true,
+        "used": true,
+        "reason": "Both paired receiver peaks meet 6 dB"
+      },
+      {
+        "end_sequence": 12,
+        "range_ft": 10.298408156055686,
+        "paired_contrast_db": [
+          23.7278990323164,
+          18.97069430844996
+        ],
+        "strong": true,
+        "used": true,
+        "reason": "Both paired receiver peaks meet 6 dB"
+      },
+      {
+        "end_sequence": 16,
+        "range_ft": 10.806688355401018,
+        "paired_contrast_db": [
+          25.430656138219582,
+          20.028041317918813
+        ],
+        "strong": true,
+        "used": true,
+        "reason": "Both paired receiver peaks meet 6 dB"
+      }
+    ],
+    "strong_count": 4,
+    "ready": true,
+    "updated": true,
+    "source_sequence": 16,
+    "age_windows": 0,
+    "reason": "4 of 4 strong paired ranges agree within one range cell"
+  },
+  "bearing_deg": 6.208342529445292,
+  "forward_ft": 10.490659968619797,
+  "right_ft": 1.1411959131864942,
+  "status": "tentative",
+  "point": {
+    "status": "tentative",
+    "bearing_deg": 6.208342529445292,
+    "forward_ft": 10.490659968619797,
+    "right_ft": 1.1411959131864942,
+    "range_ft": 10.55254825572835,
+    "group_span_deg": [
+      5.88148072075033,
+      7.337705664488349
+    ],
+    "in_family": 3,
+    "range_domain_ft": [
+      5.97802646162037,
+      19.510986769189813
+    ],
+    "sector_deg": [
+      -21.16017888379375,
+      21.223030782062107
+    ],
+    "qualified": false,
+    "median_deg": 6.418052357139379,
+    "at_sector_edge": false,
+    "source_sequence": 16,
+    "continuity_epoch": 1,
+    "model_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+    "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+    "branch": "mesh",
+    "branch_id": "23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a",
+    "reason": "Same-side group evidence on a sparsely checked range slice",
+    "registered": false
+  },
+  "diagnostic_position": null,
+  "bearing_evidence": {
+    "experimental_bearing_deg": null,
+    "experimental_bearing_centroid_deg": 6.208342529445292,
+    "experimental_bearing_median_deg": 6.418052357139379,
+    "experimental_bearing_tentative_deg": 6.208342529445292,
+    "experimental_bearing_centroid_endpoint": null,
+    "experimental_bearing_centroid_eligible": true,
+    "experimental_bearing_median_eligible": false,
+    "experimental_bearing_tentative_reason": "",
+    "experimental_bearing_ready": true,
+    "experimental_bearing_updated": true,
+    "experimental_bearing_reason": "Same-side group evidence on a sparsely checked range slice",
+    "experimental_bearing_in_family": 3,
+    "experimental_bearing_groups": 4,
+    "experimental_bearing_source_sequence": 16,
+    "experimental_bearing_group_span_deg": [
+      5.88148072075033,
+      7.337705664488349
+    ],
+    "experimental_bearing_profile_id": "527a771520d4e2777b8bdd352244767787c3c5216555457ae2e2f322ad617761",
+    "experimental_bearing_range_ft": 10.55254825572835,
+    "experimental_bearing_range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+    "experimental_bearing_mesh_id": "23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a",
+    "experimental_bearing_branch": "mesh",
+    "experimental_bearing_branch_id": "23e14974de031224570a5908fb67f7154b235588759cab01f963a811e190b59a",
+    "experimental_bearing_domain_ft": [
+      5.97802646162037,
+      19.510986769189813
+    ],
+    "experimental_bearing_sector_deg": [
+      -21.16017888379375,
+      21.223030782062107
+    ],
+    "experimental_bearing_status": "tentative",
+    "experimental_bearing_qualified": false,
+    "experimental_bearing_rx_margin_db": [
+      23.457809071871413,
+      17.310878479326096
+    ],
+    "experimental_bearing_group_projections": [
+      {
+        "angle": 7.337705664488349,
+        "nearest_deg": 7.337705664488349,
+        "distance_sd": 2.099060256919013,
+        "sector_deg": [
+          -21.16017888379375,
+          21.223030782062107
+        ],
+        "anchors": [
+          1,
+          2,
+          7
+        ],
+        "reason": ""
+      },
+      {
+        "angle": 5.88148072075033,
+        "nearest_deg": 5.88148072075033,
+        "distance_sd": 2.0100640536501153,
+        "sector_deg": [
+          -21.16017888379375,
+          21.223030782062107
+        ],
+        "anchors": [
+          1,
+          2,
+          7
+        ],
+        "reason": ""
+      },
+      {
+        "angle": null,
+        "nearest_deg": 4.85627423499441,
+        "distance_sd": 2.1209833005892405,
+        "sector_deg": [
+          -20.99987123315424,
+          21.045068103819126
+        ],
+        "anchors": [
+          1,
+          2,
+          7
+        ],
+        "reason": "different bearings fit within one noise unit"
+      },
+      {
+        "angle": 6.418052357139379,
+        "nearest_deg": 6.418052357139379,
+        "distance_sd": 1.9988573994113108,
+        "sector_deg": [
+          -21.320486534433268,
+          21.4009934603051
+        ],
+        "anchors": [
+          1,
+          2,
+          5
+        ],
+        "reason": ""
+      }
+    ]
+  },
+  "operator_coordinates_used": false,
+  "id": "eba5f895cfffdcc555f1991cb173d92d14306c5e5aa2cbe1f8d45cb49c9a6871"
+}

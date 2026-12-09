@@ -1,6 +1,6 @@
 # Field Cart outdoor recordings
 
-The six-position cone study publishes each completed visit with both receivers' raw windows, survey, control acquisition and locked prediction in the [cone-repeat data release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-cone-repeat-data-2026-12-09). The first two repeats were collected with version 1.6.1. Their original predictions are preserved. Version 1.6.2 uses their labeled evidence in its [range- and side-dependent angular calibration](../../field-cart/reports/Angle%20response%20and%20field%20validation.md).
+The six-position cone study includes both receivers' raw windows, tape offsets, control acquisitions and locked predictions. The first two repeats were collected with version 1.6.1. Version 1.6.2 used their labeled evidence in the range- and side-dependent angular calibration and was then checked on the four new marks at 14 and 18 ft forward. It returned radial distance on all four and a position on one. [Six field readings and model comparison](cone_repeats/README.md) · [Raw data and receipts](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-cone-repeat-data-2026-12-09) · [Angular calibration](../../field-cart/reports/Angle%20response%20and%20field%20validation.md)
 
 ## Labeled mirror recordings and Field Cart 1.6.1 replay
 
