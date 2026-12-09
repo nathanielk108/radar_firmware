@@ -1,5 +1,7 @@
 # Field Cart outdoor recordings
 
+The six additional parked placements at 6 ft and 18 ft forward have their own [measurement table and download instructions](range_extension/README.md).
+
 The December 9 collection covers the current cart layout. It includes signed dual-receiver oscilloscope samples, acquisition settings, empty scenes, tape marks, native IMU data from motion and sweep sessions, and reproducible calibration and replay evidence. CH1 recorded the right receiver on J14B and CH2 the left receiver on J14A. Both probes were set to 10×. The external trigger input was unused.
 
 ## Download and verify
