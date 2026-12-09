@@ -1,5 +1,6 @@
 """Standalone recording and deterministic replay of timed dual-receiver range frames."""
 import json
+import hashlib
 from pathlib import Path
 import time
 
@@ -28,7 +29,15 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
             frame_spacing_goal_s=1.,range_profile_id=profile["id"],probe_ratio=10))
         profile=load_profile(path/"calibration"/"parked-range.json")
     bearing_file=path/"calibration"/"live-bearing.json"
-    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None)
+    combined_file=path/"calibration"/"combined-bearing.json"
+    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,
+                        combined_profile=combined_file if combined_file.is_file() else None)
+    if not replay and estimator.experimental_bearing.available:
+        rule=estimator.experimental_bearing.rule
+        store.write(combined_file,rule)
+        refs=store.read(path/"manifest.json").get("calibration_files",{})
+        refs[combined_file.name]=hashlib.sha256(combined_file.read_bytes()).hexdigest()
+        store.change_manifest(path,calibration_files=refs,experimental_bearing_profile_id=rule["id"])
     first_sample=None
     windows=0
     started=time.perf_counter()
@@ -90,7 +99,9 @@ def replay_placements(layout,pause,cancel,display,log):
         folder=root/row["session"]
         if folder.resolve().parent!=root.resolve():raise ValueError("Replay session must belong to the selected layout.")
         bearing_file=folder/"calibration"/"live-bearing.json"
-        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None)
+        combined_file=folder/"calibration"/"combined-bearing.json"
+        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,
+                            combined_profile=combined_file if combined_file.is_file() else None)
         log("Field replay · "+row["name"])
         n=0
         for window in sorted((folder/"slope-windows").glob("window-*")):

@@ -14,6 +14,36 @@ def frame(t,estimate=9.75,valid=(True,True)):
 
 
 class RangeViewTests(unittest.TestCase):
+    def test_disagreeing_groups_have_a_numerical_readout_and_no_map_point(self):
+        f=dict(frame(3.,estimate=12.),new_measurement=True,capture_sequence=16,primary_profile_id='range',
+               experimental_bearing_range_profile_id='range',experimental_bearing_ready=True,
+               experimental_bearing_updated=True,experimental_bearing_source_sequence=16,
+               experimental_bearing_range_ft=12.,experimental_bearing_domain_ft=[6.,20.],
+               experimental_bearing_sector_deg=[-18.,18.],experimental_bearing_group_projections=[
+                   {'angle':-9.},{'angle':None},{'angle':8.},{'angle':11.}])
+        display=normalize(f)
+        self.assertIn('Low-confidence',display['predicted'][0])
+        self.assertIn('8° right',display['predicted'][1])
+        self.assertIsNone(display['prediction_point'])
+        self.assertFalse(display['coordinates']['bearing_supported'])
+        self.assertIsNone(normalize(dict(f,target_stale=True))['predicted'])
+        f['experimental_bearing_group_projections'][2]['angle']=None
+        self.assertIsNone(normalize(f)['predicted'])
+
+    def test_measured_bearing_range_for_new_and_older_recordings(self):
+        f=frame(12.,estimate=18.)
+        point=dict(status="experimental",range_ft=18.,bearing_deg=10.,forward_ft=17.7,
+                   right_ft=3.1,group_span_deg=[8.,12.],range_domain_ft=[16.5,20.])
+        f["experimental_wall_point"]=point
+        self.assertIn("10° right",normalize(f)["predicted"][1])
+        self.assertIn("17 ft 8 in forward",normalize(f)["predicted"][1])
+        self.assertIsNone(normalize(dict(f,pose_stale=True))["predicted"])
+        for bad in ([16.,17.], [None,20.], [0.,21.], []):
+            point["range_domain_ft"]=bad
+            self.assertIsNone(normalize(f)["predicted"])
+        del point["range_domain_ft"]
+        self.assertIsNone(normalize(f)["predicted"])
+
     def test_gate_common_support_and_signed_spectra(self):
         r=normalize(frame(2.))
         self.assertEqual(r["estimate"],9.75)

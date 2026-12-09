@@ -2,6 +2,8 @@
 
 The six additional parked placements at 6 ft and 18 ft forward have their own [measurement table and download instructions](range_extension/README.md).
 
+The subsequent blind visit is bundled separately with its pre-reveal predictions, raw two-channel data and post-reveal training observation. The [combined bearing field check](../../field-cart/reports/Combined%20bearing%20field%20check.md) gives tape offsets, estimator decisions and the measured inward error. Both ZIPs and their file-level hash indexes are attached to [Field Cart 1.6.0](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.0).
+
 The December 9 collection covers the current cart layout. It includes signed dual-receiver oscilloscope samples, acquisition settings, empty scenes, tape marks, native IMU data from motion and sweep sessions, and reproducible calibration and replay evidence. CH1 recorded the right receiver on J14B and CH2 the left receiver on J14A. Both probes were set to 10×. The external trigger input was unused.
 
 ## Download and verify

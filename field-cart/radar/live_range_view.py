@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageTk
 
 from .display import font
 from .units import length
-from .target_coordinates import frame_coordinates,coordinate_text,angle_text
+from .target_coordinates import frame_coordinates,coordinate_text,angle_text,diagnostic_position
 
 
 BG = "#0d202a"
@@ -53,8 +53,8 @@ def prediction_text(point):
     lo,hi=map(number,spread)
     if lo is None or hi is None:return None
     side=("centered" if abs(right)<.5/12 else distance(abs(right))+(" right" if right>0 else " left"))
-    title="Tentative wall position" if point["status"]=="tentative" else "Experimental wall position"
-    detail=f"{distance(forward)} forward   ·   {side}   ·   {angle_text(angle)}"
+    title={"tentative":"Tentative wall position", "diagnostic":"Low-confidence angle estimate"}.get(point["status"], "Experimental wall position")
+    detail=f"{angle_text(angle)}   ·   {distance(forward)} forward   ·   {side}"
     if point.get("at_sector_edge"):detail+=" (sector edge)"
     median=number(point.get("median_deg"))
     context=f"Group span {angle_text(lo)} to {angle_text(hi)}"
@@ -112,11 +112,18 @@ def normalize(frame):
         interval=[number(x) for x in interval]
     else:interval=None
     point=frame.get("experimental_wall_point")
+    domain=point.get("range_domain_ft",[14.,16.]) if isinstance(point,dict) else None
+    limits=list(map(number,domain)) if isinstance(domain,(list,tuple)) and len(domain)==2 else []
+    in_domain=(estimate is not None and len(limits)==2 and None not in limits
+               and 0<=limits[0]<=estimate<=limits[1]<=20)
     if (not isinstance(point,dict) or point.get("status") not in ("experimental","tentative")
-            or estimate is None or not 14<=estimate<=16 or not available.all() or
+            or not in_domain or not available.all() or
             any(frame.get(k) for k in ("target_stale","pose_stale","stale","bearing_stale"))):
         point=None
-    predicted=prediction_text(point) if point is not None else None
+    readout=point
+    if readout is None and estimate is not None and available.all():
+        readout=diagnostic_position(frame)
+    predicted=prediction_text(readout) if readout is not None else None
     predictor_reason=(point or {}).get("reason") or frame.get("experimental_bearing_reason")
     if (point is None and frame.get("experimental_bearing_ready") and not frame.get("experimental_bearing_updated")
             and frame.get("experimental_bearing_source_sequence") is not None):
@@ -198,7 +205,7 @@ def render_history(history,size=(1100,545)):
     distance_text=distance(estimate) if estimate is not None else "—"
     text(pad,22,distance_text,35 if height>=435 else 30,INK,True)
     located=bool(f and not stopped and f["coordinates"]["bearing_supported"])
-    if f:
+    if f and (located or not f["predicted"]):
         location=(coordinate_text(f["coordinates"]) if located else "Forward / side / bearing unresolved")
         text(pad+2,60 if height>=435 else 53,location,13,RIGHT if located else DIM,located)
     archived=bool(f and f["replay"] and history.mode=="Replay finished")

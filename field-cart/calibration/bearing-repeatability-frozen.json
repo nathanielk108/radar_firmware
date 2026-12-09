@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "created_utc": "20261209T204849.631794Z",
+  "status": "frozen observational repeatability only",
+  "group_model": {
+    "anchors": [
+      [
+        20.858827760524406,
+        0.7894161145153926
+      ],
+      [
+        21.54238768133102,
+        1.2072064280502155
+      ],
+      [
+        26.26612532104955,
+        1.6439958535868475
+      ]
+    ],
+    "inverse_cov": [
+      [
+        1.108409179340097,
+        5.44849912825087
+      ],
+      [
+        5.44849912825087,
+        45.95848161071453
+      ]
+    ],
+    "angles": [
+      -19.65382405805331,
+      0.0,
+      19.65382405805331
+    ],
+    "cov": [
+      [
+        2.1622778872097457,
+        -0.25634374266951043
+      ],
+      [
+        -0.25634374266951043,
+        0.05214899566892221
+      ]
+    ],
+    "schema": "single-reflector-covariance-training-v1",
+    "sources": [
+      "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203558.716168Z-live-wall-range-3b883",
+      "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203352.800371Z-live-wall-range-80949",
+      "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203947.045420Z-live-wall-range-1a272",
+      "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203746.797020Z-live-wall-range-d0fc2"
+    ],
+    "feature": [
+      "10log10(target-minus-empty right power / target-minus-empty left power)",
+      "atanh(abs(background-subtracted right x conjugate left) / sqrt(excess powers product))"
+    ],
+    "training_angles_deg": [
+      -19.65382405805331,
+      0.0,
+      19.65382405805331
+    ],
+    "width_fraction": 0.85,
+    "combine": "mean covariance, 4 independent complete triangle windows, half-record blocks",
+    "max_error_deg": 5.0,
+    "max_off_curve": 3.0,
+    "competing_prediction_deg": 5.0,
+    "competing_distance_difference": 1.0,
+    "min_signal_over_blank_db": 6.0,
+    "range_gate_ft": [
+      14.0,
+      16.0
+    ],
+    "max_extrapolated_angle_deg": 5.0,
+    "definition": "Bearing is positive right of cart forward. Zero at receiver midpoint.",
+    "source_feature_sets": {
+      "left": [
+        [
+          20.41085970445718,
+          0.6564736246133053
+        ],
+        [
+          20.38802327334535,
+          0.9591121547485205
+        ],
+        [
+          21.540725679269798,
+          0.8052033189591783
+        ],
+        [
+          21.095702385025294,
+          0.7368753597405667
+        ]
+      ],
+      "center": [
+        [
+          18.742728619947723,
+          1.617157881260222
+        ],
+        [
+          22.084164286697103,
+          1.225239414816652
+        ],
+        [
+          19.28145377285961,
+          1.3298043216127795
+        ],
+        [
+          19.930903544595267,
+          1.590213749094286
+        ]
+      ],
+      "center-repeat": [
+        [
+          22.675119373214656,
+          0.8619988938821782
+        ],
+        [
+          23.93671835532892,
+          0.9959889293717441
+        ],
+        [
+          23.31815201372966,
+          1.053927539258225
+        ],
+        [
+          22.369861484275255,
+          0.9833206951056379
+        ]
+      ],
+      "right": [
+        [
+          26.33282570193292,
+          1.825534247080516
+        ],
+        [
+          26.787072357998692,
+          1.6357283042423423
+        ],
+        [
+          25.86409325412818,
+          1.4770166538222673
+        ],
+        [
+          26.08050997013841,
+          1.6377042092022644
+        ]
+      ]
+    },
+    "id": "2edcb50126bb33520722771ae78118cd7bb9e809d683ff3b93f6f998d03bf8e4"
+  },
+  "group_model_id": "2edcb50126bb33520722771ae78118cd7bb9e809d683ff3b93f6f998d03bf8e4",
+  "covariance_rule": "Four disjoint four-window estimates from 16 consecutive triangle windows. At least three pass the frozen family gates. Median of eligible groups. At least three within 5 degrees of median; abstain if eligible groups span both <-5 and >5 degrees.",
+  "phase_fit": {
+    "method": "Equal-weight visit means. Subtract the mean empty cross-spectrum per half. Circularly average each visit's window phases; conjugate the opposite half before combining. Fit two straight segments through surveyed -atan2(5,14), 0 and +atan2(5,14).",
+    "units": "Response is electrical phase in degrees. Interpolated bearing is geometric and positive right.",
+    "status": "diagnostic only",
+    "training_center_visits": 2,
+    "survey_outer_deg": 19.65382405805331,
+    "left_electrical_deg": 49.15810552100668,
+    "average_center_electrical_deg": 10.817271864642608,
+    "right_electrical_deg": -12.709359729202216,
+    "average_center_radial_ft": 14.714092387868252,
+    "observations": {
+      "center-live": {
+        "electrical_phase_deg": -18.883667464593263,
+        "half_phases_deg": [
+          -18.816672138696596,
+          18.950662790489922
+        ],
+        "range_ft": 14.87292995016367,
+        "radial_groups_ft": [
+          14.87292995016367,
+          14.87292995016367,
+          14.87292995016367,
+          14.87292995016367
+        ],
+        "good_windows": [
+          16,
+          16
+        ],
+        "bearing_using_average": {
+          "supported": false,
+          "interpolated_deg": null,
+          "extrapolated_deg": 24.811755716378812,
+          "reason": "Outside measured response"
+        }
+      },
+      "center-controls": {
+        "electrical_phase_deg": 9.835700923700477,
+        "half_phases_deg": [
+          9.231118574941366,
+          -10.44028327245959
+        ],
+        "range_ft": 14.618789850491002,
+        "radial_groups_ft": [
+          14.618789850491002
+        ],
+        "good_windows": [
+          4,
+          4
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": 0.8199908472584603,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      },
+      "center-repeat-live": {
+        "electrical_phase_deg": 40.51821119387848,
+        "half_phases_deg": [
+          40.2119910154829,
+          -40.824431372274056
+        ],
+        "range_ft": 14.555254825572835,
+        "radial_groups_ft": [
+          14.364649750818337,
+          14.618789850491002,
+          14.618789850491002,
+          14.618789850491002
+        ],
+        "good_windows": [
+          16,
+          16
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": -15.224943754941672,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      },
+      "center-repeat-controls": {
+        "electrical_phase_deg": 43.617989300874854,
+        "half_phases_deg": [
+          43.337356876447686,
+          -43.89862172530202
+        ],
+        "range_ft": 14.618789850491002,
+        "radial_groups_ft": [
+          14.618789850491002
+        ],
+        "good_windows": [
+          4,
+          4
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": -16.813915295830427,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      },
+      "left-live": {
+        "electrical_phase_deg": 49.15810552100668,
+        "half_phases_deg": [
+          48.766073826220726,
+          -49.55013721579265
+        ],
+        "range_ft": 14.809394925245503,
+        "radial_groups_ft": [
+          14.87292995016367,
+          14.618789850491002,
+          14.87292995016367,
+          14.87292995016367
+        ],
+        "good_windows": [
+          16,
+          16
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": -19.65382405805331,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      },
+      "left-controls": {
+        "electrical_phase_deg": 56.09854164949092,
+        "half_phases_deg": [
+          55.53496720907787,
+          -56.66211608990397
+        ],
+        "range_ft": 14.618789850491002,
+        "radial_groups_ft": [
+          14.618789850491002
+        ],
+        "good_windows": [
+          4,
+          4
+        ],
+        "bearing_using_average": {
+          "supported": false,
+          "interpolated_deg": null,
+          "extrapolated_deg": -23.211548226962826,
+          "reason": "Outside measured response"
+        }
+      },
+      "right-live": {
+        "electrical_phase_deg": -12.709359729202216,
+        "half_phases_deg": [
+          -12.899636462699988,
+          12.519082995704444
+        ],
+        "range_ft": 14.555254825572835,
+        "radial_groups_ft": [
+          14.364649750818337,
+          14.618789850491002,
+          14.618789850491002,
+          14.618789850491002
+        ],
+        "good_windows": [
+          16,
+          16
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": 19.65382405805331,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      },
+      "right-controls": {
+        "electrical_phase_deg": -8.627050981779508,
+        "half_phases_deg": [
+          -8.855671139128392,
+          8.398430824430623
+        ],
+        "range_ft": 14.364649750818337,
+        "radial_groups_ft": [
+          14.364649750818337
+        ],
+        "good_windows": [
+          4,
+          4
+        ],
+        "bearing_using_average": {
+          "supported": true,
+          "interpolated_deg": 16.243519546229827,
+          "extrapolated_deg": null,
+          "reason": "Interpolation"
+        }
+      }
+    },
+    "leave_one_center_out": {
+      "center": {
+        "test": "center-repeat",
+        "result": {
+          "supported": false,
+          "reason": "Center anchor outside left/right interval"
+        }
+      },
+      "center-repeat": {
+        "test": "center",
+        "result": {
+          "supported": false,
+          "interpolated_deg": null,
+          "extrapolated_deg": 21.933634235508425,
+          "reason": "Outside measured response"
+        }
+      }
+    },
+    "scope": "No new physical holdout after averaging; the control sequences were recorded at the same placements."
+  },
+  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+  "scope": "Six newly surveyed receiver-height reflector placements. One fixed starting cart pose. Record signed voltages. Never refit anchors using test visits.",
+  "sources_sha256": {
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\bearing_complex_audit.py": "7234fc17d34bae04550ca59d8a3aa3bc5e726fdb0b82d80a7ab083ba9aac0c34",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\bearing_saw_audit.py": "d2c4950d24d6e891b92adc221e13efddd37c44dad19e2aecabbef5c5cb80182d",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\angular_phase_audit.py": "d6384d3565ca004cf8a4b15a5fd79e7b171fe1993722d4df770f2a4e1afcce52",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\score_covariance_bearing.py": "9225e2c12e236f684ed5ae05324095f38e0c5b8b6d8133fb24f51587cc53b97b",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\freeze_covariance_bearing.py": "83a07ba0382ec2931d500ae792ec2a5eb69fea3cbe6bb8569c38dc2952a33056",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\average_bearing_centers.py": "4c4edd5a426bd1ad5e4f4c78b3c4fbce945d228d2a56c9857646786fcd70e32e",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\work\\triangle_empty_alignment.py": "d956bc1f5aec85eebe5da85cd54ab83dd050ede44d7b7113c1653e76451645d8",
+    "C:\\Users\\Zach\\Documents\\Codex\\2026-12-09\\read-the-complete-implementation-prompt-at-2\\outputs\\RadarMapper\\Averaged center analysis.json": "c9d21f624b47a4087cc84d383b4cc435319ef80c1c23f9f66a9108e7bc4e780c"
+  },
+  "id": "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b"
+}

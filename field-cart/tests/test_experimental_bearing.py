@@ -51,6 +51,8 @@ class ExperimentalBearingTest(unittest.TestCase):
             with self.subTest(session=source):
                 session=root/source
                 engine=LiveRange(session/'calibration/parked-range.json')
+                # Preserve the original single-arc receipt as a historical regression.
+                engine.experimental_bearing=ExperimentalBearing(engine.profile)
                 folders=sorted((session/'slope-windows').glob('window-*'))
                 for i,folder in enumerate(folders,1):
                     frame=engine.feed(folder)

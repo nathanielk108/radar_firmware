@@ -101,7 +101,8 @@ class ExperimentalBearing:
                     experimental_bearing_profile_id=self.profile['model_id'], experimental_bearing_range_ft=None,
                     experimental_bearing_range_profile_id=self.profile['range_profile_id'])
 
-    def _group(self, frame):
+    def _observation(self, frame):
+        """Extract one range-matched feature, using the same four windows as the range fit."""
         measured = frame.get('estimate_ft')
         ex = frame.get('experimental') or {}
         if measured is None or ex.get('apparent_ft') is None or ex.get('ambiguous'):
@@ -124,6 +125,11 @@ class ExperimentalBearing:
         coherence = min(.9999, np.hypot(*excess[:2])/np.sqrt(right*left))
         x = np.array([gain, np.arctanh(coherence)])
         power_db = 10*np.log10(data[:, :, 2:].min(axis=(0,1)) / floors[:, 2:].max(axis=0))
+        return dict(feature=x, range_ft=float(measured), min_power_over_empty_db=power_db)
+
+    def _group(self, frame):
+        obs = self._observation(frame)
+        x, measured, power_db = obs['feature'], obs['range_ft'], obs['min_power_over_empty_db']
         projections = _projections(x, self.model)
         domain = self.model['range_gate_ft'][0] <= measured <= self.model['range_gate_ft'][1]
         strong = min(power_db) >= self.model['min_signal_over_blank_db']

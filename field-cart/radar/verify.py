@@ -93,7 +93,7 @@ def _live_gui_controls(app,source,destination):
     frames=[]
     clicks=[]
     trial=store.read(source/"manifest.json")
-    check_wall=trial.get("settings",{}).get("mode")=="single reflector angular measurement" and trial.get("windows",0)>=16
+    check_wall=trial.get("purpose")=="live-wall-range" and trial.get("windows",0)>=16
     def observed(frame):
         push(frame)
         frames.append(dict(estimate_ft=frame.get("estimate_ft"),used=frame.get("windows_used"),

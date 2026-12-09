@@ -1,0 +1,34 @@
+{
+  "center": {
+    "label": "center",
+    "requested_utc": "20261209T203352.790118Z",
+    "closed": true,
+    "live": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203352.800371Z-live-wall-range-80949",
+    "controls": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203405.301461Z-bearing-waveform-check-7321e",
+    "finished_utc": "20261209T203415.601046Z"
+  },
+  "left": {
+    "label": "left",
+    "requested_utc": "20261209T203558.706101Z",
+    "closed": true,
+    "live": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203558.716168Z-live-wall-range-3b883",
+    "controls": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203611.257867Z-bearing-waveform-check-1bff1",
+    "finished_utc": "20261209T203621.672536Z"
+  },
+  "right": {
+    "label": "right",
+    "requested_utc": "20261209T203746.794849Z",
+    "closed": true,
+    "live": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203746.797020Z-live-wall-range-d0fc2",
+    "controls": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203759.310309Z-bearing-waveform-check-7bd71",
+    "finished_utc": "20261209T203809.682520Z"
+  },
+  "center-repeat": {
+    "label": "center-repeat",
+    "requested_utc": "20261209T203947.042799Z",
+    "closed": true,
+    "live": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203947.045420Z-live-wall-range-1a272",
+    "controls": "C:\\Users\\Zach\\Documents\\radar-field-data\\cart-j14-right-left\\20261209T203959.520419Z-bearing-waveform-check-b8037",
+    "finished_utc": "20261209T204009.811561Z"
+  }
+}

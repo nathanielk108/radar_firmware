@@ -7,20 +7,23 @@ import time
 import numpy as np
 from . import parked_range as parked
 from . import bearing
-from .experimental_bearing import ExperimentalBearing
+from .combined_bearing import CombinedBearing
 from .target_coordinates import from_polar
 from . import store
 
 class LiveRange:
-    def __init__(self,profile,bearing_profile=None):
+    def __init__(self,profile,bearing_profile=None,*,combined_profile=None):
         if isinstance(profile,(str,Path)):
             saved=parked.load_profile(profile)
+            snapshot=Path(profile).with_name('combined-bearing.json')
+            if combined_profile is None and snapshot.is_file():
+                combined_profile=snapshot
         else:
             saved=deepcopy(profile)
             if store.digest({k:v for k,v in saved.items() if k!='id'})!=saved.get('id'):
                 raise ValueError('Parked range profile integrity check failed')
         self.profile=saved
-        self.experimental_bearing=ExperimentalBearing(saved)
+        self.experimental_bearing=CombinedBearing(saved,combined_profile)
         self.bearing_model=None
         self.bearing_note="Bearing calibration needed"
         if bearing_profile is not None:
@@ -201,7 +204,10 @@ def experimental_point(frame):
         return None
     r=frame.get("experimental_bearing_range_ft")
     latest=frame.get("estimate_ft")
-    if r is None or latest is None or not 14.<=r<=16. or not 14.<=latest<=16.:
+    domain=frame.get("experimental_bearing_domain_ft",[14.,16.])
+    if (domain is None or len(domain)!=2 or not np.isfinite(domain).all()
+            or r is None or latest is None or not 0<r<=20 or not 0<latest<=20
+            or not domain[0]<=r<=domain[1] or not domain[0]<=latest<=domain[1]):
         return None
     a=frame.get("experimental_bearing_deg")
     status="experimental"
@@ -209,16 +215,20 @@ def experimental_point(frame):
         if not frame.get("experimental_bearing_centroid_eligible"):return None
         a=frame.get("experimental_bearing_centroid_deg")
         status="tentative"
-    if a is None or not np.isfinite(a) or abs(a)>20.:return None
+    sector=frame.get("experimental_bearing_sector_deg",[-20.,20.])
+    if (a is None or not np.isfinite(a) or sector is None or len(sector)!=2 or not np.isfinite(sector).all()
+            or not sector[0]-1.e-7<=a<=sector[1]+1.e-7):return None
     coords=from_polar(r,a)
     if not coords.get("bearing_supported"):return None
     span=frame.get("experimental_bearing_group_span_deg")
     if span is None or len(span)!=2 or not np.isfinite(span).all() or span[0]>span[1]:return None
     return dict(status=status,bearing_deg=float(a),forward_ft=coords["target_forward_ft"],right_ft=coords["target_right_ft"],
                 range_ft=float(r),group_span_deg=list(span),in_family=frame.get("experimental_bearing_in_family"),
+                range_domain_ft=list(domain),sector_deg=list(sector),qualified=False,
                 median_deg=frame.get("experimental_bearing_median_deg"),
                 at_sector_edge=bool(frame.get("experimental_bearing_centroid_endpoint")) if status=="tentative"
-                    else abs(a)>=np.degrees(np.arctan2(5,14))-1.e-6,
+                    else min(abs(a-edge) for edge in sector)<1.e-6,
                 source_sequence=frame["capture_sequence"],continuity_epoch=frame["continuity_epoch"],
                 model_id=frame["experimental_bearing_profile_id"],range_profile_id=frame["primary_profile_id"],
+                branch=frame.get("experimental_bearing_branch"),branch_id=frame.get("experimental_bearing_branch_id"),
                 reason=frame.get("experimental_bearing_reason",""),registered=False)

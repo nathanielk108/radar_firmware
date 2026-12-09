@@ -50,6 +50,37 @@ def frame_coordinates(frame,range_ft):
     return from_polar(range_ft,frame.get("target_bearing_deg"))
 
 
+def diagnostic_position(frame):
+    """Use the group median for a labeled numerical readout when agreement fails."""
+    if (frame.get('experimental_wall_point') or not frame.get('new_measurement') or frame.get('duplicate')
+            or not frame.get('experimental_bearing_updated') or not frame.get('experimental_bearing_ready')
+            or frame.get('experimental_bearing_source_sequence') != frame.get('capture_sequence')
+            or not frame.get('primary_profile_id') or frame.get('experimental_bearing_range_profile_id') != frame['primary_profile_id']
+            or any(frame.get(k) for k in ('target_stale','pose_stale','bearing_stale','stale'))):
+        return None
+    valid = frame.get('rx_valid', [])
+    rows = frame.get('experimental_bearing_group_projections') or []
+    if len(valid) != 2 or not all(valid) or len(rows) != 4:
+        return None
+    angles = [_number(row.get('angle')) for row in rows if isinstance(row, dict)]
+    angles = [angle for angle in angles if angle is not None]
+    if len(angles) < 3:
+        return None
+    angle = float(np.median(angles))
+    radius = _number(frame.get('experimental_bearing_range_ft'))
+    latest = _number(frame.get('estimate_ft'))
+    domain = frame.get('experimental_bearing_domain_ft') or []
+    sector = frame.get('experimental_bearing_sector_deg') or []
+    if (radius is None or latest is None or len(domain) != 2 or len(sector) != 2
+            or not np.isfinite([*domain,*sector]).all() or not 0 <= domain[0] <= min(radius,latest)
+            or not max(radius,latest) <= domain[1] <= 20 or not sector[0] <= angle <= sector[1]):
+        return None
+    coords = from_polar(radius,angle)
+    return dict(status='diagnostic', bearing_deg=angle, range_ft=radius, forward_ft=coords['target_forward_ft'],
+                right_ft=coords['target_right_ft'], group_span_deg=[min(angles),max(angles)],
+                in_family=len(angles), reason=frame.get('experimental_bearing_reason'), registered=False)
+
+
 def coordinate_text(value):
     if not value or not value.get("bearing_supported"):
         return "Position unresolved"

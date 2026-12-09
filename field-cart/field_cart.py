@@ -888,6 +888,10 @@ class Console:
 
 
 def main():
+    if "--predict-recording" in sys.argv:
+        from radar.recording_prediction import lock_prediction
+        i=sys.argv.index("--predict-recording")
+        lock_prediction(Path(sys.argv[i+1]),Path(sys.argv[i+2]));return
     if "--check-devices" in sys.argv:
         from radar.capture import discover
         store.write(Path(sys.argv[sys.argv.index("--check-devices")+1]),discover());return

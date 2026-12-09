@@ -1,0 +1,72 @@
+"""Lock a prediction for one parked reflector from the first sixteen recorded windows."""
+import json
+import os
+from pathlib import Path
+import tempfile
+
+from . import VERSION, store
+from .live_range import LiveRange
+from .target_coordinates import diagnostic_position
+
+
+def predict_recording(session):
+    session = Path(session).resolve()
+    manifest = store.read(session / 'manifest.json')
+    if (manifest.get('purpose') != 'live-wall-range' or manifest.get('state') != 'closed'
+            or manifest.get('synthetic') or manifest.get('session') != session.name):
+        raise ValueError('Choose a closed physical live range recording.')
+    engine = LiveRange(session / 'calibration' / 'parked-range.json')
+    if manifest.get('layout_hash') != engine.profile['settings']['layout_hash']:
+        raise ValueError('The antenna layout differs from the recorded range calibration.')
+    folders = sorted((session / 'slope-windows').glob('window-*'))[:16]
+    if len(folders) != 16:
+        raise ValueError('The recording needs sixteen consecutive live windows.')
+
+    groups = []
+    for i, folder in enumerate(folders):
+        meta = store.read(folder / 'waveform.json')
+        sequence = meta['capture_sequence']
+        if i == 0:
+            first = sequence
+            epoch = meta['continuity_epoch']
+        if (sequence != first + i or meta['continuity_epoch'] != epoch or not meta.get('live_range')
+                or meta.get('condition') != 'triangle318' or meta.get('status') != 'complete'):
+            raise ValueError('The first sixteen windows are incomplete or their sequence is interrupted.')
+        frame = engine.feed(folder)
+        if (i + 1) % 4 == 0:
+            groups.append(dict(end_sequence=sequence, range_ft=frame.get('estimate_ft'),
+                               reason=frame.get('reason'), rx_valid=frame.get('rx_valid')))
+
+    valid = [g['range_ft'] for g in groups if g['range_ft'] is not None and all(g['rx_valid'])]
+    range_ft = None
+    if len(valid) >= 3 and max(valid) - min(valid) <= frame['range_cell_ft']:
+        range_ft = sum(valid) / len(valid)
+    point = frame.get('experimental_wall_point') if range_ft is not None else None
+    evidence = {k: v for k, v in frame.items() if k.startswith('experimental_bearing_')}
+    result = store.jsonable(dict(session=session.name, application=VERSION, recorded_windows=[p.name for p in folders],
+        range_profile_id=engine.profile['id'], created_utc=store.stamp(), groups=groups, range_ft=range_ft,
+        bearing_deg=point['bearing_deg'] if point else None, forward_ft=point['forward_ft'] if point else None,
+        right_ft=point['right_ft'] if point else None, status=point['status'] if point else 'unresolved',
+        point=point, diagnostic_position=diagnostic_position(frame) if point is None and range_ft is not None else None,
+        bearing_evidence=evidence, operator_coordinates_used=False))
+    result['id'] = store.digest(result)
+    return result
+
+
+def lock_prediction(session, destination):
+    path = Path(destination)
+    if path.exists():
+        raise FileExistsError(path)
+    result = predict_recording(session)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf8', dir=path.parent, delete=False) as file:
+        temporary = Path(file.name)
+    try:
+        with temporary.open('w', encoding='utf8') as file:
+            json.dump(result, file, indent=2, allow_nan=False)
+            file.flush()
+            os.fsync(file.fileno())
+        os.link(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return result
