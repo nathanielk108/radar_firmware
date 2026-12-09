@@ -7,6 +7,7 @@ import time
 import numpy as np
 from . import parked_range as parked
 from . import bearing
+from .experimental_bearing import ExperimentalBearing
 from .target_coordinates import from_polar
 from . import store
 
@@ -19,6 +20,7 @@ class LiveRange:
             if store.digest({k:v for k,v in saved.items() if k!='id'})!=saved.get('id'):
                 raise ValueError('Parked range profile integrity check failed')
         self.profile=saved
+        self.experimental_bearing=ExperimentalBearing(saved)
         self.bearing_model=None
         self.bearing_note="Bearing calibration needed"
         if bearing_profile is not None:
@@ -55,6 +57,7 @@ class LiveRange:
         """Discard the current rolling estimate at an explicit pause or loss of continuity."""
         self.group.clear()
         self.epoch_window_count=0
+        self.experimental_bearing.reset()
 
     def _blank(self,path,sequence,epoch):
         return dict(range_ft=self.range_ft.copy(),signed_excess=np.full((2,len(self.range_ft)),np.nan),
@@ -96,7 +99,8 @@ class LiveRange:
             return frame
         epoch=epoch if epoch is not None else w.get('continuity_epoch',0)
         if self.last_path==path and self.last_frame is not None and epoch==self.epoch:
-            return dict(self.last_frame,new_measurement=False,duplicate=True)
+            return dict(self.last_frame,new_measurement=False,duplicate=True,experimental_bearing_updated=False,
+                        experimental_wall_point=None)
         frame=self._blank(path,sequence,epoch)
         frame['replay_sequence_override']=override
         if root==self.session and (epoch in self.closed_epochs or (
@@ -152,6 +156,12 @@ class LiveRange:
         except (OSError,ValueError,IndexError,KeyError,TypeError,ArithmeticError) as exc:
             self.reset()
             frame['reason']=str(exc)
+        try:
+            frame.update(self.experimental_bearing.feed(frame))
+            frame["experimental_wall_point"]=experimental_point(frame)
+        except (OSError,ValueError,TypeError,KeyError,IndexError,ArithmeticError) as error:
+            self.experimental_bearing.reset()
+            frame.update(experimental_wall_point=None,experimental_bearing_reason=f"Prediction unavailable · {error}")
         frame['processing_s']=time.perf_counter()-started
         self.last_frame=frame
         self.last_path=path
@@ -177,3 +187,38 @@ class LiveRange:
                     frame.update(bearing_supported=True,bearing_interval_deg=angle["interval_deg"])
         except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
             frame["bearing_reason"]=f"Bearing unavailable · {exc}"
+
+
+def experimental_point(frame):
+    """A current cart-relative prediction, isolated from qualified bearing and map coordinates."""
+    rx=frame.get("rx_valid",())
+    if (not frame.get("new_measurement") or not frame.get("experimental_bearing_ready")
+            or not frame.get("experimental_bearing_updated") or frame.get("duplicate")
+            or frame.get("experimental_bearing_source_sequence")!=frame.get("capture_sequence")
+            or frame.get("experimental_bearing_range_profile_id")!=frame.get("primary_profile_id")
+            or not frame.get("experimental_bearing_profile_id") or len(rx)!=2 or not all(rx)
+            or any(frame.get(k) for k in ("stale","target_stale","pose_stale","bearing_stale"))):
+        return None
+    r=frame.get("experimental_bearing_range_ft")
+    latest=frame.get("estimate_ft")
+    if r is None or latest is None or not 14.<=r<=16. or not 14.<=latest<=16.:
+        return None
+    a=frame.get("experimental_bearing_deg")
+    status="experimental"
+    if a is None:
+        if not frame.get("experimental_bearing_centroid_eligible"):return None
+        a=frame.get("experimental_bearing_centroid_deg")
+        status="tentative"
+    if a is None or not np.isfinite(a) or abs(a)>20.:return None
+    coords=from_polar(r,a)
+    if not coords.get("bearing_supported"):return None
+    span=frame.get("experimental_bearing_group_span_deg")
+    if span is None or len(span)!=2 or not np.isfinite(span).all() or span[0]>span[1]:return None
+    return dict(status=status,bearing_deg=float(a),forward_ft=coords["target_forward_ft"],right_ft=coords["target_right_ft"],
+                range_ft=float(r),group_span_deg=list(span),in_family=frame.get("experimental_bearing_in_family"),
+                median_deg=frame.get("experimental_bearing_median_deg"),
+                at_sector_edge=bool(frame.get("experimental_bearing_centroid_endpoint")) if status=="tentative"
+                    else abs(a)>=np.degrees(np.arctan2(5,14))-1.e-6,
+                source_sequence=frame["capture_sequence"],continuity_epoch=frame["continuity_epoch"],
+                model_id=frame["experimental_bearing_profile_id"],range_profile_id=frame["primary_profile_id"],
+                reason=frame.get("experimental_bearing_reason",""),registered=False)

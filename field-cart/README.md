@@ -1,10 +1,12 @@
 # Field Cart
 
-Field Cart is a standalone Windows x64 app for a dual-receiver FMCW radar cart. It records simultaneous signed oscilloscope traces, can record both native IMUs on the firmware's digital sweep path, and replays saved observations locally. The current physical setup supports an experimental parked range reading from 0 to 20 ft. Field-fixed target localization and reflector bearing remain unqualified for this cart.
+Field Cart is a standalone Windows x64 app for a dual-receiver FMCW radar cart. It records simultaneous signed oscilloscope traces, can record both native IMUs on the firmware's digital sweep path, and replays saved observations locally. The default display shows experimental range readings from 0 to 20 ft. A frozen single-reflector model can also display a cart-relative wall prediction over its narrow measured range of 14–16 ft. Field-fixed localization and independently validated bearing remain open for this layout.
 
 ## Use the Windows release
 
-Extract **Field-Cart-1.5.0-Windows-x64.zip** and double-click **Launch Field Cart.cmd**. Leave the launcher beside the extracted **bin** folder. The packaged release uses its bundled Python and starts offline. A Windows VISA driver supporting the Keysight USB scope is required for physical acquisition.
+Extract **Field-Cart-1.5.1-Windows-x64.zip** and double-click **Launch Field Cart.cmd**. Leave the launcher beside the extracted **bin** folder. The packaged release uses its bundled Python and starts offline. A Windows VISA driver supporting the Keysight USB scope is required for physical acquisition.
+
+The amber wall prediction uses four disjoint groups of four consecutive triangle windows and the mean of their measured ranges. It shows forward distance, signed side and bearing, the spread between groups and their median. A tentative position uses the eligible full-visit centroid when the groups disagree. The calibrated sector ends near 20° on either side. The amber point remains cart-relative and is excluded from registered field maps.
 
 For the field cart used in the release, restore the separate dataset under **Documents\radar-field-data\cart-j14-right-left**. Its **layout.json**, **calibration** directory, and individual session folders must be at this level. Select the layout matching the physical antenna arrangement. A changed cart needs its own measurements. The normal Run button activates the real radar and oscilloscope. Open recording replays a saved session folder.
 

@@ -92,12 +92,17 @@ def _live_gui_controls(app,source,destination):
     push=app.range_view.push
     frames=[]
     clicks=[]
+    trial=store.read(source/"manifest.json")
+    check_wall=trial.get("settings",{}).get("mode")=="single reflector angular measurement" and trial.get("windows",0)>=16
     def observed(frame):
         push(frame)
         frames.append(dict(estimate_ft=frame.get("estimate_ft"),used=frame.get("windows_used"),
                            replay=frame["replay"],rx_valid=frame["rx_valid"],sequence=frame["capture_sequence"],
                            bearing_supported=frame["bearing_supported"],target_forward_ft=frame["target_forward_ft"],
-                           target_right_ft=frame["target_right_ft"],reason=frame.get("bearing_reason")))
+                           target_right_ft=frame["target_right_ft"],reason=frame.get("bearing_reason"),
+                           experimental_wall_point=frame.get("experimental_wall_point"),
+                           experimental_ready=frame.get("experimental_bearing_ready",False),
+                           prediction_labels=app.range_view.history.frames[-1].get("predicted")))
     app.range_view.push=observed
     started=time.monotonic()
     def finish(**items):
@@ -120,7 +125,7 @@ def _live_gui_controls(app,source,destination):
                 app.pause_button.invoke()
                 if app.pause.is_set():raise ValueError("Resume event missing")
                 clicks.append("Resume")
-            elif clicks[-1]=="Resume" and any(f["estimate_ft"] is not None for f in frames):
+            elif clicks[-1]=="Resume" and any(f["experimental_ready"] if check_wall else f["estimate_ft"] is not None for f in frames):
                 app.stop_button.invoke()
                 if not app.cancel.is_set():raise ValueError("Stop event missing")
                 clicks.append("Stop")

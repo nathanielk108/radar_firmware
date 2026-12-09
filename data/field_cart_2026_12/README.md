@@ -4,7 +4,7 @@ The December 9 collection covers the current cart layout. It includes signed dua
 
 ## Download and verify
 
-Download the data assets, `FIELD-README.md`, `FIELD-RELEASE.json`, `FIELD-FILES.csv`, `FIELD-SHA256SUMS.txt`, and `verify_field_release.py` from the [Field Cart 1.5.0 release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.5.0). The manifest lists the archive containing each file. The release readme explains verification, extraction, and reconstruction of the older December 5 scope archive. That archive used a different antenna layout.
+Download the data assets, `FIELD-README.md`, `FIELD-RELEASE.json`, `FIELD-FILES.csv`, `FIELD-SHA256SUMS.txt`, and `verify_field_release.py` from the [Field Cart 1.5.1 release](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.5.1). The manifest lists the archive containing each file. The release readme explains verification, extraction, and reconstruction of the older December 5 scope archive. That archive used a different antenna layout.
 
 For the standalone app on the original cart, restore the current layout under `Documents/radar-field-data/cart-j14-right-left`. The Windows package and the 900 mA firmware HEX have their own `SHA256SUMS.txt` in the release.
 

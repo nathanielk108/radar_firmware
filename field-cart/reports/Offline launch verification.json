@@ -1,11 +1,11 @@
 {
-  "verified_utc": "2026-12-09T20:37:43.025302+00:00",
-  "verified_application_version": "1.5.0",
+  "verified_utc": "2026-12-09T21:08:37.206509+00:00",
+  "verified_application_version": "1.5.1",
   "method": "Windows AppContainer with no network capabilities. Normal-context positive controls used the same endpoints.",
   "package_sha256": {
     "Launch Field Cart.cmd": "3f3cfae7fe708533f9e6a1b276d54c824442abdad7e6dc75188f63e2699375a8",
-    "bin/FieldCart.exe": "83260716eee062ea2167fdfa2ad8bac60093f4018b5142ac7f88f9b0a958de3f",
-    "runtime_tree": "70e522ab49caa59ad773d36f8b91673a60b8f3f7d1f232430ce787299f2c9be1"
+    "bin/FieldCart.exe": "a8466c4957528791c16e939ad8a59585a90236b925993ef5a091bf1048300523",
+    "runtime_tree": "596fd7d361be1b29c18a3e861bf381e8cad874ec673a122cf1aefc71b3902307"
   },
   "results": {
     "physical_recording_identity": {
@@ -14,9 +14,9 @@
       "bytes": 68682612
     },
     "live_recording_identity": {
-      "sha256": "73c521431a417b0bef56151d5b78ed0b6997ad00995f2c702f5b545398df392f",
-      "files": 75,
-      "bytes": 17441701
+      "sha256": "301c634559ecfc088336db5ec3cc4eee4ee8bf05d17610239ccc37ba14fcaaa6",
+      "files": 77,
+      "bytes": 17456783
     },
     "normal_process_loopback_control": true,
     "isolated_loopback_probe": {
@@ -31,10 +31,11 @@
       "exit_code": 28
     },
     "normal_process_public_https_control": true,
+    "public_https_control_endpoint": "https://www.google.com/generate_204",
     "isolated_public_https_probe": {
       "appcontainer": 1,
       "capability_count": 0,
-      "exit_code": 7
+      "exit_code": 6
     },
     "cmd_file_probe": {
       "appcontainer": 1,
@@ -53,7 +54,7 @@
       "range_width": 1176,
       "opens_on_live_radar": true,
       "run_button": "\u25b6  Run",
-      "version": "1.5.0"
+      "version": "1.5.1"
     },
     "no_argument_launcher": {
       "appcontainer": 1,
@@ -143,7 +144,7 @@
       "exit_code": 0
     },
     "physical_live_controls": {
-      "source_session": "20261209T203352.800371Z-live-wall-range-80949",
+      "source_session": "20261209T205219.034012Z-live-wall-range-0d795",
       "controls": [
         "Run",
         "Pause",
@@ -163,7 +164,10 @@
           "bearing_supported": false,
           "target_forward_ft": null,
           "target_right_ft": null,
-          "reason": "Bearing calibration needed"
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
         },
         {
           "estimate_ft": null,
@@ -177,7 +181,10 @@
           "bearing_supported": false,
           "target_forward_ft": null,
           "target_right_ft": null,
-          "reason": "Bearing calibration needed"
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
         },
         {
           "estimate_ft": null,
@@ -191,10 +198,13 @@
           "bearing_supported": false,
           "target_forward_ft": null,
           "target_right_ft": null,
-          "reason": "Bearing calibration needed"
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
         },
         {
-          "estimate_ft": 14.87292995016367,
+          "estimate_ft": 14.618789850491002,
           "used": 4,
           "replay": true,
           "rx_valid": [
@@ -205,7 +215,237 @@
           "bearing_supported": false,
           "target_forward_ft": null,
           "target_right_ft": null,
-          "reason": "A second separated reflector or reflection passed the receiver checks"
+          "reason": "A second separated reflector or reflection passed the receiver checks",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 5,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "A second separated reflector or reflection passed the receiver checks",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 6,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "A second separated reflector or reflection passed the receiver checks",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 7,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "A second separated reflector or reflection passed the receiver checks",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 8,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 9,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 10,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 11,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 12,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 13,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 14,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.618789850491002,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 15,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": null,
+          "experimental_ready": false,
+          "prediction_labels": null
+        },
+        {
+          "estimate_ft": 14.364649750818337,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 16,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed",
+          "experimental_wall_point": {
+            "status": "tentative",
+            "bearing_deg": -19.65382405805331,
+            "forward_ft": 13.707293503184946,
+            "right_ft": -4.895461965423197,
+            "range_ft": 14.555254825572836,
+            "group_span_deg": [
+              -17.871967597345794,
+              -9.142375204090472
+            ],
+            "in_family": 3,
+            "median_deg": -14.29877161520825,
+            "at_sector_edge": true,
+            "source_sequence": 16,
+            "continuity_epoch": 1,
+            "model_id": "71d4182fc5bf3d15c83d149d08bdc31a62f666f477741de7c0d6eb59d001678b",
+            "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+            "reason": "Fewer than three groups agreed within 5 degrees of their median",
+            "registered": false
+          },
+          "experimental_ready": true,
+          "prediction_labels": [
+            "Tentative wall position",
+            "13 ft 8 in forward   \u00b7   4 ft 11 in left   \u00b7   19.7\u00b0 left (sector edge)",
+            "Group span 17.9\u00b0 left to 9.1\u00b0 left   \u00b7   Median 14.3\u00b0 left   \u00b7   3/4 groups in family"
+          ]
         }
       ],
       "status": "complete",

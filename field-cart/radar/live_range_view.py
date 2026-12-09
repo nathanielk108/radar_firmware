@@ -43,6 +43,27 @@ def number(value):
         return None
 
 
+def prediction_text(point):
+    forward=number(point.get("forward_ft"))
+    right=number(point.get("right_ft"))
+    angle=number(point.get("bearing_deg"))
+    spread=point.get("group_span_deg")
+    if None in (forward,right,angle) or not isinstance(spread,(list,tuple)) or len(spread)!=2:
+        return None
+    lo,hi=map(number,spread)
+    if lo is None or hi is None:return None
+    side=("centered" if abs(right)<.5/12 else distance(abs(right))+(" right" if right>0 else " left"))
+    title="Tentative wall position" if point["status"]=="tentative" else "Experimental wall position"
+    detail=f"{distance(forward)} forward   ·   {side}   ·   {angle_text(angle)}"
+    if point.get("at_sector_edge"):detail+=" (sector edge)"
+    median=number(point.get("median_deg"))
+    context=f"Group span {angle_text(lo)} to {angle_text(hi)}"
+    if median is not None:context+=f"   ·   Median {angle_text(median)}"
+    count=point.get("in_family")
+    if isinstance(count,int):context+=f"   ·   {count}/4 groups in family"
+    return title,detail,context
+
+
 def normalize(frame):
     """Keep the corrected operating grid, original missing regions and estimator decision."""
     clock=number(frame.get("elapsed_s"))
@@ -90,7 +111,20 @@ def normalize(frame):
     if isinstance(interval,(list,tuple,np.ndarray)) and np.asarray(interval).shape==(2,):
         interval=[number(x) for x in interval]
     else:interval=None
+    point=frame.get("experimental_wall_point")
+    if (not isinstance(point,dict) or point.get("status") not in ("experimental","tentative")
+            or estimate is None or not 14<=estimate<=16 or not available.all() or
+            any(frame.get(k) for k in ("target_stale","pose_stale","stale","bearing_stale"))):
+        point=None
+    predicted=prediction_text(point) if point is not None else None
+    predictor_reason=(point or {}).get("reason") or frame.get("experimental_bearing_reason")
+    if (point is None and frame.get("experimental_bearing_ready") and not frame.get("experimental_bearing_updated")
+            and frame.get("experimental_bearing_source_sequence") is not None):
+        predictor_reason="Waiting for the next independent four-window update"
     return dict(time=clock,energy=energy,reference=reference,common=common,valid=available,clips=clips,calibrated=calibrated,
+                predicted=predicted,prediction_point=point if predicted else None,
+                prediction_reason=predictor_reason,
+                prediction_groups=frame.get("experimental_bearing_groups"),replay=bool(frame.get("replay")),
                 coordinates=frame_coordinates(frame,estimate),
                 bearing_reason=frame.get("bearing_reason") or "Bearing calibration needed",
                 bearing_interval=interval if interval and all(x is not None for x in interval) else None,
@@ -167,20 +201,23 @@ def render_history(history,size=(1100,545)):
     if f:
         location=(coordinate_text(f["coordinates"]) if located else "Forward / side / bearing unresolved")
         text(pad+2,60 if height>=435 else 53,location,13,RIGHT if located else DIM,located)
-    diagram=located and width>=790
+    archived=bool(f and f["replay"] and history.mode=="Replay finished")
+    tentative_point=f["prediction_point"] if f and (not stopped or archived) else None
+    diagram=bool(located or tentative_point) and width>=930
     if diagram:
-        # Equal scales on the two axes. The dot comes from a supported
-        # target bearing; cart yaw alone never places a target here.
+        # Both diagram axes share a scale and use the cart's receiver midpoint.
         cx,cy=round(width*.50),round(header_h*.46);radius=min(29,cy-3)
         d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),outline=GRID)
         d.line((cx-radius,cy,cx+radius,cy),fill=GRID)
         d.line((cx,cy-radius,cx,cy+radius),fill=GRID)
-        x=cx+f["coordinates"]["target_right_ft"]*radius/20
-        y=cy-f["coordinates"]["target_forward_ft"]*radius/20
-        d.line((cx,cy,x,y),fill=RIGHT,width=2)
+        right=f["coordinates"]["target_right_ft"] if located else tentative_point["right_ft"]
+        forward=f["coordinates"]["target_forward_ft"] if located else tentative_point["forward_ft"]
+        x=cx+right*radius/20
+        y=cy-forward*radius/20
+        d.line((cx,cy,x,y),fill=RIGHT if located else MARK,width=2)
         d.ellipse((x-3,y-3,x+3,y+3),fill=MARK)
         d.polygon([(cx,cy-4),(cx-3,cy+2),(cx+3,cy+2)],fill=INK)
-        text(cx+radius+7,cy-12,"Plan view",11,DIM)
+        text(cx+radius+7,cy-12,"Cart view" if located else "Model · cart view",11,DIM)
         text(cx+radius+7,cy+1,"20 ft radius",10,DIM)
     status=history.mode
     if history.mode=="Running" and f:
@@ -204,6 +241,29 @@ def render_history(history,size=(1100,545)):
             reason="Bearing interval · "+" to ".join(angle_text(x) for x in f["bearing_interval"])
         elif not located:reason=f["bearing_reason"]
     if reason:text(width-pad,48,fit(reason,width*(.34 if diagram or narrow else .52),12),12,DIM if located else LEFT,anchor="ra")
+    if f and (f["prediction_groups"] is not None or f["predicted"]):
+        # A completed replay can show the last recorded observation under its
+        # own time. Live pause, stop, timeout and disconnect retire the cue.
+        prediction=f["predicted"] if not stopped or archived else None
+        if prediction:
+            title,detail,context=prediction
+            y=header_h-2
+            if archived:title=f"Recorded {title.lower()} · {f['time']:.1f} s"
+            text(pad+3,y,title,13,MARK,True)
+            if width>=910:
+                text(pad+3,y+20,detail,15,INK,True)
+                text(width-pad,y+4,fit(context,width*.53,12),12,DIM,anchor="ra")
+                why=f["prediction_reason"] or "Four disjoint groups · single reflector"
+                text(width-pad,y+23,fit(why,width*.49,11),11,DIM,anchor="ra")
+                header_h+=43
+            else:
+                text(pad+3,y+17,fit(detail,width-2*pad,14),14,INK,True)
+                text(pad+3,y+36,fit(context,width-2*pad,11),11,DIM)
+                header_h+=53
+        elif not stopped and f["prediction_reason"]:
+            label="Wall prediction · "+str(f["prediction_reason"])
+            text(pad+3,header_h-1,fit(label,width-2*pad,12),12,DIM)
+            header_h+=21
     bottom=height-9
     if narrow and height>=505:
         divide=round(header_h+.58*(bottom-header_h))

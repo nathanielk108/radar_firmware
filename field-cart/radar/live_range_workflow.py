@@ -48,6 +48,8 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
                     "newest_window","range_cell_ft","window_host_s","source_session","bearing_signature",
                     "bearing_supported","bearing_profile_id","bearing_reason","bearing_interval_deg",
                     "target_forward_ft","target_right_ft","target_bearing_deg")}
+            summary.update({k:v for k,v in frame.items()
+                            if k.startswith("experimental_bearing_") or k=="experimental_wall_point"})
             with (path/"live-range-readings.jsonl").open("a",encoding="utf8") as output:
                 output.write(json.dumps(store.jsonable(summary),allow_nan=False)+"\n")
         display(frame)
