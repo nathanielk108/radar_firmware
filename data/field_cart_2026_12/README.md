@@ -1,5 +1,7 @@
 # Field Cart outdoor recordings
 
+Six later placements at 14 ft forward tested repeatability at center, 4 ft left and 4 ft right. The released app supplied six ranges and four signed bearings. A receiver-phase estimate returned six angles with 5.1° mean absolute error. [Field comparison and all six positions](14ft_repeatability/README.md) · [Raw recordings](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-163-bearing-repeatability-data-2026-12-09)
+
 Field Cart 1.6.3 incorporates all six cone visits in its 26-visit angular fit. A blue centerline marker in the live view denotes an assumed direction when the receivers supply range alone. [Refit results and example](../../field-cart/reports/Center%20assumption%20and%20model%20update.md)
 
 The six-position cone study includes both receivers' raw windows, tape offsets, control acquisitions and locked predictions. The first two repeats were collected with version 1.6.1. Version 1.6.2 used their labeled evidence in the range- and side-dependent angular calibration and was then checked on the four new marks at 14 and 18 ft forward. It returned radial distance on all four and a position on one. [Six field readings and model comparison](cone_repeats/README.md) · [Raw data and receipts](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-cone-repeat-data-2026-12-09) · [Angular calibration](../../field-cart/reports/Angle%20response%20and%20field%20validation.md)
