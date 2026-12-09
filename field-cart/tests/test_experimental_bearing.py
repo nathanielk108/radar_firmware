@@ -51,11 +51,13 @@ class ExperimentalBearingTest(unittest.TestCase):
             with self.subTest(session=source):
                 session=root/source
                 engine=LiveRange(session/'calibration/parked-range.json')
-                # Preserve the original single-arc receipt as a historical regression.
-                engine.experimental_bearing=ExperimentalBearing(engine.profile)
+                # Replay the archived single-arc estimator on the same measured frames.
+                # The live cone has its own calibrated array and phase estimators.
+                historical=ExperimentalBearing(engine.profile)
                 folders=sorted((session/'slope-windows').glob('window-*'))
                 for i,folder in enumerate(folders,1):
                     frame=engine.feed(folder)
+                    frame=dict(frame,**historical.feed(frame))
                     if i<16:self.assertIsNone(frame.get('experimental_bearing_deg'))
                 self.assertEqual(frame['experimental_bearing_groups'],4)
                 if expected is None:
@@ -65,7 +67,7 @@ class ExperimentalBearingTest(unittest.TestCase):
                     self.assertAlmostEqual(frame['experimental_bearing_median_deg'],-14.2987686488,places=4)
                 else:self.assertAlmostEqual(frame['experimental_bearing_deg'],expected,places=4)
                 self.assertAlmostEqual(frame['experimental_bearing_centroid_deg'],centroid,places=4)
-                self.assertFalse(engine.feed(folders[-1])['experimental_bearing_updated'])
+                self.assertFalse(historical.feed(engine.feed(folders[-1]))['experimental_bearing_updated'])
 
 
 if __name__=='__main__':unittest.main()

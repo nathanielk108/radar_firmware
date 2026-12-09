@@ -75,7 +75,11 @@ def _slice(rule, radius):
 
 
 def _project(rule, radius, feature):
-    segments = _slice(rule, radius)
+    return _project_segments(rule,_slice(rule,radius),feature)
+
+
+def _project_segments(rule, segments, feature):
+    """Project a receiver observation onto the supplied measured intervals with the released gates."""
     if not segments:
         return dict(angle=None, reason='No measured angular interval at this range')
     metric = np.asarray(rule['inverse_cov'], float)
@@ -145,7 +149,7 @@ def predict_groups(rule, groups):
     return angle_response.apply(score,correction) if correction else score
 
 
-def _raw_score(rule,groups):
+def _raw_score(rule,groups,*,mesh_project=_project,far_project=_local_far):
     result = _status(rule, 'Four disjoint groups with unique, usable paired ranges are required')
     if len(groups)!=4 or any(not isinstance(g,dict) for g in groups):
         return result
@@ -191,16 +195,16 @@ def _raw_score(rule,groups):
         result['reason'] = 'At least one receiver fell below 6 dB above the stronger empty reference'
         return result
     if use_far:
-        projections = [_local_far(far,x) for x in features]
-        center = _local_far(far,features.mean(axis=0))
+        projections = [far_project(far,x) for x in features]
+        center = far_project(far,features.mean(axis=0))
     else:
         calibration=rule.get('angle_response')
         if calibration and min(radii)>calibration['outer_support_max_ft']:
             # The two short-range extensions have no measured support on this middle range slice.
             rule=dict(rule,triangles=[f for f in rule['triangles'] if max(f)<calibration['parent_anchors']])
             result['branch_id']=rule['parent_mesh_id']
-        projections = [_project(rule,r,x) for r,x in zip(radii,features)]
-        center = _project(rule,radius,features.mean(axis=0))
+        projections = [mesh_project(rule,r,x) for r,x in zip(radii,features)]
+        center = mesh_project(rule,radius,features.mean(axis=0))
     eligible = [p for p in projections if p['angle'] is not None]
     votes = [p['angle'] for p in eligible]
     sector = center.get('sector_deg')

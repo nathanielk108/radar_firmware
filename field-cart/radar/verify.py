@@ -23,12 +23,17 @@ def replay_cone(app, source, destination):
     capture._ports = lambda: []
     root, view = app.root, app.range_view
     seen = []
+    blocks = []
     original_push = view.push
     def observe(frame):
         original_push(frame)
-        seen.append((frame.get("capture_sequence"), frame.get("replay", False)))
+        seq=frame.get("capture_sequence")
+        seen.append((seq, frame.get("replay", False)))
+        if isinstance(seq,int) and seq%16==0:
+            blocks.append(dict(sequence=seq,range_ft=frame.get("display_range_ft"),
+                models=frame.get("bearing_models",{}),decision=frame.get("live_cone_decision")))
     view.push = observe
-    deadline = time.monotonic() + 35
+    deadline = time.monotonic() + max(35,manifest["windows"]*2)
     def snapshot(label):
         root.update_idletasks()
         canvas = view.canvas
@@ -58,7 +63,7 @@ def replay_cone(app, source, destination):
             if stale["display"]["kind"] != "none":
                 raise ValueError("The expired receiver display retained a marker")
             report = dict(status="complete",version=VERSION,session=source.name,mode="recorded calibration",
-                          windows=len(seen),current=current,stale=stale)
+                          windows=len(seen),blocks=blocks,current=current,stale=stale)
         except Exception as error:
             report = dict(status="failed",session=source.name,reason=str(error))
         store.write(destination,report)

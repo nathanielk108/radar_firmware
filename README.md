@@ -3,7 +3,7 @@
 ## Field Cart for Windows
 
 [Field Cart source and build instructions](field-cart/README.md) cover the standalone radar display, live range acquisition, and offline replay.
-Field Cart 1.6.3 includes the 26-visit angular refit and a blue centerline marker for returns with measured range and unresolved bearing. [Download the Windows app](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.3) · [Cone display and measured accuracy](field-cart/reports/Center%20assumption%20and%20model%20update.md)
+Field Cart 1.7.0 uses the phase difference between receivers to select the side and the measured array response to calculate angular magnitude. The live cone distinguishes a supported near-center return from an assumed centerline marker. [Download the Windows app](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.7.0) · [Live bearing and replay results](field-cart/reports/Live%20phase%20and%20array%20bearing.md)
 
 The earlier mirror recordings and the matching 900 mA firmware image are available separately. [Mirror recordings](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.6.1) · [Firmware and base field recordings](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-v1.5.1)
 The [December field collection](data/field_cart_2026_12/README.md) describes the antenna layout and measurement results.

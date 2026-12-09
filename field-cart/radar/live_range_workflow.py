@@ -29,7 +29,8 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
         profile=load_profile(path/"calibration"/"parked-range.json")
     bearing_file=path/"calibration"/"live-bearing.json"
     rule=session_calibration.select(path)[0] if replay else session_calibration.snapshot_bundled(path)
-    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule)
+    cone,cone_source=session_calibration.select_cone(path)
+    estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule,cone_profile=cone)
     first_sample=None
     windows=0
     started=time.perf_counter()
@@ -42,14 +43,15 @@ def run_stream(layout,pause,cancel,display,log,*,replay_path=None,collector=None
         if first_sample is None:first_sample=float(bounds[0])
         frame=estimator.feed(folder)
         frame.update(elapsed_s=max(0.,stamp-first_sample),replay=replay,
-                     window_host_s=stamp,source_session=path.name)
+                     window_host_s=stamp,source_session=path.name,cone_model_selection=cone_source)
         windows+=1
         if not replay:
             summary={k:frame.get(k) for k in ("elapsed_s","estimate_ft","display_range_ft","range_display_status",
                     "range_consensus","reason","windows_used","rx_valid",
                     "newest_window","range_cell_ft","window_host_s","source_session","bearing_signature",
                     "bearing_supported","bearing_profile_id","bearing_reason","bearing_interval_deg",
-                    "target_forward_ft","target_right_ft","target_bearing_deg")}
+                    "target_forward_ft","target_right_ft","target_bearing_deg","bearing_models","live_cone_decision",
+                    "cone_model_profile_id","cone_model_selection","capture_sequence","continuity_epoch")}
             summary.update({k:v for k,v in frame.items()
                             if k.startswith("experimental_bearing_") or k=="experimental_wall_point"})
             with (path/"live-range-readings.jsonl").open("a",encoding="utf8") as output:
@@ -93,7 +95,8 @@ def replay_placements(layout,pause,cancel,display,log):
         if folder.resolve().parent!=root.resolve():raise ValueError("Replay session must belong to the selected layout.")
         bearing_file=folder/"calibration"/"live-bearing.json"
         rule,_=session_calibration.select(folder)
-        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule)
+        cone,cone_source=session_calibration.select_cone(folder)
+        estimator=LiveRange(profile,bearing_file if bearing_file.is_file() else None,combined_profile=rule,cone_profile=cone)
         log("Field replay · "+row["name"])
         n=0
         for window in sorted((folder/"slope-windows").glob("window-*")):
@@ -108,6 +111,6 @@ def replay_placements(layout,pause,cancel,display,log):
                 frame=estimator.feed(window,sequence=n,epoch=epoch)
             sample=float(wave["scope_host_bounds_s"][1])
             if start is None:start=sample
-            frame.update(elapsed_s=sample-start,replay=True,source_session=folder.name,placement=row["name"])
+            frame.update(elapsed_s=sample-start,replay=True,source_session=folder.name,placement=row["name"],cone_model_selection=cone_source)
             display(frame)
             cancel.wait(.40)

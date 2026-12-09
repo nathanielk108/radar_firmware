@@ -12,6 +12,8 @@ Run `py calibration/angle-response/verify_six.py` to rebuild the released coeffi
 
 ## Reproduce the release
 
+Version 1.7.0 also stores a separate `cone-models.json` snapshot before a new live recording starts. It binds the phase calibration, matched empty references, local power-ratio anchors, amplitude model and center-selection policy. The retained 26-visit array supplies angles on the phase-selected side. The combined cone snapshot for this version has ID `b20523e32006baecaedbd49feda31889016ac04c3a2ba4107f75490e2de1c217`. To replay a closed recording from the package, run `bin\FieldCart.exe --predict-recording SESSION NEW_RESULT.json` and inspect `live_cone_decision`, `bearing_models` and `cone_model_selection`. [Field performance and supported domain](../reports/Live%20phase%20and%20array%20bearing.md)
+
 Run these commands from the `field-cart` source directory. The full check requires NumPy and the extracted cart layout. Combine the base field dataset and its six-placement extension under the same `cart-j14-right-left` directory. The two new measured training receipts are included here.
 
 ```powershell

@@ -1,11 +1,11 @@
 {
-  "verified_utc": "2026-12-09T22:46:24.737403+00:00",
-  "verified_application_version": "1.6.3",
+  "verified_utc": "2026-12-09T23:13:41.189194+00:00",
+  "verified_application_version": "1.7.0",
   "method": "Windows AppContainer with no network capabilities. Normal-context positive controls used the same endpoints.",
   "package_sha256": {
     "Launch Field Cart.cmd": "3f3cfae7fe708533f9e6a1b276d54c824442abdad7e6dc75188f63e2699375a8",
-    "bin/FieldCart.exe": "08159d08fcdb35f39325038849ec7bc2c6f4164995feb82017b78ec3ec0defd5",
-    "runtime_tree": "d4bac0d0b562dea8e4307e5393838656aa94a7ce975a72b4c3beedd4d61eef8b"
+    "bin/FieldCart.exe": "b3a610c9794c71e13ed786833eeb4b4dfd4e9bdfcf147b4a3f39ed778072c94d",
+    "runtime_tree": "a9b69d762f19b7cf9d4713c7be86607ab0b81bbd3200ded8a82a4544a2060463"
   },
   "results": {
     "physical_recording_identity": {
@@ -54,7 +54,7 @@
       "range_width": 1176,
       "opens_on_live_radar": true,
       "run_button": "\u25b6  Run",
-      "version": "1.6.3"
+      "version": "1.7.0"
     },
     "no_argument_launcher": {
       "appcontainer": 1,
@@ -476,7 +476,7 @@
             1176,
             572
           ],
-          "pixel_sha256": "782cee940b84648d585fc3af8ec9ad2cb6aa0ccbfbf34d8b5a406399de4eb059"
+          "pixel_sha256": "278eec38b92742bc2fb42613f75c3a5a4043c3c71a2d2a0097b568029580e62d"
         },
         {
           "stage": "Pause",
@@ -485,7 +485,7 @@
             1176,
             572
           ],
-          "pixel_sha256": "ac00a77d6298eebfec8e580ad2f04f4655f99a40f126b244dc558032f187b6ef"
+          "pixel_sha256": "f86c99c7907945c9ba1d6fa28b0e7d4e184de42b206e4b23a12e1a65a51f3658"
         },
         {
           "stage": "Resume",
@@ -494,7 +494,7 @@
             1176,
             572
           ],
-          "pixel_sha256": "0f952e635435c2c2af1928d7769bbc9d0630c445cb31d6d3656eb10828cbb22d"
+          "pixel_sha256": "ad8df76167743f1de72c85c68f4e34256bac690427ed1188dccef4b3bb814af4"
         },
         {
           "stage": "Stop",
@@ -503,7 +503,7 @@
             1176,
             572
           ],
-          "pixel_sha256": "c35610152ba9cda8be484ed38eb9150a48d810045daa66c79f61b4d8fc333bfd"
+          "pixel_sha256": "6d6c9b5432c6505d8559d3528a04d07d4b62da4f558d44ca39a7f413cef319df"
         }
       ],
       "status": "complete",
@@ -514,10 +514,23 @@
       {
         "proof": {
           "status": "complete",
-          "version": "1.6.3",
+          "version": "1.7.0",
           "session": "20261209T221711.098103Z-live-wall-range-749ea",
           "mode": "recorded calibration",
           "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": null,
+              "models": {},
+              "decision": {
+                "state": "no-range",
+                "source_sequence": 16,
+                "reason": "Fewer than three groups meet 6 dB on both receivers",
+                "point": null
+              }
+            }
+          ],
           "current": {
             "display": {
               "kind": "none",
@@ -526,14 +539,55 @@
               "range_ft": null,
               "forward_ft": null,
               "right_ft": null,
-              "bearing_deg": null
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Fewer than three groups meet 6 dB on both receivers",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T221711.098103Z-live-wall-range-749ea-cone-current.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "c9aabe410f367660f5a0bc95a7ea091605befbc9905910b7d8295742ba727e1a"
+            "rgb_sha256": "c6a445b6fd31eccec77181a63ee3682e157f5972ed52ad9d05e926ac937412ca"
           },
           "stale": {
             "display": {
@@ -543,14 +597,55 @@
               "range_ft": null,
               "forward_ft": null,
               "right_ft": null,
-              "bearing_deg": null
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T221711.098103Z-live-wall-range-749ea-cone-stale.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
           }
         },
         "raw_identity": {
@@ -567,56 +662,202 @@
       {
         "proof": {
           "status": "complete",
-          "version": "1.6.3",
+          "version": "1.7.0",
           "session": "20261209T223246.351244Z-live-wall-range-2cd10",
           "mode": "recorded calibration",
           "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 14.555254825572835,
+              "models": {
+                "array": {
+                  "status": "estimate",
+                  "bearing_deg": 18.55073045188206,
+                  "forward_ft": 13.798997810955555,
+                  "right_ft": 4.630669762637485,
+                  "range_ft": 14.555254825572835,
+                  "group_span_deg": [
+                    17.472387532105714,
+                    19.6153689712324
+                  ],
+                  "in_family": 4,
+                  "range_domain_ft": [
+                    5.97802646162037,
+                    19.510986769189813
+                  ],
+                  "sector_deg": [
+                    -19.177030253251417,
+                    19.65382405805331
+                  ],
+                  "qualified": false,
+                  "median_deg": 18.55073045188206,
+                  "at_sector_edge": false,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "branch": "mesh",
+                  "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "registered": false
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": 9.694838271144281,
+                  "range_ft": 14.555254825572835,
+                  "forward_ft": 14.347386052010263,
+                  "right_ft": 2.451113320910047,
+                  "group_span_deg": [
+                    7.083900576704644,
+                    10.270629187044138
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "unavailable",
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": null,
+                  "interval_deg": null,
+                  "side_supported": null,
+                  "gain_db": 27.34662331236059,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "forward_ft": null,
+                  "right_ft": null,
+                  "reason": "Power ratio outside the trained angular response",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": 15.120625116190805,
+                  "forward_ft": 14.05133433397124,
+                  "right_ft": 3.7967678981368187,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Phase side, calibrated array angle",
+                "point": {
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": 18.55073045188206,
+                  "forward_ft": 13.798997810955555,
+                  "right_ft": 4.630669762637485,
+                  "status": "estimate",
+                  "reason": "Phase side, calibrated array angle"
+                }
+              }
+            }
+          ],
           "current": {
             "display": {
               "kind": "point",
               "point": {
-                "status": "experimental",
+                "range_ft": 14.555254825572835,
                 "bearing_deg": 18.55073045188206,
                 "forward_ft": 13.798997810955555,
                 "right_ft": 4.630669762637485,
-                "range_ft": 14.555254825572835,
-                "group_span_deg": [
-                  17.472387532105714,
-                  19.6153689712324
-                ],
-                "in_family": 4,
-                "range_domain_ft": [
-                  5.97802646162037,
-                  19.510986769189813
-                ],
-                "sector_deg": [
-                  -19.177030253251417,
-                  19.65382405805331
-                ],
-                "qualified": false,
-                "median_deg": 18.55073045188206,
-                "at_sector_edge": false,
-                "source_sequence": 16,
-                "continuity_epoch": 1,
-                "model_id": "32fef293df59e8c883f0c23b380c5aa7e7fb9e50e8576eec59d5877a02838ada",
-                "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
-                "branch": "mesh",
-                "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
-                "reason": "At least three disjoint groups agree within 5 degrees",
-                "registered": false
+                "status": "estimate",
+                "reason": "Phase side, calibrated array angle"
               },
               "age": 0.0,
               "range_ft": 14.555254825572835,
               "forward_ft": 13.798997810955555,
               "right_ft": 4.630669762637485,
-              "bearing_deg": 18.55073045188206
+              "bearing_deg": 18.55073045188206,
+              "decision_state": "resolved",
+              "reason": "Phase side, calibrated array angle",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "estimate",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": 18.55073045188206,
+                  "forward_ft": 13.798997810955555,
+                  "right_ft": 4.630669762637485,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": 9.694838271144281,
+                  "forward_ft": 14.347386052010263,
+                  "right_ft": 2.451113320910047,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Power ratio outside the trained angular response",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": 15.120625116190805,
+                  "forward_ft": 14.05133433397124,
+                  "right_ft": 3.7967678981368187,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
             },
             "image": "20261209T223246.351244Z-live-wall-range-2cd10-cone-current.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "2773de35e85368bb5d04d936b3b0b5b3e9c1ac2b32be0da02e58fe4b59b91b65"
+            "rgb_sha256": "b7caab604359685b53ad2dede82451f4cc560743486950d44dcebd3f2d7ec81d"
           },
           "stale": {
             "display": {
@@ -626,14 +867,55 @@
               "range_ft": null,
               "forward_ft": null,
               "right_ft": null,
-              "bearing_deg": null
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T223246.351244Z-live-wall-range-2cd10-cone-stale.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
           }
         },
         "raw_identity": {
@@ -650,10 +932,63 @@
       {
         "proof": {
           "status": "complete",
-          "version": "1.6.3",
+          "version": "1.7.0",
           "session": "20261209T223511.863269Z-live-wall-range-fcd51",
           "mode": "recorded calibration",
           "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 18.494426370499156,
+              "models": {
+                "array": {
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "source_sequence": 16
+                },
+                "phase": {
+                  "status": "unavailable",
+                  "reason": "Measured range is outside the phase calibration",
+                  "source_sequence": 16
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "diagnostic",
+                  "range_ft": 18.494426370499156,
+                  "bearing_deg": 14.247279504610463,
+                  "interval_deg": [
+                    -18.43494882292201,
+                    18.43494882292201
+                  ],
+                  "side_supported": null,
+                  "gain_db": 24.974242161390805,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    7.493539113399125,
+                    null,
+                    12.58653573045428,
+                    15.920341529529946
+                  ],
+                  "forward_ft": 17.92558583365782,
+                  "right_ft": 4.551612823382573,
+                  "reason": "Amplitude estimate; side uncertain",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "assumed-center",
+                "source_sequence": 16,
+                "reason": "Phase side unresolved",
+                "point": null
+              }
+            }
+          ],
           "current": {
             "display": {
               "kind": "assumed-center",
@@ -662,14 +997,64 @@
               "range_ft": 18.494426370499156,
               "forward_ft": 18.494426370499156,
               "right_ft": 0.0,
-              "bearing_deg": 0.0
+              "bearing_deg": 0.0,
+              "decision_state": "assumed-center",
+              "reason": "Phase side unresolved",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Measured range is outside the phase calibration",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "diagnostic",
+                  "reason": "Amplitude estimate; side uncertain",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 18.494426370499156,
+                  "bearing_deg": 14.247279504610463,
+                  "forward_ft": 17.92558583365782,
+                  "right_ft": 4.551612823382573,
+                  "interval_deg": [
+                    -18.43494882292201,
+                    18.43494882292201
+                  ],
+                  "gain_db": 24.974242161390805
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T223511.863269Z-live-wall-range-fcd51-cone-current.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "f4dcb943092700a346077ab31c572f32e53d8e86a1c800ae5f65582a26455065"
+            "rgb_sha256": "0d1dd64f472aca5a4b998e704dfb3c63080a916bfd43cb01e390be8f49c68527"
           },
           "stale": {
             "display": {
@@ -679,14 +1064,55 @@
               "range_ft": null,
               "forward_ft": null,
               "right_ft": null,
-              "bearing_deg": null
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T223511.863269Z-live-wall-range-fcd51-cone-stale.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
           }
         },
         "raw_identity": {
@@ -703,10 +1129,60 @@
       {
         "proof": {
           "status": "complete",
-          "version": "1.6.3",
+          "version": "1.7.0",
           "session": "20261209T223815.348027Z-live-wall-range-d89bd",
           "mode": "recorded calibration",
           "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 18.049681196071987,
+              "models": {
+                "array": {
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "source_sequence": 16
+                },
+                "phase": {
+                  "status": "unavailable",
+                  "reason": "Measured range is outside the phase calibration",
+                  "source_sequence": 16
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "unavailable",
+                  "range_ft": 18.049681196071987,
+                  "bearing_deg": null,
+                  "interval_deg": null,
+                  "side_supported": null,
+                  "gain_db": 28.218523152497085,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "forward_ft": null,
+                  "right_ft": null,
+                  "reason": "Power ratio outside the trained angular response",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "assumed-center",
+                "source_sequence": 16,
+                "reason": "Phase side unresolved",
+                "point": null
+              }
+            }
+          ],
           "current": {
             "display": {
               "kind": "assumed-center",
@@ -715,14 +1191,55 @@
               "range_ft": 18.049681196071987,
               "forward_ft": 18.049681196071987,
               "right_ft": 0.0,
-              "bearing_deg": 0.0
+              "bearing_deg": 0.0,
+              "decision_state": "assumed-center",
+              "reason": "Phase side unresolved",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Measured range is outside the phase calibration",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Power ratio outside the trained angular response",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T223815.348027Z-live-wall-range-d89bd-cone-current.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "821f1dd81142eb42bf794305e16f1db83ca32b91e62f1793a4cec09168a6a593"
+            "rgb_sha256": "aa2775f682788eb18012e68342549e31f31b1d9d0c94b1fc7821ef1f33e1d31b"
           },
           "stale": {
             "display": {
@@ -732,20 +1249,1807 @@
               "range_ft": null,
               "forward_ft": null,
               "right_ft": null,
-              "bearing_deg": null
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
             },
             "image": "20261209T223815.348027Z-live-wall-range-d89bd-cone-stale.png",
             "size": [
               1176,
               572
             ],
-            "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
           }
         },
         "raw_identity": {
           "sha256": "7fe3e1b7997f59fee8327327dfe1472c739b6aeff457e59aa8fef3919b6c6a66",
           "files": 77,
           "bytes": 17469138
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225127.282542Z-live-wall-range-856c9",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 13.665764476718504,
+              "models": {
+                "array": {
+                  "status": "estimate",
+                  "bearing_deg": 18.92904517078499,
+                  "forward_ft": 12.926734044585501,
+                  "right_ft": 4.4331327155517855,
+                  "range_ft": 13.665764476718504,
+                  "group_span_deg": [
+                    18.92904517078499,
+                    19.09517290861813
+                  ],
+                  "in_family": 4,
+                  "range_domain_ft": [
+                    5.97802646162037,
+                    19.510986769189813
+                  ],
+                  "sector_deg": [
+                    -17.508251936444793,
+                    18.94281350422672
+                  ],
+                  "qualified": false,
+                  "median_deg": 18.92904517078499,
+                  "at_sector_edge": false,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "model_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "branch": "mesh",
+                  "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "registered": false
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": -2.7662263960874167,
+                  "range_ft": 13.665764476718504,
+                  "forward_ft": 13.649840565321751,
+                  "right_ft": -0.6595235207618876,
+                  "group_span_deg": [
+                    -3.017472112469283,
+                    -2.349195408688405
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "diagnostic",
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 13.226918951965242,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "side_supported": null,
+                  "gain_db": 24.601371074840554,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    16.330901691569412,
+                    10.588762508926536,
+                    13.033602629515046,
+                    13.420388704177238
+                  ],
+                  "forward_ft": 13.303232389039854,
+                  "right_ft": 3.1268397362740505,
+                  "reason": "Amplitude estimate; side uncertain",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 0.0,
+                  "forward_ft": 13.665764476718504,
+                  "right_ft": 0.0,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Near center: phase and receiver response agree",
+                "point": {
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 0.0,
+                  "forward_ft": 13.665764476718504,
+                  "right_ft": 0.0,
+                  "status": "near-center",
+                  "reason": "Near center: phase and receiver response agree",
+                  "phase_bearing_deg": -2.7662263960874167,
+                  "center_band_deg": 7.0
+                }
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "range_ft": 13.665764476718504,
+                "bearing_deg": 0.0,
+                "forward_ft": 13.665764476718504,
+                "right_ft": 0.0,
+                "status": "near-center",
+                "reason": "Near center: phase and receiver response agree",
+                "phase_bearing_deg": -2.7662263960874167,
+                "center_band_deg": 7.0
+              },
+              "age": 0.0,
+              "range_ft": 13.665764476718504,
+              "forward_ft": 13.665764476718504,
+              "right_ft": 0.0,
+              "bearing_deg": 0.0,
+              "decision_state": "resolved",
+              "reason": "Near center: phase and receiver response agree",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "estimate",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 18.92904517078499,
+                  "forward_ft": 12.926734044585501,
+                  "right_ft": 4.4331327155517855,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": -2.7662263960874167,
+                  "forward_ft": 13.649840565321751,
+                  "right_ft": -0.6595235207618876,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "diagnostic",
+                  "reason": "Amplitude estimate; side uncertain",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 13.226918951965242,
+                  "forward_ft": 13.303232389039854,
+                  "right_ft": 3.1268397362740505,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "gain_db": 24.601371074840554
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.665764476718504,
+                  "bearing_deg": 0.0,
+                  "forward_ft": 13.665764476718504,
+                  "right_ft": 0.0,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
+            },
+            "image": "20261209T225127.282542Z-live-wall-range-856c9-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "6e65c580e73cdbdf44cd2c7b695c737be00b7c4423ac53a961402b4ae1fc9003"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225127.282542Z-live-wall-range-856c9-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "e417e81fd3b70fb5d8024bb95a01f233df9fbd7be285c0c51238bcacf3360160",
+          "files": 77,
+          "bytes": 17469666
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225309.282358Z-live-wall-range-22243",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 14.555254825572835,
+              "models": {
+                "array": {
+                  "status": "estimate",
+                  "bearing_deg": -17.87810161388509,
+                  "forward_ft": 13.852407853155135,
+                  "right_ft": -4.468359845313183,
+                  "range_ft": 14.555254825572835,
+                  "group_span_deg": [
+                    -18.888733293489377,
+                    -3.719423888410483
+                  ],
+                  "in_family": 3,
+                  "range_domain_ft": [
+                    5.97802646162037,
+                    19.510986769189813
+                  ],
+                  "sector_deg": [
+                    -19.177030253251417,
+                    19.65382405805331
+                  ],
+                  "qualified": false,
+                  "median_deg": -15.745598238678753,
+                  "at_sector_edge": false,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "model_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "branch": "mesh",
+                  "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                  "reason": "Same-side centroid with substantial group-to-group scatter",
+                  "registered": false
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": -2.8962209884754637,
+                  "range_ft": 14.555254825572835,
+                  "forward_ft": 14.536663281117528,
+                  "right_ft": -0.7354343538145554,
+                  "group_span_deg": [
+                    -3.7732923053864402,
+                    0.6832356678038679
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "unavailable",
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": null,
+                  "interval_deg": null,
+                  "side_supported": null,
+                  "gain_db": 17.688876427019313,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "forward_ft": null,
+                  "right_ft": null,
+                  "reason": "Power ratio outside the trained angular response",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": -15.945395900922854,
+                  "forward_ft": 13.995226078802933,
+                  "right_ft": -3.9986360225151234,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Phase side, calibrated array angle",
+                "point": {
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": -17.87810161388509,
+                  "forward_ft": 13.852407853155135,
+                  "right_ft": -4.468359845313182,
+                  "status": "estimate",
+                  "reason": "Phase side, calibrated array angle"
+                }
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "range_ft": 14.555254825572835,
+                "bearing_deg": -17.87810161388509,
+                "forward_ft": 13.852407853155135,
+                "right_ft": -4.468359845313182,
+                "status": "estimate",
+                "reason": "Phase side, calibrated array angle"
+              },
+              "age": 0.0,
+              "range_ft": 14.555254825572835,
+              "forward_ft": 13.852407853155135,
+              "right_ft": -4.468359845313182,
+              "bearing_deg": -17.87810161388509,
+              "decision_state": "resolved",
+              "reason": "Phase side, calibrated array angle",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "estimate",
+                  "reason": "Same-side centroid with substantial group-to-group scatter",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": -17.87810161388509,
+                  "forward_ft": 13.852407853155135,
+                  "right_ft": -4.468359845313183,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": -2.8962209884754637,
+                  "forward_ft": 14.536663281117528,
+                  "right_ft": -0.7354343538145554,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Power ratio outside the trained angular response",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.555254825572835,
+                  "bearing_deg": -15.945395900922854,
+                  "forward_ft": 13.995226078802933,
+                  "right_ft": -3.9986360225151234,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
+            },
+            "image": "20261209T225309.282358Z-live-wall-range-22243-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "ad6c71deb19e17ff4441d5798028024970b3afc5cbce02f417245e5c7fb3f6e1"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225309.282358Z-live-wall-range-22243-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "3934e854151bb4a92edf434fd2f1c23fe0f6b59de6c5a15fb553e79b83435406",
+          "files": 77,
+          "bytes": 17469909
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225503.620106Z-live-wall-range-366ee",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 13.792834526554838,
+              "models": {
+                "array": {
+                  "status": "estimate",
+                  "bearing_deg": 19.002349767092262,
+                  "forward_ft": 13.041197083073245,
+                  "right_ft": 4.491042520102108,
+                  "range_ft": 13.792834526554838,
+                  "group_span_deg": [
+                    18.90145407291026,
+                    19.09517290861813
+                  ],
+                  "in_family": 3,
+                  "range_domain_ft": [
+                    5.97802646162037,
+                    19.510986769189813
+                  ],
+                  "sector_deg": [
+                    -17.746648838845744,
+                    19.04438644048766
+                  ],
+                  "qualified": false,
+                  "median_deg": 19.002349767092262,
+                  "at_sector_edge": false,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "model_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "branch": "mesh",
+                  "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "registered": false
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": 14.785965609810962,
+                  "range_ft": 13.792834526554838,
+                  "forward_ft": 13.336097639888056,
+                  "right_ft": 3.5200545473465974,
+                  "group_span_deg": [
+                    11.002277629218256,
+                    15.413612951513032
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "unavailable",
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": null,
+                  "interval_deg": null,
+                  "side_supported": null,
+                  "gain_db": 27.49636605281134,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "forward_ft": null,
+                  "right_ft": null,
+                  "reason": "Power ratio outside the trained angular response",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": 15.945395900922854,
+                  "forward_ft": 13.262140703129653,
+                  "right_ft": 3.789183058037043,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Phase side, calibrated array angle",
+                "point": {
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": 19.002349767092262,
+                  "forward_ft": 13.041197083073245,
+                  "right_ft": 4.491042520102109,
+                  "status": "estimate",
+                  "reason": "Phase side, calibrated array angle"
+                }
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "range_ft": 13.792834526554838,
+                "bearing_deg": 19.002349767092262,
+                "forward_ft": 13.041197083073245,
+                "right_ft": 4.491042520102109,
+                "status": "estimate",
+                "reason": "Phase side, calibrated array angle"
+              },
+              "age": 0.0,
+              "range_ft": 13.792834526554838,
+              "forward_ft": 13.041197083073245,
+              "right_ft": 4.491042520102109,
+              "bearing_deg": 19.002349767092262,
+              "decision_state": "resolved",
+              "reason": "Phase side, calibrated array angle",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "estimate",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": 19.002349767092262,
+                  "forward_ft": 13.041197083073245,
+                  "right_ft": 4.491042520102108,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": 14.785965609810962,
+                  "forward_ft": 13.336097639888056,
+                  "right_ft": 3.5200545473465974,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Power ratio outside the trained angular response",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.792834526554838,
+                  "bearing_deg": 15.945395900922854,
+                  "forward_ft": 13.262140703129653,
+                  "right_ft": 3.789183058037043,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
+            },
+            "image": "20261209T225503.620106Z-live-wall-range-366ee-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "1b63669ee31d2e7bc9d8db5d07571ec21ddffe0bd41002dbcd4f01ca72046b87"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225503.620106Z-live-wall-range-366ee-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "0def981159024e6a3a2b3ee7fc5eec8a3db7978e87b7f27012a9af88dad158eb",
+          "files": 77,
+          "bytes": 17469939
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225557.671951Z-live-wall-range-19098",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 13.348089352127673,
+              "models": {
+                "array": {
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "source_sequence": 16
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": -3.401592756186739,
+                  "range_ft": 13.348089352127673,
+                  "forward_ft": 13.324572406524778,
+                  "right_ft": -0.7919971816001715,
+                  "group_span_deg": [
+                    -4.399335274349722,
+                    -2.0578351770317633
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "diagnostic",
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": 6.234636278729578,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "side_supported": null,
+                  "gain_db": 23.768124439501992,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    0.03779782092637401,
+                    10.089012755394913,
+                    5.575229288990656,
+                    6.894873429936605
+                  ],
+                  "forward_ft": 13.26914200913577,
+                  "right_ft": 1.449606737626621,
+                  "reason": "Amplitude estimate; side uncertain",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": -1.9220915401031125,
+                  "forward_ft": 13.34057915650453,
+                  "right_ft": -0.44770204536164876,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Near center: phase and receiver response agree",
+                "point": {
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": 0.0,
+                  "forward_ft": 13.348089352127673,
+                  "right_ft": 0.0,
+                  "status": "near-center",
+                  "reason": "Near center: phase and receiver response agree",
+                  "phase_bearing_deg": -3.401592756186739,
+                  "center_band_deg": 7.0
+                }
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "range_ft": 13.348089352127673,
+                "bearing_deg": 0.0,
+                "forward_ft": 13.348089352127673,
+                "right_ft": 0.0,
+                "status": "near-center",
+                "reason": "Near center: phase and receiver response agree",
+                "phase_bearing_deg": -3.401592756186739,
+                "center_band_deg": 7.0
+              },
+              "age": 0.0,
+              "range_ft": 13.348089352127673,
+              "forward_ft": 13.348089352127673,
+              "right_ft": 0.0,
+              "bearing_deg": 0.0,
+              "decision_state": "resolved",
+              "reason": "Near center: phase and receiver response agree",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": -3.401592756186739,
+                  "forward_ft": 13.324572406524778,
+                  "right_ft": -0.7919971816001715,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "diagnostic",
+                  "reason": "Amplitude estimate; side uncertain",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": 6.234636278729578,
+                  "forward_ft": 13.26914200913577,
+                  "right_ft": 1.449606737626621,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "gain_db": 23.768124439501992
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.348089352127673,
+                  "bearing_deg": -1.9220915401031125,
+                  "forward_ft": 13.34057915650453,
+                  "right_ft": -0.44770204536164876,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
+            },
+            "image": "20261209T225557.671951Z-live-wall-range-19098-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "f15fd6a39dbd7686bc682a8871ab0c59247744936eaefb9e58719c91b3794a24"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225557.671951Z-live-wall-range-19098-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "aeee1128b1fadd6f3af881a543262f5983e8ae50ced564678383be50353f168f",
+          "files": 77,
+          "bytes": 17469909
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225655.286318Z-live-wall-range-ecf90",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 14.237579700982003,
+              "models": {
+                "array": {
+                  "status": "estimate",
+                  "bearing_deg": 19.006427922408605,
+                  "forward_ft": 13.461375966914952,
+                  "right_ft": 4.6368127867296245,
+                  "range_ft": 14.237579700982003,
+                  "group_span_deg": [
+                    18.019962344749885,
+                    19.37062243293596
+                  ],
+                  "in_family": 3,
+                  "range_domain_ft": [
+                    5.97802646162037,
+                    19.510986769189813
+                  ],
+                  "sector_deg": [
+                    -18.58103799724905,
+                    19.399891717400955
+                  ],
+                  "qualified": false,
+                  "median_deg": 19.006427922408605,
+                  "at_sector_edge": false,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "model_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "branch": "mesh",
+                  "branch_id": "548a373b539aed6228d56a5b7a695a7366397d431f148a964dd94e2b5c7422e0",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "registered": false
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": 10.192715035187597,
+                  "range_ft": 14.237579700982003,
+                  "forward_ft": 14.012883866003058,
+                  "right_ft": 2.519476433651633,
+                  "group_span_deg": [
+                    9.650518931205061,
+                    10.961195446041646
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "unavailable",
+                  "range_ft": 14.237579700982003,
+                  "bearing_deg": null,
+                  "interval_deg": null,
+                  "side_supported": null,
+                  "gain_db": 28.81268993468821,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "forward_ft": null,
+                  "right_ft": null,
+                  "reason": "Power ratio outside the trained angular response",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "resolved",
+                "source_sequence": 16,
+                "reason": "Phase side, calibrated array angle",
+                "point": {
+                  "range_ft": 14.237579700982003,
+                  "bearing_deg": 19.006427922408605,
+                  "forward_ft": 13.46137596691495,
+                  "right_ft": 4.636812786729628,
+                  "status": "estimate",
+                  "reason": "Phase side, calibrated array angle"
+                }
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "point",
+              "point": {
+                "range_ft": 14.237579700982003,
+                "bearing_deg": 19.006427922408605,
+                "forward_ft": 13.46137596691495,
+                "right_ft": 4.636812786729628,
+                "status": "estimate",
+                "reason": "Phase side, calibrated array angle"
+              },
+              "age": 0.0,
+              "range_ft": 14.237579700982003,
+              "forward_ft": 13.46137596691495,
+              "right_ft": 4.636812786729628,
+              "bearing_deg": 19.006427922408605,
+              "decision_state": "resolved",
+              "reason": "Phase side, calibrated array angle",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "estimate",
+                  "reason": "At least three disjoint groups agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.237579700982003,
+                  "bearing_deg": 19.006427922408605,
+                  "forward_ft": 13.461375966914952,
+                  "right_ft": 4.6368127867296245,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 14.237579700982003,
+                  "bearing_deg": 10.192715035187597,
+                  "forward_ft": 14.012883866003058,
+                  "right_ft": 2.519476433651633,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Power ratio outside the trained angular response",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Outside the measured 14 ft power-ratio calibration",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225655.286318Z-live-wall-range-ecf90-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "4375e70fc8aa420383a2e8948ece926c8ab1842fb580dc5ed677e7d01b3665f9"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225655.286318Z-live-wall-range-ecf90-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "04cbb48e89de7410609a158c9c43102f33870d1417433717609a521e66ce99ff",
+          "files": 77,
+          "bytes": 17469696
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T225753.598375Z-live-wall-range-56d77",
+          "mode": "recorded calibration",
+          "windows": 16,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": 13.475159401964005,
+              "models": {
+                "array": {
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "source_sequence": 16
+                },
+                "phase": {
+                  "status": "estimate",
+                  "bearing_deg": -11.701146924411539,
+                  "range_ft": 13.475159401964005,
+                  "forward_ft": 13.195128760587808,
+                  "right_ft": -2.7328552650748574,
+                  "group_span_deg": [
+                    -12.61536799402082,
+                    -9.464595680710197
+                  ],
+                  "in_family": 4,
+                  "source_sequence": 16,
+                  "continuity_epoch": 1,
+                  "range_domain_ft": [
+                    12.881116992405627,
+                    16.35646270857638
+                  ],
+                  "sector_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "model_id": "7fd47c10e584e165301198634a8e9bdeac6c238367ad7687ddc5a0aca66b5208",
+                  "snapshot_id": "3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "qualified": false,
+                  "registered": false,
+                  "reason": "Three or more independent phase bearings agree within 5 degrees"
+                },
+                "amplitude": {
+                  "profile_id": "4189e7fefb575fbedaeeca4d988e074ae699d93b82d955fc59525c4a79e91c76",
+                  "range_profile_id": "007c1bcc974dcf622b02cf93c9d8ba2f1af6da2b458e0b142f1e73a7fa44fc1e",
+                  "status": "diagnostic",
+                  "range_ft": 13.475159401964005,
+                  "bearing_deg": -18.595431539278373,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "side_supported": null,
+                  "gain_db": 20.804928709251904,
+                  "strong_groups": 4,
+                  "group_degrees": [
+                    -13.112726874624043,
+                    null,
+                    -19.537801507943627,
+                    -17.658248341804317
+                  ],
+                  "forward_ft": 12.77167306228309,
+                  "right_ft": -4.297009203910481,
+                  "reason": "Amplitude estimate; side uncertain",
+                  "source_sequence": 16
+                },
+                "local_amplitude": {
+                  "range_ft": 13.475159401964005,
+                  "bearing_deg": -8.757442807341265,
+                  "forward_ft": 13.318062504583029,
+                  "right_ft": -2.051616931193183,
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "source_sequence": 16
+                }
+              },
+              "decision": {
+                "state": "assumed-center",
+                "source_sequence": 16,
+                "reason": "Phase favors left; array angle unresolved",
+                "point": null
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "assumed-center",
+              "point": null,
+              "age": null,
+              "range_ft": 13.475159401964005,
+              "forward_ft": 13.475159401964005,
+              "right_ft": 0.0,
+              "bearing_deg": 0.0,
+              "decision_state": "assumed-center",
+              "reason": "Phase favors left; array angle unresolved",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups support a unique bearing on the measured response curve",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "estimate",
+                  "reason": "Three or more independent phase bearings agree within 5 degrees",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.475159401964005,
+                  "bearing_deg": -11.701146924411539,
+                  "forward_ft": 13.195128760587808,
+                  "right_ft": -2.7328552650748574,
+                  "interval_deg": null,
+                  "gain_db": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "diagnostic",
+                  "reason": "Amplitude estimate; side uncertain",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.475159401964005,
+                  "bearing_deg": -18.595431539278373,
+                  "forward_ft": 12.77167306228309,
+                  "right_ft": -4.297009203910481,
+                  "interval_deg": [
+                    -19.65382405805331,
+                    19.65382405805331
+                  ],
+                  "gain_db": 20.804928709251904
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "diagnostic",
+                  "reason": "Local interpolation at the 14 ft marks",
+                  "drawable": true,
+                  "side_supported": null,
+                  "range_ft": 13.475159401964005,
+                  "bearing_deg": -8.757442807341265,
+                  "forward_ft": 13.318062504583029,
+                  "right_ft": -2.051616931193183,
+                  "interval_deg": null,
+                  "gain_db": null
+                }
+              ]
+            },
+            "image": "20261209T225753.598375Z-live-wall-range-56d77-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "ccddc7634b3724ec0c27e5848dc1a042fc0a62e8e96446c4c7efa9b3b89e18f7"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 16,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T225753.598375Z-live-wall-range-56d77-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "8ff06c42abadf834e171bc118239259fe2cfd73db58b198612647743f3742873",
+          "files": 77,
+          "bytes": 17469711
+        },
+        "launcher": {
+          "appcontainer": 1,
+          "capability_count": 0,
+          "exit_code": 0
+        }
+      },
+      {
+        "proof": {
+          "status": "complete",
+          "version": "1.7.0",
+          "session": "20261209T230143.803914Z-live-wall-range-ed682",
+          "mode": "recorded calibration",
+          "windows": 48,
+          "blocks": [
+            {
+              "sequence": 16,
+              "range_ft": null,
+              "models": {},
+              "decision": {
+                "state": "no-range",
+                "source_sequence": 16,
+                "reason": "Fewer than three groups meet 6 dB on both receivers",
+                "point": null
+              }
+            },
+            {
+              "sequence": 32,
+              "range_ft": null,
+              "models": {},
+              "decision": {
+                "state": "no-range",
+                "source_sequence": 32,
+                "reason": "Fewer than three groups meet 6 dB on both receivers",
+                "point": null
+              }
+            },
+            {
+              "sequence": 48,
+              "range_ft": null,
+              "models": {},
+              "decision": {
+                "state": "no-range",
+                "source_sequence": 48,
+                "reason": "Fewer than three groups meet 6 dB on both receivers",
+                "point": null
+              }
+            }
+          ],
+          "current": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Fewer than three groups meet 6 dB on both receivers",
+              "source_sequence": 48,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Fewer than three groups meet 6 dB on both receivers",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T230143.803914Z-live-wall-range-ed682-cone-current.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "795b6b805125b032b8096e49493e4dc72f62729877709f715616868b03155ea1"
+          },
+          "stale": {
+            "display": {
+              "kind": "none",
+              "point": null,
+              "age": null,
+              "range_ft": null,
+              "forward_ft": null,
+              "right_ft": null,
+              "bearing_deg": null,
+              "decision_state": "no-range",
+              "reason": "Awaiting fresh radar",
+              "source_sequence": 48,
+              "models": [
+                {
+                  "source": "array",
+                  "label": "Array",
+                  "color": "#b6b5ff",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "phase",
+                  "label": "Phase",
+                  "color": "#86e4d4",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "amplitude",
+                  "label": "RX power",
+                  "color": "#ee98c1",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                },
+                {
+                  "source": "local_amplitude",
+                  "label": "Local power",
+                  "color": "#b6dc7a",
+                  "status": "unavailable",
+                  "reason": "Awaiting a current estimate",
+                  "drawable": false,
+                  "side_supported": null
+                }
+              ]
+            },
+            "image": "20261209T230143.803914Z-live-wall-range-ed682-cone-stale.png",
+            "size": [
+              1176,
+              572
+            ],
+            "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+          }
+        },
+        "raw_identity": {
+          "sha256": "7888083dee66dc738f740af9c7c0a1bf1346d6945b04807b37152056d66d0602",
+          "files": 205,
+          "bytes": 43481095
         },
         "launcher": {
           "appcontainer": 1,
@@ -766,13 +3070,25 @@
           "state": "current",
           "assumed_pixels": 0,
           "point_pixels": 0,
-          "rgb_sha256": "c9aabe410f367660f5a0bc95a7ea091605befbc9905910b7d8295742ba727e1a"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "c6a445b6fd31eccec77181a63ee3682e157f5972ed52ad9d05e926ac937412ca"
         },
         {
           "state": "stale",
           "assumed_pixels": 0,
           "point_pixels": 0,
-          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
         }
       ]
     },
@@ -784,14 +3100,26 @@
         {
           "state": "current",
           "assumed_pixels": 0,
-          "point_pixels": 758,
-          "rgb_sha256": "2773de35e85368bb5d04d936b3b0b5b3e9c1ac2b32be0da02e58fe4b59b91b65"
+          "point_pixels": 764,
+          "method_pixels": {
+            "array": 129,
+            "phase": 162,
+            "amplitude": 0,
+            "local_amplitude": 152
+          },
+          "rgb_sha256": "b7caab604359685b53ad2dede82451f4cc560743486950d44dcebd3f2d7ec81d"
         },
         {
           "state": "stale",
           "assumed_pixels": 0,
           "point_pixels": 0,
-          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
         }
       ]
     },
@@ -804,13 +3132,25 @@
           "state": "current",
           "assumed_pixels": 219,
           "point_pixels": 0,
-          "rgb_sha256": "f4dcb943092700a346077ab31c572f32e53d8e86a1c800ae5f65582a26455065"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 64,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "0d1dd64f472aca5a4b998e704dfb3c63080a916bfd43cb01e390be8f49c68527"
         },
         {
           "state": "stale",
           "assumed_pixels": 0,
           "point_pixels": 0,
-          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
         }
       ]
     },
@@ -823,13 +3163,242 @@
           "state": "current",
           "assumed_pixels": 223,
           "point_pixels": 0,
-          "rgb_sha256": "821f1dd81142eb42bf794305e16f1db83ca32b91e62f1793a4cec09168a6a593"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "aa2775f682788eb18012e68342549e31f31b1d9d0c94b1fc7821ef1f33e1d31b"
         },
         {
           "state": "stale",
           "assumed_pixels": 0,
           "point_pixels": 0,
-          "rgb_sha256": "7411659310a3997b80bbbca470b336630b0d724e83e8eeaa4e4842649988032d"
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-01-center",
+      "session": "20261209T225127.282542Z-live-wall-range-856c9",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 721,
+          "method_pixels": {
+            "array": 140,
+            "phase": 130,
+            "amplitude": 64,
+            "local_amplitude": 152
+          },
+          "rgb_sha256": "6e65c580e73cdbdf44cd2c7b695c737be00b7c4423ac53a961402b4ae1fc9003"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-02-left",
+      "session": "20261209T225309.282358Z-live-wall-range-22243",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 750,
+          "method_pixels": {
+            "array": 130,
+            "phase": 162,
+            "amplitude": 0,
+            "local_amplitude": 126
+          },
+          "rgb_sha256": "ad6c71deb19e17ff4441d5798028024970b3afc5cbce02f417245e5c7fb3f6e1"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-03-right",
+      "session": "20261209T225503.620106Z-live-wall-range-366ee",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 729,
+          "method_pixels": {
+            "array": 122,
+            "phase": 152,
+            "amplitude": 0,
+            "local_amplitude": 147
+          },
+          "rgb_sha256": "1b63669ee31d2e7bc9d8db5d07571ec21ddffe0bd41002dbcd4f01ca72046b87"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-04-center",
+      "session": "20261209T225557.671951Z-live-wall-range-19098",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 705,
+          "method_pixels": {
+            "array": 0,
+            "phase": 149,
+            "amplitude": 64,
+            "local_amplitude": 126
+          },
+          "rgb_sha256": "f15fd6a39dbd7686bc682a8871ab0c59247744936eaefb9e58719c91b3794a24"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-05-right",
+      "session": "20261209T225655.286318Z-live-wall-range-ecf90",
+      "display_kind": "point",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 748,
+          "method_pixels": {
+            "array": 140,
+            "phase": 162,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "4375e70fc8aa420383a2e8948ece926c8ab1842fb580dc5ed677e7d01b3665f9"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "middle-06-left",
+      "session": "20261209T225753.598375Z-live-wall-range-56d77",
+      "display_kind": "assumed-center",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 221,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 142,
+            "amplitude": 64,
+            "local_amplitude": 152
+          },
+          "rgb_sha256": "ccddc7634b3724ec0c27e5848dc1a042fc0a62e8e96446c4c7efa9b3b89e18f7"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
+        }
+      ]
+    },
+    {
+      "stage": "empty-48",
+      "session": "20261209T230143.803914Z-live-wall-range-ed682",
+      "display_kind": "none",
+      "pixels": [
+        {
+          "state": "current",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "795b6b805125b032b8096e49493e4dc72f62729877709f715616868b03155ea1"
+        },
+        {
+          "state": "stale",
+          "assumed_pixels": 0,
+          "point_pixels": 0,
+          "method_pixels": {
+            "array": 0,
+            "phase": 0,
+            "amplitude": 0,
+            "local_amplitude": 0
+          },
+          "rgb_sha256": "45b83de8902a57443f3fcc22c870af4d38b7864448ae3c17c2bcefba77f939f5"
         }
       ]
     }

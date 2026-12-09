@@ -84,7 +84,7 @@ class SessionCalibrationTests(unittest.TestCase):
                 store.write(session/'slope-windows'/f'window-{seq:06d}'/'waveform.json',
                             dict(live_range=True,capture_sequence=seq,continuity_epoch=1,condition='triangle318',status='complete'))
             class Replay:
-                def __init__(self,profile,*,combined_profile):
+                def __init__(self,profile,*,combined_profile,cone_profile=None):
                     self.rule=combined_profile
                     self.profile={'settings':{'layout_hash':'layout'},'id':'range'}
                 def feed(self,folder):

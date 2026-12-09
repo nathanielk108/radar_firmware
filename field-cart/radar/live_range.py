@@ -9,11 +9,12 @@ from . import parked_range as parked
 from . import bearing
 from . import paired_range
 from .combined_bearing import CombinedBearing
+from .cone_bearing import LiveConeBearing, decision
 from .target_coordinates import from_polar
 from . import store
 
 class LiveRange:
-    def __init__(self,profile,bearing_profile=None,*,combined_profile=None):
+    def __init__(self,profile,bearing_profile=None,*,combined_profile=None,cone_profile=None):
         if isinstance(profile,(str,Path)):
             saved=parked.load_profile(profile)
             snapshot=Path(profile).with_name('combined-bearing.json')
@@ -25,6 +26,7 @@ class LiveRange:
                 raise ValueError('Parked range profile integrity check failed')
         self.profile=saved
         self.experimental_bearing=CombinedBearing(saved,combined_profile)
+        self.cone_bearing=LiveConeBearing(saved,cone_profile)
         self.bearing_model=None
         self.bearing_note="Bearing calibration needed"
         if bearing_profile is not None:
@@ -64,6 +66,7 @@ class LiveRange:
         self.range_groups.clear()
         self.epoch_window_count=0
         self.experimental_bearing.reset()
+        self.cone_bearing.reset()
 
     def _blank(self,path,sequence,epoch):
         return dict(range_ft=self.range_ft.copy(),signed_excess=np.full((2,len(self.range_ft)),np.nan),
@@ -77,7 +80,8 @@ class LiveRange:
                     target_forward_ft=None,target_right_ft=None,target_bearing_deg=None,bearing_interval_deg=None,
                     bearing_signature=None,bearing_profile_id=None,bearing_reason=self.bearing_note,
                     motion_validated=False,strict_estimate_ft=None,amplitude_model_estimate_ft=None,
-                    display_range_ft=None,range_display_status='waiting',
+                    display_range_ft=None,range_display_status='waiting',bearing_models={},
+                    live_cone_decision=decision('waiting','Waiting for fresh receiver windows'),
                     range_consensus=paired_range.aggregate([],self.cell,sequence))
 
     def feed(self,folder,*,sequence=None,epoch=None):
@@ -109,6 +113,7 @@ class LiveRange:
         if self.last_path==path and self.last_frame is not None and epoch==self.epoch:
             return dict(self.last_frame,new_measurement=False,duplicate=True,experimental_bearing_updated=False,
                         experimental_wall_point=None,display_range_ft=None,range_display_status='unresolved',
+                        bearing_models={},live_cone_decision=decision('no-range','Duplicate window'),
                         range_consensus=dict(self.last_frame['range_consensus'],updated=False))
         frame=self._blank(path,sequence,epoch)
         frame['replay_sequence_override']=override
@@ -183,6 +188,14 @@ class LiveRange:
         except (OSError,ValueError,TypeError,KeyError,IndexError,ArithmeticError) as error:
             self.experimental_bearing.reset()
             frame.update(experimental_wall_point=None,experimental_bearing_reason=f"Prediction unavailable · {error}")
+        try:
+            models,pick=self.cone_bearing.feed(path,frame,self.experimental_bearing)
+            frame.update(bearing_models=models,live_cone_decision=pick,cone_model_profile_id=self.cone_bearing.profile['id'])
+        except (OSError,ValueError,TypeError,KeyError,IndexError,ArithmeticError) as error:
+            self.cone_bearing.reset()
+            radius=frame['range_consensus'].get('range_ft')
+            frame.update(bearing_models={},live_cone_decision=decision('assumed-center' if radius is not None else 'no-range',
+                f'Bearing comparison unavailable · {error}',sequence))
         frame['processing_s']=time.perf_counter()-started
         self.last_frame=frame
         self.last_path=path

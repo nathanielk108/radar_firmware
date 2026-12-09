@@ -3,7 +3,8 @@ import unittest
 
 from PIL import ImageColor
 
-from radar.cone_view import ASSUMED, cart_pixel, cone_display, current_return, polar_pixel, render_cone
+from radar.cone_view import (ASSUMED, MODEL_STYLES, TARGET, cart_pixel, cone_display, current_return,
+                             model_plot_geometry, polar_pixel, render_cone)
 from radar.live_range_view import RangeHistory
 from test_live_range_view import frame
 
@@ -21,6 +22,66 @@ def sample(sequence, point=False, **fields):
 
 
 class ConeTests(unittest.TestCase):
+    @staticmethod
+    def modern_frame(state='resolved',sequence=16,source=16,status='estimate'):
+        def pt(angle):
+            a=math.radians(angle)
+            return dict(status='estimate',range_ft=10.,bearing_deg=angle,forward_ft=10*math.cos(a),
+                        right_ft=10*math.sin(a),source_sequence=source)
+        raw=sample(sequence,point=True,range_display_status='consensus')
+        raw['bearing_models']={k:pt(a) for k,a in zip(MODEL_STYLES,(-20,-9,6,20))}
+        selected=dict(pt(0 if status=='near-center' else -15),status=status)
+        raw['live_cone_decision']=dict(state=state,reason='Test fixture',source_sequence=source,
+                                     point=selected if state=='resolved' else None)
+        return raw
+
+    def test_current_policy_supersedes_legacy_location_and_draws_four_sources(self):
+        h=RangeHistory()
+        h.push(self.modern_frame())
+        selected=cone_display(h)
+        self.assertEqual(selected['bearing_deg'],-15)
+        self.assertEqual([r['source'] for r in selected['models']],list(MODEL_STYLES))
+        self.assertEqual([r['status'] for r in selected['models']],['estimate','estimate','diagnostic','diagnostic'])
+        for size in ((460,300),(730,350),(1100,545)):
+            with self.subTest(size=size):
+                img=render_cone(h,size)
+                origin,scale,right,pad=model_plot_geometry(size)
+                for row in selected['models']:
+                    x,y=cart_pixel(origin,scale,row['forward_ft'],row['right_ft'])
+                    local=img.crop((x-16,y-16,x+17,y+17))
+                    self.assertIn(ImageColor.getrgb(row['color']),{c for _,c in local.getcolors(local.width*local.height)})
+                    rail=img.crop((right+pad,42,size[0],size[1]-22))
+                    self.assertIn(ImageColor.getrgb(row['color']),{c for _,c in rail.getcolors(rail.width*rail.height)})
+                self.assertEqual(img.getpixel(polar_pixel(origin,scale,10,-15)),ImageColor.getrgb(TARGET))
+
+    def test_near_center_and_unresolved_assumption_are_distinct(self):
+        for state,rawstatus,kind,color in [('resolved','near-center','point',TARGET),
+                                           ('assumed-center','estimate','assumed-center',ASSUMED)]:
+            h=RangeHistory()
+            h.push(self.modern_frame(state,status=rawstatus))
+            self.assertEqual(cone_display(h)['kind'],kind)
+            origin,scale,_,_=model_plot_geometry((1100,545))
+            self.assertEqual(render_cone(h).getpixel(polar_pixel(origin,scale,10,0)),ImageColor.getrgb(color))
+
+    def test_modern_waits_and_rejects_stale_evidence_at_every_output(self):
+        h=RangeHistory()
+        for state,seq in [('waiting',16),('no-range',16),('resolved',20)]:
+            h.push(self.modern_frame(state,sequence=seq))
+            d=cone_display(h)
+            self.assertEqual(d['kind'],'none')
+            self.assertTrue(all(not r['drawable'] for r in d['models']))
+        h.reset()
+        h.push(self.modern_frame(sequence=19))
+        self.assertEqual(cone_display(h)['kind'],'point')
+        h.mode='Paused'
+        self.assertEqual(cone_display(h)['kind'],'none')
+        self.assertFalse(any(r['drawable'] for r in cone_display(h)['models']))
+        f=self.modern_frame()
+        f['bearing_models']['phase'].update(right_ft=float('nan'))
+        h.reset()
+        h.push(f)
+        self.assertFalse(cone_display(h)['models'][1]['drawable'])
+
     def test_unresolved_range_is_drawn_at_its_own_distance(self):
         for radius, status in ((6.,'provisional'), (18.5,'consensus')):
             h=RangeHistory()

@@ -139,6 +139,7 @@ def normalize(frame):
             and frame.get("experimental_bearing_source_sequence") is not None):
         predictor_reason="Waiting for the next independent four-window update"
     return dict(time=clock,energy=energy,reference=reference,common=common,valid=available,clips=clips,calibrated=calibrated,
+                live_cone_decision=frame.get('live_cone_decision'),bearing_models=frame.get('bearing_models') or {},
                 predicted=predicted,prediction_point=point if predicted else None,
                 prediction_reason=predictor_reason,
                 prediction_groups=frame.get("experimental_bearing_groups"),replay=bool(frame.get("replay")),

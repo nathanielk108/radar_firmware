@@ -16,7 +16,8 @@ def predict_recording(session,*,current=False):
             or manifest.get('synthetic') or manifest.get('session') != session.name):
         raise ValueError('Choose a closed physical live range recording.')
     rule,provenance = session_calibration.select(session,current=current)
-    engine = LiveRange(session / 'calibration' / 'parked-range.json',combined_profile=rule)
+    cone,source=session_calibration.select_cone(session,current=current)
+    engine = LiveRange(session / 'calibration' / 'parked-range.json',combined_profile=rule,cone_profile=cone)
     if manifest.get('layout_hash') != engine.profile['settings']['layout_hash']:
         raise ValueError('The antenna layout differs from the recorded range calibration.')
     folders = sorted((session / 'slope-windows').glob('window-*'))[:16]
@@ -56,7 +57,8 @@ def predict_recording(session,*,current=False):
         bearing_deg=point['bearing_deg'] if point else None, forward_ft=point['forward_ft'] if point else None,
         right_ft=point['right_ft'] if point else None, status=point['status'] if point else 'unresolved',
         point=point, diagnostic_position=diagnostic_position(frame) if point is None and range_ft is not None else None,
-        bearing_evidence=evidence, operator_coordinates_used=False,**provenance))
+        bearing_evidence=evidence,bearing_models=frame.get('bearing_models',{}),live_cone_decision=frame.get('live_cone_decision'),
+        cone_model_selection=source,cone_model_profile_id=cone['id'],operator_coordinates_used=False,**provenance))
     result['id'] = store.digest(result)
     return result
 
