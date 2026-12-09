@@ -2,7 +2,9 @@
 #include "console_live.h"
 #include "console_pll.h"
 
+#include "app/motion_usb.h"
 #include "app/radar_run.h"
+#include "app/scope_sweep.h"
 #include "dsp/transform_functions.h"
 #include "platform/fault.h"
 #include "platform/time.h"
@@ -53,7 +55,8 @@ static void reply(const char *format, ...) {
 static bool capture_active(void) {
   return waiting_for_capture || firmware_waveform_active() ||
          chirp_capture_active() || acquisition_active() ||
-         radar_run_status().state == RADAR_RUN_RUNNING || radar_live_active();
+         radar_run_status().state == RADAR_RUN_RUNNING || radar_live_active() ||
+         scope_sweep_active() || motion_usb_active();
 }
 
 static bool format_csv(const chirp_capture_t *capture) {
@@ -358,6 +361,42 @@ static void run_status_command(void) {
         storage_status_name(run.storage_error));
 }
 
+static void scope_command(bool imu_only, const char *first, const char *second) {
+  if (first && !strcmp(first, "stop") && !second) {
+    if (scope_sweep_active())
+      scope_sweep_stop();
+    else if (motion_usb_active())
+      motion_usb_stop();
+    else
+      reply("Scope capture idle");
+    return;
+  }
+  uint32_t count, interval;
+  if (imu_only) {
+    if (second || !parse_unsigned(first, 600000U, &count) || count == 0U) {
+      reply("imu-usb <duration_ms: 1..600000> | imu-usb stop");
+      return;
+    }
+  } else if (!parse_unsigned(first, 64U, &count) || count == 0U ||
+             !parse_unsigned(second, 1000000U, &interval) || interval < 500U ||
+             strtok(NULL, " \t")) {
+    reply("scope-sweep <chirps: 1..64> <interval_us: 500..1000000> | scope-sweep stop");
+    return;
+  }
+  if (capture_active() || csv_size) {
+    reply("Scope capture rejected: busy");
+    return;
+  }
+  if (imu_only) {
+    if (!motion_usb_begin(count))
+      reply("Scope capture rejected: USB or IMUs unavailable");
+  } else {
+    const char *error = scope_sweep_start(count, interval);
+    if (error)
+      reply("Scope capture rejected: %s", error);
+  }
+}
+
 static void run_command(const char *tag, const char *count_arg,
                         radar_run_output_t output) {
   if (output == RADAR_RUN_OUTPUT_SD && !count_arg &&
@@ -471,7 +510,8 @@ static void dispatch(char *command) {
     }
     if (!strcmp(name, "live"))
       console_live_command(count, args, capture_active() || csv_size, reply);
-    else if (radar_live_active() && count && strcmp(args[0], "help") &&
+    else if ((radar_live_active() || scope_sweep_active() || motion_usb_active()) &&
+             count && strcmp(args[0], "help") &&
              strcmp(args[0], "status"))
       reply("RADAR busy");
     else
@@ -480,6 +520,10 @@ static void dispatch(char *command) {
   }
   char *arg = strtok(NULL, " \t");
   char *extra = strtok(NULL, " \t");
+  if (!strcmp(name, "scope-sweep") || !strcmp(name, "imu-usb")) {
+    scope_command(!strcmp(name, "imu-usb"), arg, extra);
+    return;
+  }
   if (!strcmp(name, "help") && !arg) {
     reply("status | power [adc] | rails [5v|on|off] | imu [1|2] | "
           "rf on|off | pll help | g [mV] | c | "
@@ -487,6 +531,7 @@ static void dispatch(char *command) {
           "test adc|stream|dsp|lcd | lcd off | bl [0-100] | echo <text>");
     reply("run <tag> <captures> [chirps [interval_us [gap_ms]]] | run status | run stop");
     reply("run-usb <tag> <captures> [chirps [interval_us [gap_ms]]]");
+    reply("scope-sweep <chirps> <interval_us> | imu-usb <duration_ms> | scope-sweep stop");
     reply("live start | live status | live stop | live help");
     return;
   }

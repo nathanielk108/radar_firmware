@@ -1,6 +1,7 @@
 #include "system/firmware.h"
 
 #include "../services/waveform_internal.h"
+#include "app/motion_usb.h"
 #include "board/board_display.h"
 #include "board/board_freq.h"
 #include "board/board_gain.h"
@@ -11,6 +12,7 @@
 #include "platform/clock.h"
 #include "platform/core.h"
 #include "platform/debug_swo.h"
+#include "platform/i2c.h"
 #include "platform/mpu.h"
 #include "platform/time.h"
 #include "platform/usb.h"
@@ -184,6 +186,9 @@ bool firmware_init(void) {
 
 void firmware_poll(void) {
   motion_poll();
+  /* Long BQ25883 reads span multiple data-ready edges. SPI motion polling
+   * does not access I2C and leaves the DRDY interrupts enabled. */
+  i2c_set_wait_service(motion_usb_active() ? motion_poll : NULL);
   debug_swo_poll();
   if (!usb_ready)
     usb_ready = usb_init();

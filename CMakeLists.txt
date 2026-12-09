@@ -40,6 +40,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Firmware
 set(FIRMWARE_SOURCES
   src/main.c
+  src/app/motion_usb.c
+  src/app/scope_sweep.c
   src/app/radar_run.c
   src/app/range_process.c
   src/app/range_view.c
@@ -152,9 +154,9 @@ if(RADAR_LIVE_DISPLAY_AT_BOOT)
 endif()
 
 set(USB_CHARGE_MAX_INPUT_MA "500" CACHE STRING "Maximum BQ25883 USB input current in mA")
-set_property(CACHE USB_CHARGE_MAX_INPUT_MA PROPERTY STRINGS 500 1500 3000)
-if(NOT USB_CHARGE_MAX_INPUT_MA MATCHES "^(500|1500|3000)$")
-  message(FATAL_ERROR "USB_CHARGE_MAX_INPUT_MA must be 500, 1500 or 3000")
+set_property(CACHE USB_CHARGE_MAX_INPUT_MA PROPERTY STRINGS 500 900 1500 3000)
+if(NOT USB_CHARGE_MAX_INPUT_MA MATCHES "^(500|900|1500|3000)$")
+  message(FATAL_ERROR "USB_CHARGE_MAX_INPUT_MA must be 500, 900, 1500 or 3000")
 endif()
 target_compile_definitions(radar_firmware PRIVATE USB_CHARGE_MAX_INPUT_MA=${USB_CHARGE_MAX_INPUT_MA})
 

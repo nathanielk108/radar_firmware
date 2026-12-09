@@ -142,6 +142,34 @@ static void check_capture_marker(uint16_t chirps) {
   TIM2->CNT = 0U; /* Mimic the timer peripheral reset before the next case. */
 }
 
+static void check_scope_marker(uint16_t chirps) {
+  const board_chirp_timing_t timing = {
+      .first_step_ticks = 300U, .step_period_ticks = 300U,
+      .step_high_ticks = 150U, .end_ticks = 120000U,
+      .reset_ticks = chirps > 1U ? 76500U : 0U,
+      .step_count = 254U, .chirp_count = chirps};
+  /* Leave the ADC timer unconfigured. Scope mode must not touch it. */
+  TIM16->CR1 = 0U;
+  TIM2->DIER = TIM2->CCER = 0U; /* Model TIM2 hardware reset. */
+  assert(board_timer_scope_prepare(&timing));
+  assert(!TIM16->CR1 && !(TIM2->DIER & TIM_DIER_CC4DE) && !(TIM2->CCER & TIM_CCER_CC4E));
+  assert((TIM2->DIER & TIM_DIER_CC2DE) && TIM2->CCR2 == 76350U);
+  assert(LL_TIM_OC_GetMode(TIM2, LL_TIM_CHANNEL_CH2) == LL_TIM_OCMODE_PWM2);
+  assert(LL_DMA_GetPeriphRequest(DMA2, DMA_ADC_START) == LL_DMAMUX1_REQ_TIM2_CH2);
+  assert(LL_DMA_GetDataTransferDirection(DMA2, DMA_ADC_START) == LL_DMA_DIRECTION_PERIPH_TO_MEMORY);
+  assert(DMA2_Stream4->PAR == (uint32_t)(uintptr_t)&TIM5->CNT);
+  assert(DMA2_Stream4->M0AR == (uint32_t)(uintptr_t)marker_us);
+  assert(DMA2_Stream4->NDTR == chirps && board_timer_scope_marker_count() == 0U);
+  for (uint16_t i = 0; i < chirps; ++i) {
+    uint32_t observed = UINT32_MAX - 100U + 500U * i;
+    marker_us[i] = observed;
+    --DMA2_Stream4->NDTR;
+    assert(board_timer_scope_marker_count() == i + 1U);
+    assert(board_timer_scope_marker_us(i) == observed);
+  }
+  assert(board_timer_txdata_stop() && !(TIM2->DIER & TIM_DIER_CC2DE));
+}
+
 /* Model DMA requests using the configured source, destination and circular
  * index. A TIM2 rollover latches ARR before the slave compares request DMA. */
 typedef struct {
@@ -262,6 +290,8 @@ int main(void) {
   check_capture_marker(1U);
   check_capture_marker(2U);
   check_capture_marker(64U);
+  check_scope_marker(1U);
+  check_scope_marker(64U);
   check_symbols(0x2d, 8, 100); /* 00101101 */
   check_symbols(UINT32_C(0x80000001), 32, 1);
   check_symbols(1, 1, UINT16_MAX);

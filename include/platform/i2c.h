@@ -22,6 +22,10 @@ typedef struct {
 
 i2c_status_t i2c_init(const i2c_config_t *config);
 
+/* Optional foreground work between hardware events. The callback must be
+ * bounded and must not issue I2C transactions. NULL restores plain polling. */
+void i2c_set_wait_service(void (*service)(void));
+
 i2c_status_t i2c_write(const i2c_config_t *config, uint8_t address,
                        const uint8_t *data, uint8_t length,
                        uint32_t timeout_ms);

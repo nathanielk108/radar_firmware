@@ -48,6 +48,8 @@ The `c` single-chirp shortcut works without Enter.
 | `save [chirps [interval_us]]` | Save one complete capture to SD. Train limits are 2–64 chirps at intervals of 500–10000 µs. The default interval is 1000 µs. |
 | `run <tag> <captures> [chirps [interval_us [gap_ms]]]` | Record a named sequence of FMCW captures to SD. Use `run status` to check progress and `run stop` to stop. |
 | `run-usb <tag> <captures> [chirps [interval_us [gap_ms]]]` | Stream full frames to the host collector over native USB. Defaults to 64 chirps at 781 µs spacing. |
+| `scope-sweep <chirps> <interval_us>` | Run a finite chirp train for an external oscilloscope and stream both IMUs and the hardware trigger timestamps over USB. |
+| `imu-usb <duration_ms>` | Stream both IMUs over USB for the requested duration, with RF idle. Use `scope-sweep stop` to end either recording early. |
 | `live start`, `live status`, `live stop` | Run the range display and optionally export raw, FFT and distance records. Use `live help` for options. |
 | `sd mount`, `sd test`, `sd eject` | Mount an existing FAT volume, write and read back a new scratch file, or flush and unmount. |
 | `test dsp`, `test adc`, `test stream` | Check the CMSIS-DSP real FFT, a finite ADC-only DMA capture, or one second of continuous ADC DMA with USB and charger tasks active. |
@@ -242,9 +244,10 @@ Copy-Item -LiteralPath .\scripts\field_campaign\Capture-RadarUsbNative.ps1 -Dest
 ADC1 reads CC1 on PF12 and CC2 on PF11 against the board's 3.3 V reference.
 The default charger input limit is 500 mA, including on a source advertising
 3 A. The console reports both `advertised_ma` and the verified
-`input_limit_ma`. To test a higher ceiling on another supply, configure
-CMake with `-DUSB_CHARGE_MAX_INPUT_MA=1500` or `-DUSB_CHARGE_MAX_INPUT_MA=3000`. The firmware also
-limits draw to the qualified advertisement and keeps hardware ILIM enabled.
+`input_limit_ma`. Configure CMake with `-DUSB_CHARGE_MAX_INPUT_MA=900` for a
+900 mA USB input ceiling. On a 1.5 A or 3 A USB-C advertisement this build
+sets a 900 mA limit. A configured default-current USB source gets 500 mA.
+The other supported ceilings are 1500 and 3000 mA. Hardware ILIM remains enabled.
 The Dantona L74A34-2-1-2W is a 7.4 V, 3400 mAh, 2S Li-ion pack. The charger
 uses an 8.2 V ceiling, a 1.0 A nominal fast-charge target and 50 mA precharge
 and termination settings. The 1.0 A target is the lower charger rating in
@@ -451,6 +454,41 @@ to see the reset and dwell. `pll stop` returns pin 6 low.
 For an ADC capture (`c` or a train such as `save 64 781`), the same pin
 rises at the falling edge of the final TXDATA step pulse, 625 ns after the
 final frequency step in the default capture profile.
+
+### Record a sweep with an external oscilloscope
+
+Use the USB logging build for the J1 pin 6 trigger. Arm the oscilloscope
+before issuing the command. For example, select segmented acquisition with
+32 segments and trigger on the rising edge of J1 pin 6. Keep at least 320 µs
+of pretrigger in every segment to see the full programmed ramp. Connect the
+scope signal channel to the IF test point used in your setup.
+
+From the firmware checkout, run the collector on the radar's native USB port.
+The first example records two seconds of motion with RF idle. The second
+starts 32 chirps at 20 ms intervals and records motion throughout the train.
+Choose a fresh output directory for each recording.
+
+```sh
+python scripts/capture_scope_imu.py COM4 --imu-only 2000 -o motion-check
+python scripts/capture_scope_imu.py COM4 --chirps 32 --interval-us 20000 -o sweep-01
+```
+
+On Windows, `py -3` can be used in place of `python`. The collector uses
+pySerial. It writes both sensors' native accelerometer and gyro counts,
+data-ready sequence numbers and microsecond timestamps to `imu.csv`.
+`scope_markers.csv` holds the numbered chirp markers. `session.json` records
+the waveform, scale factors, completion status and loss counters. Check each
+sensor's missed samples, overruns and I/O errors before using the recording
+for motion estimation.
+
+Save the oscilloscope's IF waveform separately. Match the first recorded J1
+pulse to scope segment 1 and check the segment count and spacing before
+pairing later segments. Each marker records the same timer compare that drives
+J1 pin 6 at the **end** of the ramp. DMA reads the MCU's microsecond clock
+at that event, subject to bus latency. The IMU data-ready interrupts use the
+same clock, which wraps every 2³² µs. Use unsigned timestamp differences
+within a run. The scope-sweep command uses the PLL and trigger timer without
+starting the AD4683 acquisition.
 
 ### Program a bench waveform over USB
 

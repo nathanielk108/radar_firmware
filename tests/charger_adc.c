@@ -185,6 +185,21 @@ int main(int argc, char **argv) {
   assert(!ce_high && usb_charge_status().charge_starts == charge_cycles + 1);
 
   mounted = true;
+  cc1_mv = 430; /* Default-current source with an enumerated USB device. */
+  run_for(5);
+  assert(!ce_high && usb_charge_status().advertised_ma == 500U);
+  assert(usb_charge_status().input_limit_ma == 500U && regs[0x03] == 0);
+
+  cc1_mv = 930; /* Require a stable 1.5 A advertisement before increasing. */
+  run_for(15);
+  assert(usb_charge_status().input_limit_ma == 500U && regs[0x03] == 0);
+  run_for(5);
+  const uint16_t expected_ma =
+      USB_CHARGE_MAX_INPUT_MA < 1500U ? USB_CHARGE_MAX_INPUT_MA : 1500U;
+  assert(!ce_high && usb_charge_status().advertised_ma == 1500U);
+  assert(usb_charge_status().input_limit_ma == expected_ma);
+  assert(regs[0x03] == (expected_ma - 500U) / 100U);
+
   cc1_mv = 650; /* In the gap between default and 1.5 A advertisements. */
   run_for(25);
   assert(ce_high == (USB_CHARGE_MAX_INPUT_MA != 500U));

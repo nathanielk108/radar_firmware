@@ -19,6 +19,7 @@
 #define BATTERY_ADC_FRESH_MS 500U
 #define USB_VBUS_PRESENT_MV 4000U
 _Static_assert(USB_CHARGE_MAX_INPUT_MA == 500U ||
+                   USB_CHARGE_MAX_INPUT_MA == 900U ||
                    USB_CHARGE_MAX_INPUT_MA == 1500U ||
                    USB_CHARGE_MAX_INPUT_MA == 3000U,
                "Unsupported charger input-current cap");

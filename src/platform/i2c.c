@@ -4,6 +4,24 @@
 #include "stm32h7xx_ll_i2c.h"
 #include <stdbool.h>
 
+static void (*wait_service)(void);
+static uint32_t last_service_us;
+
+void i2c_set_wait_service(void (*service)(void)) { wait_service = service; }
+
+static bool wait_expired(uint32_t start, uint32_t timeout_ms) {
+  if (time_elapsed_ms(start) >= timeout_ms)
+    return true;
+  /* One slot per 100 us is about one byte on the 100 kHz charger bus.
+   * Use the same original transaction deadline across every service slot. */
+  if (wait_service && time_us() - last_service_us >= 100U) {
+    wait_service();
+    last_service_us = time_us();
+    return time_elapsed_ms(start) >= timeout_ms;
+  }
+  return false;
+}
+
 static bool i2c_enable_clock(I2C_TypeDef *i2c) {
   if (i2c == I2C1)
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_I2C1);
@@ -42,8 +60,7 @@ static void i2c_abort(I2C_TypeDef *i2c) {
   if ((i2c->ISR & I2C_ISR_BUSY) != 0U) {
     i2c->CR2 |= I2C_CR2_STOP;
     uint32_t start = time_ms();
-    while (((i2c->ISR & I2C_ISR_STOPF) == 0U) &&
-           (time_elapsed_ms(start) < 2U)) {
+    while (((i2c->ISR & I2C_ISR_STOPF) == 0U) && !wait_expired(start, 2U)) {
     }
   }
   LL_I2C_Disable(i2c);
@@ -60,7 +77,7 @@ static i2c_status_t i2c_wait(I2C_TypeDef *i2c, uint32_t flag, uint32_t start,
       return error;
     if ((i2c->ISR & flag) != 0U)
       return I2C_STATUS_OK;
-    if (time_elapsed_ms(start) >= timeout_ms)
+    if (wait_expired(start, timeout_ms))
       return I2C_STATUS_TIMEOUT;
   }
 }
@@ -75,7 +92,7 @@ static i2c_status_t i2c_begin(const i2c_config_t *config, uint8_t address,
   if ((i2c->CR1 & I2C_CR1_PE) == 0U)
     return I2C_STATUS_INVALID_ARGUMENT;
   while ((i2c->ISR & I2C_ISR_BUSY) != 0U) {
-    if (time_elapsed_ms(start) >= timeout_ms)
+    if (wait_expired(start, timeout_ms))
       return I2C_STATUS_TIMEOUT;
   }
   i2c_clear_flags(i2c);

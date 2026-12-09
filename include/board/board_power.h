@@ -4,6 +4,9 @@
 
 void board_power_init(void);
 void board_rf_power_on(void);
+/* Foreground only. Service already-initialized tasks while rails settle.
+ * The callback must leave the rail requests alone. */
+void board_rf_power_on_serviced(void (*service)(void));
 void board_rf_power_off(void);
 void board_lcd_power_enable(bool enable);
 void board_aux_power_enable(bool enable_5v, bool enable_15v);

@@ -2,6 +2,7 @@
 #include "board/board_gpio.h"
 #include "board/board_pins.h"
 #include "platform/time.h"
+#include <stddef.h>
 
 #define RF_RAIL_SETTLE_MS 200U
 
@@ -44,7 +45,21 @@ bool board_power_15v_enabled(void) {
   return LL_GPIO_IsOutputPinSet(RF_15V_EN_PORT, 1UL << RF_15V_EN_PIN);
 }
 
-static void apply_power_requests(void) {
+static void settle_rail(uint32_t started, void (*service)(void)) {
+  uint32_t elapsed = time_elapsed_ms(started);
+  if (elapsed >= RF_RAIL_SETTLE_MS)
+    return;
+  if (!service) {
+    time_delay_ms(RF_RAIL_SETTLE_MS - elapsed);
+    return;
+  }
+  do {
+    service();
+    time_delay_ms(1U);
+  } while (!time_expired(started, RF_RAIL_SETTLE_MS));
+}
+
+static void apply_power_requests(void (*service)(void)) {
   bool need_15v = rf_power || manual_15v;
   bool need_5v = need_15v || lcd_power || manual_5v;
 
@@ -60,33 +75,35 @@ static void apply_power_requests(void) {
     five_volt_started_ms = time_ms();
   }
   if (need_15v && !board_power_15v_enabled()) {
-    uint32_t elapsed = time_elapsed_ms(five_volt_started_ms);
-    if (elapsed < RF_RAIL_SETTLE_MS)
-      time_delay_ms(RF_RAIL_SETTLE_MS - elapsed);
+    settle_rail(five_volt_started_ms, service);
     LL_GPIO_SetOutputPin(RF_15V_EN_PORT, 1UL << RF_15V_EN_PIN);
-    time_delay_ms(RF_RAIL_SETTLE_MS);
+    settle_rail(time_ms(), service);
   }
 }
 
 void board_rf_power_on(void) {
+  board_rf_power_on_serviced(NULL);
+}
+
+void board_rf_power_on_serviced(void (*service)(void)) {
   rf_power = true;
-  apply_power_requests();
+  apply_power_requests(service);
 }
 
 void board_rf_power_off(void) {
   rf_power = false;
-  apply_power_requests();
+  apply_power_requests(NULL);
 }
 
 void board_lcd_power_enable(bool enable) {
   lcd_power = enable;
-  apply_power_requests();
+  apply_power_requests(NULL);
 }
 
 void board_aux_power_enable(bool enable_5v, bool enable_15v) {
   manual_5v = enable_5v;
   manual_15v = enable_15v;
-  apply_power_requests();
+  apply_power_requests(NULL);
 }
 
 bool board_efuse_power_good(void) {

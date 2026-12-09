@@ -1,4 +1,6 @@
+#include "app/motion_usb.h"
 #include "app/radar_run.h"
+#include "app/scope_sweep.h"
 #include "platform/debug_swo.h"
 #include "services/recording.h"
 #include "stm32h7xx.h"
@@ -24,6 +26,8 @@ int main(void) {
     firmware_poll();
     console_poll();
     radar_run_poll();
+    scope_sweep_poll();
+    motion_usb_poll();
     recording_task();
   }
 }
