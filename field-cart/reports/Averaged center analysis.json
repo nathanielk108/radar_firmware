@@ -1,0 +1,212 @@
+{
+  "method": "Equal-weight visit means. Subtract the mean empty cross-spectrum per half. Circularly average each visit's window phases; conjugate the opposite half before combining. Fit two straight segments through surveyed -atan2(5,14), 0 and +atan2(5,14).",
+  "units": "Response is electrical phase in degrees. Interpolated bearing is geometric and positive right.",
+  "status": "diagnostic only",
+  "training_center_visits": 2,
+  "survey_outer_deg": 19.65382405805331,
+  "left_electrical_deg": 49.15810552100668,
+  "average_center_electrical_deg": 10.817271864642608,
+  "right_electrical_deg": -12.709359729202216,
+  "average_center_radial_ft": 14.714092387868252,
+  "observations": {
+    "center-live": {
+      "electrical_phase_deg": -18.883667464593263,
+      "half_phases_deg": [
+        -18.816672138696596,
+        18.950662790489922
+      ],
+      "range_ft": 14.87292995016367,
+      "radial_groups_ft": [
+        14.87292995016367,
+        14.87292995016367,
+        14.87292995016367,
+        14.87292995016367
+      ],
+      "good_windows": [
+        16,
+        16
+      ],
+      "bearing_using_average": {
+        "supported": false,
+        "interpolated_deg": null,
+        "extrapolated_deg": 24.811755716378812,
+        "reason": "Outside measured response"
+      }
+    },
+    "center-controls": {
+      "electrical_phase_deg": 9.835700923700477,
+      "half_phases_deg": [
+        9.231118574941366,
+        -10.44028327245959
+      ],
+      "range_ft": 14.618789850491002,
+      "radial_groups_ft": [
+        14.618789850491002
+      ],
+      "good_windows": [
+        4,
+        4
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": 0.8199908472584603,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    },
+    "center-repeat-live": {
+      "electrical_phase_deg": 40.51821119387848,
+      "half_phases_deg": [
+        40.2119910154829,
+        -40.824431372274056
+      ],
+      "range_ft": 14.555254825572835,
+      "radial_groups_ft": [
+        14.364649750818337,
+        14.618789850491002,
+        14.618789850491002,
+        14.618789850491002
+      ],
+      "good_windows": [
+        16,
+        16
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": -15.224943754941672,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    },
+    "center-repeat-controls": {
+      "electrical_phase_deg": 43.617989300874854,
+      "half_phases_deg": [
+        43.337356876447686,
+        -43.89862172530202
+      ],
+      "range_ft": 14.618789850491002,
+      "radial_groups_ft": [
+        14.618789850491002
+      ],
+      "good_windows": [
+        4,
+        4
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": -16.813915295830427,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    },
+    "left-live": {
+      "electrical_phase_deg": 49.15810552100668,
+      "half_phases_deg": [
+        48.766073826220726,
+        -49.55013721579265
+      ],
+      "range_ft": 14.809394925245503,
+      "radial_groups_ft": [
+        14.87292995016367,
+        14.618789850491002,
+        14.87292995016367,
+        14.87292995016367
+      ],
+      "good_windows": [
+        16,
+        16
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": -19.65382405805331,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    },
+    "left-controls": {
+      "electrical_phase_deg": 56.09854164949092,
+      "half_phases_deg": [
+        55.53496720907787,
+        -56.66211608990397
+      ],
+      "range_ft": 14.618789850491002,
+      "radial_groups_ft": [
+        14.618789850491002
+      ],
+      "good_windows": [
+        4,
+        4
+      ],
+      "bearing_using_average": {
+        "supported": false,
+        "interpolated_deg": null,
+        "extrapolated_deg": -23.211548226962826,
+        "reason": "Outside measured response"
+      }
+    },
+    "right-live": {
+      "electrical_phase_deg": -12.709359729202216,
+      "half_phases_deg": [
+        -12.899636462699988,
+        12.519082995704444
+      ],
+      "range_ft": 14.555254825572835,
+      "radial_groups_ft": [
+        14.364649750818337,
+        14.618789850491002,
+        14.618789850491002,
+        14.618789850491002
+      ],
+      "good_windows": [
+        16,
+        16
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": 19.65382405805331,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    },
+    "right-controls": {
+      "electrical_phase_deg": -8.627050981779508,
+      "half_phases_deg": [
+        -8.855671139128392,
+        8.398430824430623
+      ],
+      "range_ft": 14.364649750818337,
+      "radial_groups_ft": [
+        14.364649750818337
+      ],
+      "good_windows": [
+        4,
+        4
+      ],
+      "bearing_using_average": {
+        "supported": true,
+        "interpolated_deg": 16.243519546229827,
+        "extrapolated_deg": null,
+        "reason": "Interpolation"
+      }
+    }
+  },
+  "leave_one_center_out": {
+    "center": {
+      "test": "center-repeat",
+      "result": {
+        "supported": false,
+        "reason": "Center anchor outside left/right interval"
+      }
+    },
+    "center-repeat": {
+      "test": "center",
+      "result": {
+        "supported": false,
+        "interpolated_deg": null,
+        "extrapolated_deg": 21.933634235508425,
+        "reason": "Outside measured response"
+      }
+    }
+  },
+  "scope": "No new physical holdout after averaging; the control sequences were recorded at the same placements."
+}

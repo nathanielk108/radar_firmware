@@ -1,0 +1,217 @@
+{
+  "verified_utc": "2026-12-09T20:37:43.025302+00:00",
+  "verified_application_version": "1.5.0",
+  "method": "Windows AppContainer with no network capabilities. Normal-context positive controls used the same endpoints.",
+  "package_sha256": {
+    "Launch Field Cart.cmd": "3f3cfae7fe708533f9e6a1b276d54c824442abdad7e6dc75188f63e2699375a8",
+    "bin/FieldCart.exe": "83260716eee062ea2167fdfa2ad8bac60093f4018b5142ac7f88f9b0a958de3f",
+    "runtime_tree": "70e522ab49caa59ad773d36f8b91673a60b8f3f7d1f232430ce787299f2c9be1"
+  },
+  "results": {
+    "physical_recording_identity": {
+      "sha256": "49c742a359438f2e96f0e4f89d1dd5d14fc4d8b975d2196366c8720b31c3ffec",
+      "files": 91,
+      "bytes": 68682612
+    },
+    "live_recording_identity": {
+      "sha256": "73c521431a417b0bef56151d5b78ed0b6997ad00995f2c702f5b545398df392f",
+      "files": 75,
+      "bytes": 17441701
+    },
+    "normal_process_loopback_control": true,
+    "isolated_loopback_probe": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 28
+    },
+    "normal_process_lan_address_control": true,
+    "isolated_lan_address_probe": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 28
+    },
+    "normal_process_public_https_control": true,
+    "isolated_public_https_probe": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 7
+    },
+    "cmd_file_probe": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "launcher": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "smoke": {
+      "title": "Field Cart  |  Radar mapper",
+      "tabs": 4,
+      "map_width": 1160,
+      "range_width": 1176,
+      "opens_on_live_radar": true,
+      "run_button": "\u25b6  Run",
+      "version": "1.5.0"
+    },
+    "no_argument_launcher": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "no_argument_window": {
+      "title": "Field Cart  |  Radar mapper",
+      "token": [
+        1,
+        0
+      ],
+      "closed_cleanly": true
+    },
+    "self_test_launcher": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "self_test": {
+      "clean_chirps": 64,
+      "after_faults": 32,
+      "updates": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64
+      ],
+      "map_replay_equal": true,
+      "previous_map_unchanged_on_fault": true,
+      "final_field_pose_equal": true
+    },
+    "physical_recording_launcher": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "physical_parked_replay": {
+      "status": "complete",
+      "source_session": "20261209T195515.443588Z-parked-wall-target-dd1f2",
+      "view": "Parked wall measurement",
+      "readout": "Experimental parked range  \u00b7  15 ft 5 in",
+      "receiver_labels": [
+        "Right  \u00b7  CH1     Target minus empty (teal)     Empty repeat minus empty (gray)",
+        "Left  \u00b7  CH2     Target minus empty (teal)     Empty repeat minus empty (gray)"
+      ],
+      "charts": [
+        {
+          "mapped": true,
+          "target_minus_empty": {
+            "points": 39,
+            "above_zero": true,
+            "below_zero": true
+          },
+          "empty_repeat_minus_empty": {
+            "points": 39,
+            "above_zero": true,
+            "below_zero": true
+          }
+        },
+        {
+          "mapped": true,
+          "target_minus_empty": {
+            "points": 39,
+            "above_zero": true,
+            "below_zero": true
+          },
+          "empty_repeat_minus_empty": {
+            "points": 39,
+            "above_zero": false,
+            "below_zero": true
+          }
+        }
+      ],
+      "location_labels": [
+        "Forward / side / bearing unresolved \u00b7 Bearing calibration unavailable in this recording"
+      ],
+      "profile_sha256": "bdee94da2245bcf6301fd815cdcc1ae43c1d1fa66e4b5a15b0c894a707fa8cce"
+    },
+    "live_recording_launcher": {
+      "appcontainer": 1,
+      "capability_count": 0,
+      "exit_code": 0
+    },
+    "physical_live_controls": {
+      "source_session": "20261209T203352.800371Z-live-wall-range-80949",
+      "controls": [
+        "Run",
+        "Pause",
+        "Resume",
+        "Stop"
+      ],
+      "frames": [
+        {
+          "estimate_ft": null,
+          "used": 1,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 1,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed"
+        },
+        {
+          "estimate_ft": null,
+          "used": 2,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 2,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed"
+        },
+        {
+          "estimate_ft": null,
+          "used": 3,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 3,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "Bearing calibration needed"
+        },
+        {
+          "estimate_ft": 14.87292995016367,
+          "used": 4,
+          "replay": true,
+          "rx_valid": [
+            true,
+            true
+          ],
+          "sequence": 4,
+          "bearing_supported": false,
+          "target_forward_ft": null,
+          "target_right_ft": null,
+          "reason": "A second separated reflector or reflection passed the receiver checks"
+        }
+      ],
+      "status": "complete",
+      "run_enabled": true,
+      "input": "Saved simultaneous scope recordings through the live replay reader"
+    },
+    "profile_removed": true
+  }
+}

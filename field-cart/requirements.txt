@@ -1,0 +1,5 @@
+numpy==2.3.5
+pillow==12.2.0
+opencv-python-headless==5.1.0.95
+pyserial==3.5
+PyVISA==1.16.2
