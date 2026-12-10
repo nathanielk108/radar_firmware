@@ -1,5 +1,7 @@
 # Field Cart calibration
 
+Version 1.7.1 adds a local phase and array fit for the 6–16 ft operating region. It uses paired target peaks above two measured empty references and preserves established middle-range positions. The portable fixtures distinguish training holds, separately placed repeats, and same-placement controls. [Reproduce the short-range calibration](short-bearing/README.md)
+
 Field Cart estimates an experimental bearing for a single stationary reflector from two signed receiver channels. Its measured range and surveyed bearing mesh contains 15 physical marks and 18 triangles. When all four measured ranges fall inside the far calibration interval, the app uses the original far rule. Other visits use the mesh. Both paths retain the four-group acceptance tests.
 
 ## Version 1.6.2 angular response

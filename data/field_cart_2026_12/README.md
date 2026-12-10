@@ -1,5 +1,7 @@
 # Field Cart outdoor recordings
 
+Field Cart 1.7.1 replays the same recordings with a fit for 6–16 ft. It reports 17 positions on the 27 placements in that operating region. The other five surveyed visits were at 18 ft forward. The 48-window empty recording produced no target. [Results and tape marks](../../field-cart/reports/6%E2%80%9316%20ft%20bearing%20fit.md) · [Raw-waveform replay decisions](bearing_coverage/live-171-replay.json)
+
 The 32-placement bearing replay tested whether Field Cart 1.7.0 could resolve angles over a wider distance range. At 18 ft forward, all five radial estimates were within 1 ft of the taped geometry. Phase identified both 6 ft sideways placements, and the array resolved an angle on the left visit. The two later 4 ft sideways placements returned range alone. [Bearing coverage study and per-visit results](bearing_coverage/README.md)
 
 Six later placements at 14 ft forward tested repeatability at center, 4 ft left and 4 ft right. The released app supplied six ranges and four signed bearings. A receiver-phase estimate returned six angles with 5.1° mean absolute error. [Field comparison and all six positions](14ft_repeatability/README.md) · [Raw recordings](https://github.com/nathanielk108/radar_firmware/releases/tag/field-cart-163-bearing-repeatability-data-2026-12-09)

@@ -40,7 +40,7 @@ class ConeTests(unittest.TestCase):
         h.push(self.modern_frame())
         selected=cone_display(h)
         self.assertEqual(selected['bearing_deg'],-15)
-        self.assertEqual([r['source'] for r in selected['models']],list(MODEL_STYLES))
+        self.assertEqual([r['source'] for r in selected['models']],['array','phase','amplitude','local_amplitude'])
         self.assertEqual([r['status'] for r in selected['models']],['estimate','estimate','diagnostic','diagnostic'])
         for size in ((460,300),(730,350),(1100,545)):
             with self.subTest(size=size):
@@ -53,6 +53,18 @@ class ConeTests(unittest.TestCase):
                     rail=img.crop((right+pad,42,size[0],size[1]-22))
                     self.assertIn(ImageColor.getrgb(row['color']),{c for _,c in rail.getcolors(rail.width*rail.height)})
                 self.assertEqual(img.getpixel(polar_pixel(origin,scale,10,-15)),ImageColor.getrgb(TARGET))
+
+    def test_short_fit_supplies_fourth_readout_on_its_selected_return(self):
+        raw=self.modern_frame()
+        point=raw['live_cone_decision']['point']
+        point['method']='short_bearing'
+        raw['bearing_models']['short_bearing']=point.copy()
+        history=RangeHistory()
+        history.push(raw)
+        display=cone_display(history)
+        self.assertEqual(display['models'][-1]['source'],'short_bearing')
+        self.assertEqual(display['models'][-1]['bearing_deg'],point['bearing_deg'])
+        self.assertEqual(display['bearing_deg'],point['bearing_deg'])
 
     def test_near_center_and_unresolved_assumption_are_distinct(self):
         for state,rawstatus,kind,color in [('resolved','near-center','point',TARGET),

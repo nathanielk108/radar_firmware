@@ -9,6 +9,7 @@ import numpy as np
 
 from . import analog, paired_range, store
 from ._phase_bearing_profile import ASSETS, RULE
+from ._short_phase_reference import REFERENCE as SHORT_REFERENCE
 from .parked_range import C, FT
 
 
@@ -38,6 +39,18 @@ def load_profile(source=None):
             or obj.get('schema')!='cart-physical-phase-v1'):
         raise ValueError('Unknown or damaged phase-bearing calibration')
     return deepcopy(obj)
+
+
+def load_short_reference(obj):
+    """Load the optional portable empty reference attached to a short-range cone snapshot."""
+    if (not isinstance(obj,dict) or obj.get('id')!=SHORT_REFERENCE['id'] or _payload_id(obj)!=obj['id']
+            or obj.get('legacy_assets_id')!=ASSETS['id'] or obj.get('range_profile_id')!=ASSETS['range_profile_id']):
+        raise ValueError('Unknown or damaged short-range phase reference')
+    return deepcopy(obj)
+
+
+def short_reference():
+    return load_short_reference(SHORT_REFERENCE)
 
 
 def _zscore(x):
@@ -157,8 +170,9 @@ def _inverse(phi,rule):
 class PhaseBearing:
     """Process four disjoint four-window groups per phase position, independently of angular gain."""
 
-    def __init__(self,range_profile,source=None):
+    def __init__(self,range_profile,source=None,*,short_reference=None):
         self.profile=load_profile(source)
+        self.short=load_short_reference(short_reference) if short_reference is not None else None
         self.rule=self.profile['rule']
         self.available=(range_profile.get('id')==ASSETS['range_profile_id'] and
                         _payload_id(range_profile)==ASSETS['range_profile_id'] and
@@ -173,11 +187,14 @@ class PhaseBearing:
         self.groups=deque(maxlen=4)
 
     def blank(self,reason='Waiting for 16 consecutive triangle windows'):
-        return dict(phase_bearing_ready=False,phase_bearing_updated=False,phase_bearing_deg=None,
+        out=dict(phase_bearing_ready=False,phase_bearing_updated=False,phase_bearing_deg=None,
             phase_bearing_range_ft=None,phase_forward_ft=None,phase_right_ft=None,phase_bearing_reason=reason,
             phase_bearing_groups=[],phase_wall_point=None,phase_bearing_profile_id=self.rule['id'],
             phase_bearing_snapshot_id=self.profile['id'],phase_bearing_asset_id=ASSETS['id'],
             phase_bearing_domain_ft=self.rule['radius_gate_ft'],phase_bearing_sector_deg=self.rule['bearing_domain_deg'])
+        if self.short is not None:
+            out.update(short_phase_groups=[],short_phase_source_sequence=None,short_phase_reference_id=self.short['id'])
+        return out
 
     def _group(self,frame):
         obs=paired_range.observation(frame)
@@ -186,19 +203,27 @@ class PhaseBearing:
                  aligned=sum(s is not None for _,s in self.windows),phase_deg=None,if_hz=None,angle_deg=None)
         lo,hi=self.rule['radius_gate_ft']
         if not obs['strong']:return dict(row,reason=obs['reason'])
-        if not lo<=r<=hi:return dict(row,reason='Paired range is outside phase calibration')
+        middle=lo<=r<=hi
+        reference=ASSETS
+        if not middle:
+            if self.short is None or not self.short['group_radius_ft'][0]<=r<=self.short['group_radius_ft'][1]:
+                return dict(row,reason='Paired range is outside phase calibration')
+            reference=self.short
         if row['aligned']<3:return dict(row,reason='Fewer than three aligned triangle windows')
         hz=frame['experimental']['apparent_ft']*2*self.slope*FT/C
-        idx=round(hz/ASSETS['if_step_hz'])
-        index=idx-ASSETS['first_if_bin']
-        if abs(hz-idx*ASSETS['if_step_hz'])>.0001 or not 0<=index<len(ASSETS['empty_leg_means']):
+        idx=round(hz/reference['if_step_hz'])
+        index=idx-reference['first_if_bin']
+        if abs(hz-idx*reference['if_step_hz'])>.0001 or not 0<=index<len(reference['empty_leg_means']):
             return dict(row,reason='No matched empty reference at the measured IF')
         cross=np.array([_legs(w,s,hz) for w,s in self.windows if s is not None])
-        refs=np.asarray(ASSETS['empty_leg_means'][index]).mean(axis=0)
+        refs=np.asarray(reference['empty_leg_means'][index]).mean(axis=0)
         halves=_circular(np.angle(cross-(refs[:,0]+1j*refs[:,1]),deg=True),axis=0)
         phi=float(_circular([halves[0],-halves[1]]))
+        row.update(if_hz=hz,phase_deg=phi,half_deg=halves.tolist())
+        if not middle:
+            return dict(row,reason='Measured electrical phase at the paired short-range IF')
         matches=_inverse(phi,self.rule)
-        row.update(if_hz=hz,phase_deg=phi,half_deg=halves.tolist(),angle_deg=matches[0] if len(matches)==1 else None,
+        row.update(angle_deg=matches[0] if len(matches)==1 else None,
                    reason='Unique calibrated phase angle' if len(matches)==1 else 'No unique wrapped angle in calibrated sector')
         return row
 
@@ -214,6 +239,9 @@ class PhaseBearing:
                 [g.get('end_sequence') for g in consensus.get('groups',[])]!=[g['end'] for g in rows] or r is None):
             out['phase_bearing_reason']='No matching 16-window paired range consensus'
             return out
+        if (self.short is not None and consensus.get('rule_id')==paired_range.RULE_ID and
+                self.short['visit_radius_ft'][0]<=r<=self.short['visit_radius_ft'][1]):
+            out.update(short_phase_groups=rows,short_phase_source_sequence=frame['capture_sequence'])
         lo,hi=self.rule['radius_gate_ft']
         if not math.isfinite(r) or not lo<=r<=hi:
             out['phase_bearing_reason']='Measured range is outside the phase calibration'

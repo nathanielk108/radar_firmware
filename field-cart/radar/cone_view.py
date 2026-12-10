@@ -25,6 +25,7 @@ MODEL_STYLES = {
     'phase': ('Phase', '#86e4d4', 'triangle'),
     'amplitude': ('RX power', '#ee98c1', 'plus'),
     'local_amplitude': ('Local power', '#b6dc7a', 'square'),
+    'short_bearing': ('6–16 ft fit', '#f6b674', 'square'),
 }
 HALF_ANGLE = 30
 MAX_FT = 20
@@ -135,11 +136,16 @@ def model_readouts(history):
     decision = frame.get('live_cone_decision') or {}
     records = frame.get('bearing_models') or {}
     rows = []
-    for source, (name, color, _) in MODEL_STYLES.items():
+    local = records.get('local_amplitude') or {}
+    show_short = 'short_bearing' in records and (
+        (decision.get('point') or {}).get('method')=='short_bearing' or local.get('bearing_deg') is None)
+    sources=('array','phase','amplitude','short_bearing' if show_short else 'local_amplitude')
+    for source in sources:
+        name, color, _ = MODEL_STYLES[source]
         record = records.get(source) or {}
         numeric = (active and frame and decision.get('state') in ('resolved', 'assumed-center')
                    and _fresh(frame, decision) and _fresh(frame, record)
-                   and record.get('status') in ('estimate', 'diagnostic', 'tentative')
+                   and record.get('status') in ('estimate', 'near-center', 'diagnostic', 'tentative')
                    and _position_valid(record, frame))
         row = dict(source=source, label=name, color=color, status='unavailable',
                    reason=str(record.get('reason') or 'Awaiting a current estimate'),

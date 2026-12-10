@@ -28,6 +28,79 @@ class PhaseBearingTests(unittest.TestCase):
             self.assertAlmostEqual(phase._inverse(phi+360.,rule)[0],angle)
         self.assertEqual(phase._inverse(-140.,phase.RULE),[])
 
+    def test_short_reference_authentication_and_archived_snapshot(self):
+        self.assertEqual(phase.bundled_profile()['id'],'3dcf50079d1fd54b24dc7e86839c598cd6ff1348216b645900af74fda873273f')
+        original=phase.PhaseBearing({})
+        self.assertNotIn('short_phase_groups',original.blank())
+        ref=phase.short_reference()
+        self.assertEqual(len(ref['empty_sessions']),2)
+        self.assertEqual(ref['legacy_assets_id'],phase.ASSETS['id'])
+        self.assertEqual(phase.load_short_reference(ref),ref)
+        ref['empty_leg_means'][0][1][0][0]+=.001
+        with self.assertRaisesRegex(ValueError,'short-range phase reference'):
+            phase.PhaseBearing({},short_reference=ref)
+
+    def test_electrical_phase_has_independent_range_strength_and_alignment_gates(self):
+        ref=phase.short_reference()
+        model=phase.PhaseBearing({},short_reference=ref)
+        model.slope=590544479103.5737
+        legacy=phase.PhaseBearing({})
+        legacy.slope=model.slope
+        hz=30*ref['if_step_hz']
+        apparent=hz*C/(model.slope*2*FT)
+        baseline=np.array(ref['empty_leg_means'][30-ref['first_if_bin']]).mean(axis=0)
+        legs=baseline[:,0]+1j*baseline[:,1]+np.exp(1j*np.deg2rad([37.,-37.]))
+        f=dict(estimate_ft=5.978,rx_valid=[True,True],capture_sequence=4,
+               experimental=dict(apparent_ft=apparent,rx_ft=[apparent]*2),
+               diagnostic=dict(chosen=dict(apparent_ft=apparent,rx_ft=[apparent]*2,rx_contrast_db=[12.,10.])))
+        for m in (model,legacy):
+            m.windows.extend([(None,0)]*4)
+        with patch.object(phase,'_legs',return_value=legs):
+            row=model._group(f)
+            self.assertAlmostEqual(row['phase_deg'],37.)
+            self.assertAlmostEqual(row['if_hz'],hz)
+            self.assertIsNone(row['angle_deg'])
+            self.assertIsNone(legacy._group(f)['phase_deg'])
+            model.groups.extend(dict(row,end=i) for i in (4,8,12,16))
+            groups=[dict(end_sequence=i) for i in (4,8,12,16)]
+            consensus=dict(rule_id=paired_range.RULE_ID,ready=True,updated=True,source_sequence=16,
+                           range_ft=5.978,groups=groups)
+            frame=dict(capture_sequence=16,range_consensus=consensus)
+            result=model._score(frame)
+            self.assertEqual(result['short_phase_source_sequence'],16)
+            self.assertEqual(len(result['short_phase_groups']),4)
+            self.assertIsNone(result['phase_wall_point'])
+            for override in [dict(source_sequence=12),dict(ready=False),dict(updated=False),dict(rule_id='other'),
+                             dict(range_ft=5.94),dict(range_ft=16.01),dict(groups=[dict(end_sequence=i) for i in (8,12,16,20)])]:
+                missing=model._score(dict(frame,range_consensus=dict(consensus,**override)))
+                self.assertEqual(missing['short_phase_groups'],[])
+            self.assertIsNone(model._group(dict(f,estimate_ft=4.))['phase_deg'])
+            model.windows.extend([(None,None)]*2)
+            self.assertIsNone(model._group(f)['phase_deg'])
+            model.windows.extend([(None,0)]*4)
+            invalid=dict(f['experimental'],apparent_ft=apparent*1.001)
+            diagnostic=dict(chosen=dict(f['diagnostic']['chosen'],apparent_ft=invalid['apparent_ft']))
+            self.assertIsNone(model._group(dict(f,experimental=invalid,diagnostic=diagnostic))['phase_deg'])
+            f['diagnostic']['chosen']['rx_contrast_db']=[30.,5.9]
+            self.assertIsNone(model._group(f)['phase_deg'])
+
+    def test_clipping_or_sequence_break_discards_new_and_archived_groups(self):
+        model=phase.PhaseBearing({},short_reference=phase.short_reference())
+        model.available=True
+        model.key=(Path('visit'),1)
+        model.last_sequence=15
+        model.groups.extend([{'end':i} for i in (4,8,12)])
+        frame=dict(primary_profile_id=phase.ASSETS['range_profile_id'],new_measurement=True,rx_valid=[True,True],
+                   capture_sequence=16,continuity_epoch=1,range_consensus={})
+        raw=np.broadcast_to(np.float32(1),(2,phase.ASSETS['record_samples']))
+        codes=np.broadcast_to(np.uint8(255),raw.shape)
+        with patch.object(phase.analog,'traces',return_value=(None,raw,codes)):
+            result=model.observe(Path('visit/scope/window'),frame)
+        self.assertEqual(result['short_phase_groups'],[])
+        self.assertIn('clipped',result['phase_bearing_reason'])
+        self.assertFalse(model.windows)
+        self.assertFalse(model.groups)
+
     def test_live_continuity_group_cadence_and_strong_range(self):
         # Stub only waveform extraction and the range profile already checked by
         # LiveRange. The measured empty, angle inversion and four-group scoring run.

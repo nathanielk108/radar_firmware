@@ -1,0 +1,20 @@
+{
+  "session_names": [
+    "20261209T194612.457928Z-slope-empty-69cf1",
+    "20261209T194643.588675Z-slope-empty-check-4c857"
+  ],
+  "aligned_windows": [
+    4,
+    4
+  ],
+  "first_if_bin": 24,
+  "last_if_bin": 76,
+  "if_bins": 53,
+  "legacy_bins": 17,
+  "max_abs_component_difference": 0.0,
+  "numerical_parity": true,
+  "rebuilt_id": "b69464005ae6c16b5bfa34ef0d87314654ff1f42cef80e45dcb3e35dcc3a8295",
+  "bundled_id": "b69464005ae6c16b5bfa34ef0d87314654ff1f42cef80e45dcb3e35dcc3a8295",
+  "exact_digest": true,
+  "written_module_byte_identical": true
+}

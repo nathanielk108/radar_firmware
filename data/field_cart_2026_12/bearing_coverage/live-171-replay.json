@@ -1,0 +1,1567 @@
+{
+  "application": "1.7.1",
+  "profile_id": "068d85084edd4735c19163c013f33908b5f981956e7812a451586a3c46d4d964",
+  "array_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+  "training_fixture_matches": 27,
+  "retrospective": true,
+  "source": "16 fresh archived dual-receiver windows per surveyed visit",
+  "tape_forward_ft": {
+    "6": {
+      "visits": 3,
+      "paired_ranges": 2,
+      "positions": 2,
+      "prior_positions": 0,
+      "joint_passes": 2
+    },
+    "10": {
+      "visits": 7,
+      "paired_ranges": 6,
+      "positions": 3,
+      "prior_positions": 0,
+      "joint_passes": 2
+    },
+    "12": {
+      "visits": 1,
+      "paired_ranges": 1,
+      "positions": 1,
+      "prior_positions": 0,
+      "joint_passes": 1
+    },
+    "14": {
+      "visits": 12,
+      "paired_ranges": 12,
+      "positions": 9,
+      "prior_positions": 9,
+      "joint_passes": 9
+    },
+    "15": {
+      "visits": 4,
+      "paired_ranges": 4,
+      "positions": 2,
+      "prior_positions": 2,
+      "joint_passes": 2
+    },
+    "18": {
+      "visits": 5,
+      "paired_ranges": 5,
+      "positions": 0,
+      "prior_positions": 0,
+      "joint_passes": 0
+    }
+  },
+  "visits": [
+    {
+      "stage": "blind-01",
+      "session": "20261209T210029.552226Z-live-wall-range-34548",
+      "survey_ft": [
+        10,
+        -2
+      ],
+      "survey_bearing_deg": -11.309932474020213,
+      "measured_range_ft": 10.361943180973853,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 10.361943180973853,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          -20.23737324384542,
+          -17.30487719476666,
+          null,
+          null
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          -1,
+          -1,
+          0,
+          0
+        ],
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 7.334226192411029,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 2
+      }
+    },
+    {
+      "stage": "blind-02",
+      "session": "20261209T211109.684788Z-live-wall-range-3601d",
+      "survey_ft": [
+        12,
+        4
+      ],
+      "survey_bearing_deg": 18.43494882292201,
+      "measured_range_ft": 13.030414227536841,
+      "prior_bearing_deg": null,
+      "bearing_deg": 21.80140948635181,
+      "forward_ft": 12.098435882847609,
+      "right_ft": 4.839374353139044,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "point": {
+          "range_ft": 13.030414227536841,
+          "bearing_deg": 21.80140948635181,
+          "forward_ft": 12.098435882847609,
+          "right_ft": 4.839374353139044,
+          "status": "estimate",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase side and receiver-array magnitude agree"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": {
+        "status": "estimate",
+        "bearing_deg": 21.80140948635181,
+        "range_ft": 13.030414227536841,
+        "forward_ft": 12.098435882847609,
+        "right_ft": 4.839374353139044,
+        "group_angles_deg": [
+          14.93218010697304,
+          21.80140948635181,
+          21.80140948635181,
+          21.80140948635181
+        ],
+        "group_span_deg": [
+          14.93218010697304,
+          21.80140948635181
+        ],
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 20.438845002649003,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 4
+      }
+    },
+    {
+      "stage": "center-repeat",
+      "session": "20261209T203947.045420Z-live-wall-range-1a272",
+      "survey_ft": [
+        15,
+        0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 14.555254825572835,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 14.555254825572835,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          null,
+          null,
+          null,
+          -5.35853202717421
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 14.515135979303858,
+        "center_repeat_spread_deg": 22.76532921741755,
+        "source_sequence": 16,
+        "in_family": 1
+      }
+    },
+    {
+      "stage": "center",
+      "session": "20261209T203352.800371Z-live-wall-range-80949",
+      "survey_ft": [
+        15,
+        0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 14.87292995016367,
+      "prior_bearing_deg": 2.2205947600423483,
+      "bearing_deg": 2.2205947600423483,
+      "forward_ft": 14.861761175458064,
+      "right_ft": 0.5762812387392527,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.87292995016367,
+          "bearing_deg": 2.2205947600423483,
+          "forward_ft": 14.861761175458064,
+          "right_ft": 0.5762812387392527,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "cone-repeat-01",
+      "session": "20261209T221711.098103Z-live-wall-range-749ea",
+      "survey_ft": [
+        10,
+        -4
+      ],
+      "survey_bearing_deg": -21.80140948635181,
+      "measured_range_ft": null,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "no-range",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups meet 6 dB on both receivers",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "cone-repeat-02",
+      "session": "20261209T221850.946804Z-live-wall-range-4c053",
+      "survey_ft": [
+        10,
+        4
+      ],
+      "survey_bearing_deg": 21.80140948635181,
+      "measured_range_ft": 10.55254825572835,
+      "prior_bearing_deg": null,
+      "bearing_deg": 12.934242299665902,
+      "forward_ft": 10.284804745805612,
+      "right_ft": 2.3620046634437077,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase side and calibrated array angle",
+        "point": {
+          "range_ft": 10.55254825572835,
+          "bearing_deg": 12.934242299665902,
+          "forward_ft": 10.284804745805612,
+          "right_ft": 2.3620046634437077,
+          "status": "estimate",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase side and calibrated array angle"
+        }
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "estimate",
+        "bearing_deg": 12.934242299665902,
+        "range_ft": 10.55254825572835,
+        "forward_ft": 10.284804745805612,
+        "right_ft": 2.3620046634437077,
+        "group_angles_deg": [
+          21.80140948635181,
+          16.997925295358325,
+          16.153318396633228,
+          18.19895579508128
+        ],
+        "group_span_deg": [
+          16.153318396633228,
+          21.80140948635181
+        ],
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "Short-range phase side and calibrated array angle",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 6.916088518731815,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 4,
+        "magnitude_source": "released-array",
+        "array_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+        "array_group_projections": [
+          {
+            "angle": 14.477894217657825,
+            "nearest_deg": 7.337705664488349,
+            "distance_sd": 2.099060256919013,
+            "sector_deg": [
+              -21.16017888379375,
+              21.223030782062107
+            ],
+            "anchors": [
+              1,
+              2,
+              7
+            ],
+            "reason": "",
+            "raw_angle_deg": 7.337705664488349
+          },
+          {
+            "angle": 12.40565676143778,
+            "nearest_deg": 5.88148072075033,
+            "distance_sd": 2.0100640536501153,
+            "sector_deg": [
+              -21.16017888379375,
+              21.223030782062107
+            ],
+            "anchors": [
+              1,
+              2,
+              7
+            ],
+            "reason": "",
+            "raw_angle_deg": 5.88148072075033
+          },
+          {
+            "angle": null,
+            "nearest_deg": 4.85627423499441,
+            "distance_sd": 2.1209833005892405,
+            "sector_deg": [
+              -20.99987123315424,
+              21.045068103819126
+            ],
+            "anchors": [
+              1,
+              2,
+              7
+            ],
+            "reason": "different bearings fit within one noise unit"
+          },
+          {
+            "angle": 13.251937020243775,
+            "nearest_deg": 6.418052357139379,
+            "distance_sd": 1.9988573994113108,
+            "sector_deg": [
+              -21.320486534433268,
+              21.4009934603051
+            ],
+            "anchors": [
+              1,
+              2,
+              5
+            ],
+            "reason": "",
+            "raw_angle_deg": 6.418052357139379
+          }
+        ]
+      }
+    },
+    {
+      "stage": "cone-repeat-03",
+      "session": "20261209T223102.876103Z-live-wall-range-e545b",
+      "survey_ft": [
+        14,
+        -3
+      ],
+      "survey_bearing_deg": -12.094757077012101,
+      "measured_range_ft": 14.27993638426078,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 14.27993638426078,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          20.408638092841656,
+          21.80140948635181,
+          null,
+          0.0
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          1,
+          1,
+          null,
+          0
+        ],
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 17.421899604300933,
+        "center_repeat_spread_deg": 15.7189177929788,
+        "source_sequence": 16,
+        "in_family": 3
+      }
+    },
+    {
+      "stage": "cone-repeat-04",
+      "session": "20261209T223246.351244Z-live-wall-range-2cd10",
+      "survey_ft": [
+        14,
+        3
+      ],
+      "survey_bearing_deg": 12.094757077012101,
+      "measured_range_ft": 14.555254825572835,
+      "prior_bearing_deg": 18.364509074595556,
+      "bearing_deg": 18.364509074595556,
+      "forward_ft": 13.813975393183052,
+      "right_ft": 4.585796209372418,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.555254825572835,
+          "bearing_deg": 18.364509074595556,
+          "forward_ft": 13.813975393183052,
+          "right_ft": 4.585796209372418,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "cone-repeat-05",
+      "session": "20261209T223511.863269Z-live-wall-range-fcd51",
+      "survey_ft": [
+        18,
+        -4
+      ],
+      "survey_bearing_deg": -12.528807709151511,
+      "measured_range_ft": 18.494426370499156,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Phase side unresolved",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "cone-repeat-06",
+      "session": "20261209T223815.348027Z-live-wall-range-d89bd",
+      "survey_ft": [
+        18,
+        4
+      ],
+      "survey_bearing_deg": 12.528807709151511,
+      "measured_range_ft": 18.049681196071987,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Phase side unresolved",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "ext-01",
+      "session": "20261209T212227.417510Z-live-wall-range-01338",
+      "survey_ft": [
+        6,
+        0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 5.97802646162037,
+      "prior_bearing_deg": null,
+      "bearing_deg": 0.0,
+      "forward_ft": 5.97802646162037,
+      "right_ft": 0.0,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase and receiver array agree on the measured center",
+        "point": {
+          "range_ft": 5.97802646162037,
+          "bearing_deg": 0.0,
+          "forward_ft": 5.97802646162037,
+          "right_ft": 0.0,
+          "status": "near-center",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase and receiver array agree on the measured center",
+          "center_band_deg": 7.0
+        }
+      },
+      "field_target_met": true,
+      "short_fit": {
+        "status": "near-center",
+        "bearing_deg": 0.0,
+        "range_ft": 5.97802646162037,
+        "forward_ft": 5.97802646162037,
+        "right_ft": 0.0,
+        "group_angles_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "group_span_deg": [
+          0.0,
+          0.0
+        ],
+        "supported_side": null,
+        "phase_side_votes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Short-range phase and receiver array agree on the measured center",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 16.95139268703301,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 4
+      }
+    },
+    {
+      "stage": "ext-02",
+      "session": "20261209T212336.670939Z-live-wall-range-613ec",
+      "survey_ft": [
+        6,
+        -2
+      ],
+      "survey_bearing_deg": -18.43494882292201,
+      "measured_range_ft": null,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "no-range",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups meet 6 dB on both receivers",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "ext-03",
+      "session": "20261209T212445.991373Z-live-wall-range-0c866",
+      "survey_ft": [
+        6,
+        2
+      ],
+      "survey_bearing_deg": 18.43494882292201,
+      "measured_range_ft": 6.571020027523256,
+      "prior_bearing_deg": null,
+      "bearing_deg": 16.006548234176098,
+      "forward_ft": 6.3162628134536,
+      "right_ft": 1.8119404718408791,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "point": {
+          "range_ft": 6.571020027523256,
+          "bearing_deg": 16.006548234176098,
+          "forward_ft": 6.3162628134536,
+          "right_ft": 1.8119404718408791,
+          "status": "estimate",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase side and receiver-array magnitude agree"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": {
+        "status": "estimate",
+        "bearing_deg": 16.006548234176098,
+        "range_ft": 6.571020027523256,
+        "forward_ft": 6.3162628134536,
+        "right_ft": 1.8119404718408791,
+        "group_angles_deg": [
+          18.43494882292201,
+          16.006548234176098,
+          null,
+          5.129480773849942
+        ],
+        "group_span_deg": [
+          5.129480773849942,
+          18.43494882292201
+        ],
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          1,
+          null,
+          1
+        ],
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 15.650519924475448,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 3
+      }
+    },
+    {
+      "stage": "ext-04",
+      "session": "20261209T212645.549247Z-live-wall-range-35682",
+      "survey_ft": [
+        18,
+        0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 18.049681196071987,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Phase side unresolved",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "ext-05",
+      "session": "20261209T212814.471492Z-live-wall-range-758f5",
+      "survey_ft": [
+        18,
+        -6
+      ],
+      "survey_bearing_deg": -18.43494882292201,
+      "measured_range_ft": 19.510986769189813,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Phase side unresolved",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "ext-06",
+      "session": "20261209T212944.016120Z-live-wall-range-e23f0",
+      "survey_ft": [
+        18,
+        6
+      ],
+      "survey_bearing_deg": 18.43494882292201,
+      "measured_range_ft": 19.12977661968082,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Phase side unresolved",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": null
+    },
+    {
+      "stage": "left",
+      "session": "20261209T203558.716168Z-live-wall-range-3b883",
+      "survey_ft": [
+        14,
+        -5
+      ],
+      "survey_bearing_deg": -19.65382405805331,
+      "measured_range_ft": 14.809394925245503,
+      "prior_bearing_deg": -16.50432231653012,
+      "bearing_deg": -16.50432231653012,
+      "forward_ft": 14.199222773198704,
+      "right_ft": -4.207166586785285,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.809394925245503,
+          "bearing_deg": -16.50432231653012,
+          "forward_ft": 14.199222773198704,
+          "right_ft": -4.207166586785285,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-01-center",
+      "session": "20261209T225127.282542Z-live-wall-range-856c9",
+      "survey_ft": [
+        14.0,
+        0.0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 13.665764476718504,
+      "prior_bearing_deg": 0.0,
+      "bearing_deg": 0.0,
+      "forward_ft": 13.665764476718504,
+      "right_ft": 0.0,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Near center: phase and receiver response agree",
+        "point": {
+          "range_ft": 13.665764476718504,
+          "bearing_deg": 0.0,
+          "forward_ft": 13.665764476718504,
+          "right_ft": 0.0,
+          "status": "near-center",
+          "reason": "Near center: phase and receiver response agree",
+          "phase_bearing_deg": -2.7662263960874167,
+          "center_band_deg": 7.0
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-02-left",
+      "session": "20261209T225309.282358Z-live-wall-range-22243",
+      "survey_ft": [
+        14.0,
+        -4.0
+      ],
+      "survey_bearing_deg": -15.945395900922854,
+      "measured_range_ft": 14.555254825572835,
+      "prior_bearing_deg": -17.87810161388509,
+      "bearing_deg": -17.87810161388509,
+      "forward_ft": 13.852407853155135,
+      "right_ft": -4.468359845313182,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.555254825572835,
+          "bearing_deg": -17.87810161388509,
+          "forward_ft": 13.852407853155135,
+          "right_ft": -4.468359845313182,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-03-right",
+      "session": "20261209T225503.620106Z-live-wall-range-366ee",
+      "survey_ft": [
+        14.0,
+        4.0
+      ],
+      "survey_bearing_deg": 15.945395900922854,
+      "measured_range_ft": 13.792834526554838,
+      "prior_bearing_deg": 19.002349767092262,
+      "bearing_deg": 19.002349767092262,
+      "forward_ft": 13.041197083073245,
+      "right_ft": 4.491042520102109,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 13.792834526554838,
+          "bearing_deg": 19.002349767092262,
+          "forward_ft": 13.041197083073245,
+          "right_ft": 4.491042520102109,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-04-center",
+      "session": "20261209T225557.671951Z-live-wall-range-19098",
+      "survey_ft": [
+        14.0,
+        0.0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 13.348089352127673,
+      "prior_bearing_deg": 0.0,
+      "bearing_deg": 0.0,
+      "forward_ft": 13.348089352127673,
+      "right_ft": 0.0,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Near center: phase and receiver response agree",
+        "point": {
+          "range_ft": 13.348089352127673,
+          "bearing_deg": 0.0,
+          "forward_ft": 13.348089352127673,
+          "right_ft": 0.0,
+          "status": "near-center",
+          "reason": "Near center: phase and receiver response agree",
+          "phase_bearing_deg": -3.401592756186739,
+          "center_band_deg": 7.0
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-05-right",
+      "session": "20261209T225655.286318Z-live-wall-range-ecf90",
+      "survey_ft": [
+        14.0,
+        4.0
+      ],
+      "survey_bearing_deg": 15.945395900922854,
+      "measured_range_ft": 14.237579700982003,
+      "prior_bearing_deg": 19.006427922408605,
+      "bearing_deg": 19.006427922408605,
+      "forward_ft": 13.46137596691495,
+      "right_ft": 4.636812786729628,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.237579700982003,
+          "bearing_deg": 19.006427922408605,
+          "forward_ft": 13.46137596691495,
+          "right_ft": 4.636812786729628,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "middle-06-left",
+      "session": "20261209T225753.598375Z-live-wall-range-56d77",
+      "survey_ft": [
+        14.0,
+        -4.0
+      ],
+      "survey_bearing_deg": -15.945395900922854,
+      "measured_range_ft": 13.475159401964005,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 13.475159401964005,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "group_span_deg": null,
+        "supported_side": -1,
+        "phase_side_votes": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 22.866006422839263,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 0
+      }
+    },
+    {
+      "stage": "mirror-01",
+      "session": "20261209T215842.585823Z-live-wall-range-98a4c",
+      "survey_ft": [
+        10,
+        -4
+      ],
+      "survey_bearing_deg": -21.80140948635181,
+      "measured_range_ft": 11.569108654419013,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 11.569108654419013,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          null,
+          -21.80140948635181,
+          null,
+          -21.80140948635181
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          0,
+          -1,
+          null,
+          -1
+        ],
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 12.463886050595278,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 2
+      }
+    },
+    {
+      "stage": "mirror-02",
+      "session": "20261209T220017.797926Z-live-wall-range-20a59",
+      "survey_ft": [
+        10,
+        4
+      ],
+      "survey_bearing_deg": 21.80140948635181,
+      "measured_range_ft": 12.077388853764342,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 12.077388853764342,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          null,
+          null,
+          21.80140948635181,
+          null
+        ],
+        "group_span_deg": null,
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          null,
+          1,
+          1
+        ],
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 15.237784816526993,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 1
+      }
+    },
+    {
+      "stage": "postext-blind-01",
+      "session": "20261209T213916.296902Z-live-wall-range-1e5b6",
+      "survey_ft": [
+        15,
+        5
+      ],
+      "survey_bearing_deg": 18.43494882292201,
+      "measured_range_ft": 15.825955323936164,
+      "prior_bearing_deg": 12.680192724503973,
+      "bearing_deg": 12.680192724503973,
+      "forward_ft": 15.439967980222745,
+      "right_ft": 3.4739387854307058,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, array fitted on that side",
+        "point": {
+          "range_ft": 15.825955323936164,
+          "bearing_deg": 12.680192724503973,
+          "forward_ft": 15.439967980222745,
+          "right_ft": 3.4739387854307058,
+          "status": "estimate",
+          "reason": "Phase side, array fitted on that side"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "postext-blind-02-redo01",
+      "session": "20261209T215340.288794Z-live-wall-range-b64ae",
+      "survey_ft": [
+        10,
+        4
+      ],
+      "survey_bearing_deg": 21.80140948635181,
+      "measured_range_ft": 11.378503579664514,
+      "prior_bearing_deg": null,
+      "bearing_deg": 21.80140948635181,
+      "forward_ft": 10.564675350872985,
+      "right_ft": 4.225870140349194,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase side and calibrated array angle",
+        "point": {
+          "range_ft": 11.378503579664514,
+          "bearing_deg": 21.80140948635181,
+          "forward_ft": 10.564675350872985,
+          "right_ft": 4.225870140349194,
+          "status": "estimate",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase side and calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": {
+        "status": "estimate",
+        "bearing_deg": 21.80140948635181,
+        "range_ft": 11.378503579664514,
+        "forward_ft": 10.564675350872985,
+        "right_ft": 4.225870140349194,
+        "group_angles_deg": [
+          21.80140948635181,
+          null,
+          null,
+          null
+        ],
+        "group_span_deg": null,
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "Short-range phase side and calibrated array angle",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 11.423674013370878,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 1,
+        "magnitude_source": "released-array",
+        "array_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+        "array_group_projections": [
+          {
+            "angle": 21.600346713308,
+            "nearest_deg": 20.89505469235148,
+            "distance_sd": 0.6134734827850802,
+            "sector_deg": [
+              -21.632971413544084,
+              20.89505469235148
+            ],
+            "anchors": [
+              3,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 20.89505469235148
+          },
+          {
+            "angle": 21.31309575201414,
+            "nearest_deg": 19.710484271935908,
+            "distance_sd": 0.4059042446736629,
+            "sector_deg": [
+              -21.6411018357123,
+              21.756918816791064
+            ],
+            "anchors": [
+              2,
+              3,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 19.710484271935908
+          },
+          {
+            "angle": 21.791887005320216,
+            "nearest_deg": 21.756918816791064,
+            "distance_sd": 1.1574747242514196,
+            "sector_deg": [
+              -21.6411018357123,
+              21.756918816791064
+            ],
+            "anchors": [
+              9,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 21.756918816791064
+          },
+          {
+            "angle": 21.753448717842208,
+            "nearest_deg": 21.57895613854808,
+            "distance_sd": 0.9168028480753613,
+            "sector_deg": [
+              -21.480794185072785,
+              21.57895613854808
+            ],
+            "anchors": [
+              9,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 21.57895613854808
+          }
+        ]
+      }
+    },
+    {
+      "stage": "repeatability-01",
+      "session": "20261209T204926.643378Z-live-wall-range-b91fe",
+      "survey_ft": [
+        15,
+        0
+      ],
+      "survey_bearing_deg": 0.0,
+      "measured_range_ft": 15.000000000000002,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 15.000000000000002,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          -14.39701734559597,
+          -11.903186255215115,
+          null,
+          -8.719469081311118
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 12.838156964882455,
+        "center_repeat_spread_deg": 26.830566577670712,
+        "source_sequence": 16,
+        "in_family": 3
+      }
+    },
+    {
+      "stage": "repeatability-02-redo",
+      "session": "20261209T205219.034012Z-live-wall-range-0d795",
+      "survey_ft": [
+        14,
+        -5
+      ],
+      "survey_bearing_deg": -19.65382405805331,
+      "measured_range_ft": 14.555254825572835,
+      "prior_bearing_deg": -19.177030253251417,
+      "bearing_deg": -19.177030253251417,
+      "forward_ft": 13.747556607649143,
+      "right_ft": -4.781226867326388,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.555254825572835,
+          "bearing_deg": -19.177030253251417,
+          "forward_ft": 13.747556607649143,
+          "right_ft": -4.781226867326388,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "repeatability-03",
+      "session": "20261209T205357.507698Z-live-wall-range-5394a",
+      "survey_ft": [
+        14,
+        5
+      ],
+      "survey_bearing_deg": 19.65382405805331,
+      "measured_range_ft": 15.762420299017995,
+      "prior_bearing_deg": null,
+      "bearing_deg": null,
+      "forward_ft": null,
+      "right_ft": null,
+      "decision": {
+        "state": "assumed-center",
+        "source_sequence": 16,
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "point": null
+      },
+      "field_target_met": false,
+      "short_fit": {
+        "status": "unresolved",
+        "bearing_deg": null,
+        "range_ft": 15.762420299017995,
+        "forward_ft": null,
+        "right_ft": null,
+        "group_angles_deg": [
+          19.65382405805331,
+          19.65382405805331,
+          19.65382405805331,
+          16.559505839327404
+        ],
+        "group_span_deg": null,
+        "supported_side": null,
+        "phase_side_votes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 12.838156964882455,
+        "center_repeat_spread_deg": 26.830566577670712,
+        "source_sequence": 16,
+        "in_family": 4
+      }
+    },
+    {
+      "stage": "right",
+      "session": "20261209T203746.797020Z-live-wall-range-d0fc2",
+      "survey_ft": [
+        14,
+        5
+      ],
+      "survey_bearing_deg": 19.65382405805331,
+      "measured_range_ft": 14.555254825572835,
+      "prior_bearing_deg": 19.565859026118872,
+      "bearing_deg": 19.565859026118872,
+      "forward_ft": 13.714793247696527,
+      "right_ft": 4.8744116783771,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Phase side, calibrated array angle",
+        "point": {
+          "range_ft": 14.555254825572835,
+          "bearing_deg": 19.565859026118872,
+          "forward_ft": 13.714793247696527,
+          "right_ft": 4.8744116783771,
+          "status": "estimate",
+          "reason": "Phase side, calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": null
+    },
+    {
+      "stage": "short-train-right",
+      "session": "20261209T210800.086073Z-live-wall-range-c0e3d",
+      "survey_ft": [
+        10,
+        2
+      ],
+      "survey_bearing_deg": 11.309932474020213,
+      "measured_range_ft": 10.870223380319185,
+      "prior_bearing_deg": null,
+      "bearing_deg": 17.86239200071046,
+      "forward_ft": 10.346234509180288,
+      "right_ft": 3.3342447149369185,
+      "decision": {
+        "state": "resolved",
+        "source_sequence": 16,
+        "reason": "Short-range phase side and calibrated array angle",
+        "point": {
+          "range_ft": 10.870223380319185,
+          "bearing_deg": 17.86239200071046,
+          "forward_ft": 10.346234509180288,
+          "right_ft": 3.3342447149369185,
+          "status": "estimate",
+          "method": "short_bearing",
+          "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+          "reason": "Short-range phase side and calibrated array angle"
+        }
+      },
+      "field_target_met": true,
+      "short_fit": {
+        "status": "estimate",
+        "bearing_deg": 17.86239200071046,
+        "range_ft": 10.870223380319185,
+        "forward_ft": 10.346234509180288,
+        "right_ft": 3.3342447149369185,
+        "group_angles_deg": [
+          21.80140948635181,
+          21.80140948635181,
+          null,
+          null
+        ],
+        "group_span_deg": null,
+        "supported_side": 1,
+        "phase_side_votes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "reason": "Short-range phase side and calibrated array angle",
+        "model_id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+        "qualified": false,
+        "registered": false,
+        "source": "short phase and receiver array",
+        "center_phase_deg": 8.649775247439162,
+        "center_repeat_spread_deg": 0.0,
+        "source_sequence": 16,
+        "in_family": 2,
+        "magnitude_source": "side-constrained-array",
+        "array_id": "b45a402b75a936dcf6955e7e102ab307e9a61c90022382490ffaefed6b7790cc",
+        "array_group_projections": [
+          {
+            "angle": 20.4594928423498,
+            "nearest_deg": 17.408268570196817,
+            "distance_sd": 0.5240880491292566,
+            "sector_deg": [
+              0.0,
+              21.4009934603051
+            ],
+            "anchors": [
+              2,
+              9,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 17.408268570196817
+          },
+          {
+            "angle": 21.048132586063332,
+            "nearest_deg": 19.63484985267413,
+            "distance_sd": 0.7068076812659585,
+            "sector_deg": [
+              0.0,
+              21.4009934603051
+            ],
+            "anchors": [
+              2,
+              9,
+              14
+            ],
+            "reason": "",
+            "raw_angle_deg": 19.63484985267413
+          },
+          {
+            "angle": 13.69651214301382,
+            "nearest_deg": 6.792337316195895,
+            "distance_sd": 0.2501430291379741,
+            "sector_deg": [
+              0.0,
+              21.57895613854808
+            ],
+            "anchors": [
+              1,
+              2,
+              5
+            ],
+            "reason": "",
+            "raw_angle_deg": 6.792337316195895
+          },
+          {
+            "angle": 16.414600625694995,
+            "nearest_deg": 9.306592970203578,
+            "distance_sd": 0.7404265367705021,
+            "sector_deg": [
+              0.0,
+              21.4009934603051
+            ],
+            "anchors": [
+              1,
+              2,
+              7
+            ],
+            "reason": "",
+            "raw_angle_deg": 9.306592970203578
+          }
+        ]
+      }
+    }
+  ],
+  "empty": {
+    "session": "20261209T230143.803914Z-live-wall-range-ed682",
+    "windows": 48,
+    "decisions": [
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "waiting",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range",
+      "no-range"
+    ]
+  },
+  "id": "0fa7e8621668635f71f558865bc93050116301b200340008da5a4dbebcc275a9"
+}

@@ -6,6 +6,7 @@ from . import amplitude_bearing, phase_bearing, store
 from .target_coordinates import diagnostic_position
 
 TOLERANCE_DEG = 7.
+SHORT_POLICY = 'phase-side-array-v2'
 LOCAL = dict(gain_db=[17.688876427019313,24.601371074840554,27.49636605281134],
              bearing_deg=[-15.945395900922854,0.,15.945395900922854],
              measured_radius_ft=[13.348089352127673,14.555254825572835],
@@ -13,16 +14,26 @@ LOCAL = dict(gain_db=[17.688876427019313,24.601371074840554,27.49636605281134],
 
 
 def bundled_profile():
-    data=dict(schema=1,policy='phase-side-array-v1',tolerance_deg=TOLERANCE_DEG,
-              phase=phase_bearing.bundled_profile(),amplitude=amplitude_bearing.load_profile(),local=deepcopy(LOCAL))
+    from . import short_bearing
+    data=dict(schema=2,policy=SHORT_POLICY,tolerance_deg=TOLERANCE_DEG,
+              phase=phase_bearing.bundled_profile(),amplitude=amplitude_bearing.load_profile(),local=deepcopy(LOCAL),
+              short_phase_reference=phase_bearing.short_reference(),short_bearing=short_bearing.bundled_profile())
     return dict(data,id=store.digest(data))
 
 
 def checked(data):
     if (not isinstance(data,dict) or data.get('id')!=store.digest({k:v for k,v in data.items() if k!='id'})
-            or data.get('policy')!='phase-side-array-v1' or data.get('tolerance_deg')!=TOLERANCE_DEG
+            or (data.get('schema'),data.get('policy')) not in ((1,'phase-side-array-v1'),(2,SHORT_POLICY))
+            or data.get('tolerance_deg')!=TOLERANCE_DEG
             or data.get('local')!=LOCAL):
         raise ValueError('The cone calibration does not match its recorded policy')
+    if data['policy']==SHORT_POLICY:
+        from . import short_bearing
+        if (data.get('short_bearing')!=short_bearing.bundled_profile()
+                or data.get('short_phase_reference')!=phase_bearing.short_reference()):
+            raise ValueError('The 6–16 ft bearing calibration differs from its recorded policy')
+    elif 'short_bearing' in data or 'short_phase_reference' in data:
+        raise ValueError('The archived cone policy cannot use the 6–16 ft calibration')
     return data
 
 
@@ -50,7 +61,8 @@ def decision(state,reason,seq=None,point=None):
 class LiveConeBearing:
     def __init__(self,range_profile,profile=None):
         self.profile=checked(profile) if profile is not None else bundled_profile()
-        self.phase=phase_bearing.PhaseBearing(range_profile,source=self.profile['phase'])
+        self.phase=phase_bearing.PhaseBearing(range_profile,source=self.profile['phase'],
+                                              short_reference=self.profile.get('short_phase_reference'))
         self.reset()
 
     def reset(self):
@@ -119,6 +131,31 @@ class LiveConeBearing:
         amp=amplitude_bearing.amplitude_estimate(list(groups),radius,frame['primary_profile_id'],self.profile['amplitude'])
         amp['status']='diagnostic' if amp.get('bearing_deg') is not None else 'unavailable'
         models=dict(array=array,phase=ph,amplitude=amp,local_amplitude=local_estimate(amp,radius,self.profile['local']))
+        pick=self.choose(models,radius,seq,array_engine.rule,groups)
+        if (pick['state']=='assumed-center' and self.profile['policy']==SHORT_POLICY
+                and phase.get('short_phase_source_sequence')==seq):
+            from . import short_bearing
+            fit=short_bearing.estimate(groups,phase['short_phase_groups'],radius,frame['primary_profile_id'],
+                                       profile=self.profile['short_bearing'])
+            side=fit.get('supported_side')
+            if side in (-1,1):
+                from .phase_side_array import array_on_side
+                array_fit=array_on_side(array_engine.rule,groups,radius,side)
+                angle=array_fit.get('bearing_deg')
+                if angle is not None and side*angle>0:
+                    fit=dict(fit,**position(radius,angle,status='estimate',
+                             reason='Short-range phase side and calibrated array angle',
+                             magnitude_source=array_fit['method'],array_id=array_engine.rule['id'],
+                             array_group_projections=array_fit.get('group_projections')))
+            models['short_bearing']=fit
+            if fit['status'] in ('estimate','near-center'):
+                point=position(radius,fit['bearing_deg'],status=fit['status'],method='short_bearing',
+                               model_id=self.profile['short_bearing']['id'],reason=fit['reason'])
+                if fit['status']=='near-center':
+                    point['center_band_deg']=TOLERANCE_DEG
+                pick=decision('resolved',fit['reason'],seq,point)
+            else:
+                pick=decision('assumed-center',fit['reason'],seq)
         for value in models.values():value.update(source_sequence=seq)
-        self.last=(models,self.choose(models,radius,seq,array_engine.rule,groups))
+        self.last=(models,pick)
         return self.last

@@ -5,6 +5,18 @@ from radar import cone_bearing as cb
 
 
 class ConeBearingTests(unittest.TestCase):
+    def test_current_and_archived_snapshots_keep_separate_calibrations(self):
+        profile=cb.bundled_profile()
+        self.assertEqual(cb.checked(profile)['policy'],cb.SHORT_POLICY)
+        archived={k:v for k,v in profile.items() if k not in ('id','short_phase_reference','short_bearing')}
+        archived.update(schema=1,policy='phase-side-array-v1')
+        archived['id']=cb.store.digest(archived)
+        self.assertEqual(cb.checked(archived)['id'],'b20523e32006baecaedbd49feda31889016ac04c3a2ba4107f75490e2de1c217')
+        altered=dict(profile,short_bearing={})
+        altered['id']=cb.store.digest({k:v for k,v in altered.items() if k!='id'})
+        with self.assertRaises(ValueError):
+            cb.checked(altered)
+
     def chooser(self,array,phase,gain=None,radius=14.):
         estimator=cb.LiveConeBearing.__new__(cb.LiveConeBearing)
         estimator.profile={'local':cb.LOCAL}

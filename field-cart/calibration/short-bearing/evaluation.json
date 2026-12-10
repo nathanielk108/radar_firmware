@@ -1,0 +1,1944 @@
+{
+  "id": "d0ec64a8fa73e4ab96e598bdc3517bb54d12612ad6be868b29405f90c53f87d6",
+  "training": [
+    "blind-01",
+    "blind-02",
+    "center-repeat",
+    "center",
+    "ext-01",
+    "ext-03",
+    "left",
+    "middle-01-center",
+    "middle-02-left",
+    "middle-03-right",
+    "mirror-01",
+    "postext-blind-02-redo01",
+    "right",
+    "short-train-right",
+    "slope-10-level:control",
+    "ext-02:control"
+  ],
+  "scores": [
+    {
+      "stage": "blind-01",
+      "training": true,
+      "available": {
+        "stage": "blind-01",
+        "survey_ft": [
+          10,
+          -2
+        ],
+        "truth": -11.309932474020213,
+        "r": 10.361943180973853,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          -20.23737324384542,
+          -17.30487719476666,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "blind-01",
+        "survey_ft": [
+          10,
+          -2
+        ],
+        "truth": -11.309932474020213,
+        "r": 10.361943180973853,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          -21.80140948635181,
+          -18.495687398225517,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "blind-02",
+      "training": true,
+      "available": {
+        "stage": "blind-02",
+        "survey_ft": [
+          12,
+          4
+        ],
+        "truth": 18.43494882292201,
+        "r": 13.030414227536841,
+        "angle": 21.80140948635181,
+        "side_correct": true,
+        "error": 3.3664606634298018,
+        "status": "estimate",
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "groups": [
+          14.93218010697304,
+          21.80140948635181,
+          21.80140948635181,
+          21.80140948635181
+        ]
+      },
+      "coord_excluded": {
+        "stage": "blind-02",
+        "survey_ft": [
+          12,
+          4
+        ],
+        "truth": 18.43494882292201,
+        "r": 13.030414227536841,
+        "angle": 21.80140948635181,
+        "side_correct": true,
+        "error": 3.3664606634298018,
+        "status": "estimate",
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "groups": [
+          15.853338931735355,
+          21.80140948635181,
+          21.80140948635181,
+          21.80140948635181
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": null,
+          "learned_array": 21.80140948635181,
+          "original_first": 21.80140948635181,
+          "learned_first": 21.80140948635181
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": null,
+          "learned_array": 21.80140948635181,
+          "original_first": 21.80140948635181,
+          "learned_first": 21.80140948635181
+        }
+      }
+    },
+    {
+      "stage": "center-repeat",
+      "training": true,
+      "available": {
+        "stage": "center-repeat",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          -5.35853202717421
+        ]
+      },
+      "coord_excluded": {
+        "stage": "center-repeat",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": -1,
+          "votes": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "center",
+      "training": true,
+      "available": {
+        "stage": "center",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 14.87292995016367,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "center",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 14.87292995016367,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": 2.2205947600423483,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 2.2205947600423483,
+          "learned_first": 2.2205947600423483
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 2.2205947600423483,
+          "learned_array": null,
+          "original_first": 2.2205947600423483,
+          "learned_first": 2.2205947600423483
+        }
+      }
+    },
+    {
+      "stage": "cone-repeat-01",
+      "training": false,
+      "available": {
+        "stage": "cone-repeat-01",
+        "survey_ft": [
+          10.0,
+          -4.0
+        ],
+        "truth": -21.80140948635181,
+        "r": null,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "No matching short-range paired return",
+        "groups": []
+      },
+      "coord_excluded": {
+        "stage": "cone-repeat-01",
+        "survey_ft": [
+          10.0,
+          -4.0
+        ],
+        "truth": -21.80140948635181,
+        "r": null,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "No matching short-range paired return",
+        "groups": []
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "cone-repeat-02",
+      "training": false,
+      "available": {
+        "stage": "cone-repeat-02",
+        "survey_ft": [
+          10.0,
+          4.0
+        ],
+        "truth": 21.80140948635181,
+        "r": 10.55254825572835,
+        "angle": 17.598440545219802,
+        "side_correct": true,
+        "error": -4.20296894113201,
+        "status": "estimate",
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "groups": [
+          21.80140948635181,
+          16.997925295358325,
+          16.153318396633228,
+          18.19895579508128
+        ]
+      },
+      "coord_excluded": {
+        "stage": "cone-repeat-02",
+        "survey_ft": [
+          10.0,
+          4.0
+        ],
+        "truth": 21.80140948635181,
+        "r": 10.55254825572835,
+        "angle": 18.43494882292201,
+        "side_correct": true,
+        "error": -3.3664606634298018,
+        "status": "estimate",
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "groups": [
+          18.43494882292201,
+          18.43494882292201,
+          18.43494882292201,
+          18.43494882292201
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 12.934242299665902,
+          "learned_array": 17.598440545219802,
+          "original_first": 12.934242299665902,
+          "learned_first": 17.598440545219802
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 12.934242299665902,
+          "learned_array": 18.43494882292201,
+          "original_first": 12.934242299665902,
+          "learned_first": 18.43494882292201
+        }
+      }
+    },
+    {
+      "stage": "cone-repeat-03",
+      "training": false,
+      "available": {
+        "stage": "cone-repeat-03",
+        "survey_ft": [
+          14.0,
+          -3.0
+        ],
+        "truth": -12.094757077012101,
+        "r": 14.27993638426078,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          20.408638092841656,
+          21.80140948635181,
+          null,
+          0.0
+        ]
+      },
+      "coord_excluded": {
+        "stage": "cone-repeat-03",
+        "survey_ft": [
+          14.0,
+          -3.0
+        ],
+        "truth": -12.094757077012101,
+        "r": 14.27993638426078,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          20.408638092841656,
+          21.80140948635181,
+          null,
+          0.0
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            1,
+            1,
+            null,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            1,
+            1,
+            null,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "cone-repeat-04",
+      "training": false,
+      "available": {
+        "stage": "cone-repeat-04",
+        "survey_ft": [
+          14.0,
+          3.0
+        ],
+        "truth": 12.094757077012101,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          19.65382405805331,
+          null,
+          19.65382405805331,
+          19.65382405805331
+        ]
+      },
+      "coord_excluded": {
+        "stage": "cone-repeat-04",
+        "survey_ft": [
+          14.0,
+          3.0
+        ],
+        "truth": 12.094757077012101,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          19.65382405805331,
+          null,
+          19.65382405805331,
+          19.65382405805331
+        ]
+      },
+      "old_cone": 18.364509074595556,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 18.364509074595556,
+          "learned_first": 18.364509074595556
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 18.364509074595556,
+          "learned_first": 18.364509074595556
+        }
+      }
+    },
+    {
+      "stage": "ext-01",
+      "training": true,
+      "available": {
+        "stage": "ext-01",
+        "survey_ft": [
+          6,
+          0
+        ],
+        "truth": 0.0,
+        "r": 5.97802646162037,
+        "angle": 0.0,
+        "side_correct": true,
+        "error": 0.0,
+        "status": "near-center",
+        "reason": "Short-range phase and receiver array agree on the measured center",
+        "groups": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "coord_excluded": {
+        "stage": "ext-01",
+        "survey_ft": [
+          6,
+          0
+        ],
+        "truth": 0.0,
+        "r": 5.97802646162037,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "No measured center reference within one range cell",
+        "groups": []
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": 0.0,
+          "original_first": 0.0,
+          "learned_first": 0.0
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "ext-02",
+      "training": false,
+      "available": {
+        "stage": "ext-02",
+        "survey_ft": [
+          6,
+          -2
+        ],
+        "truth": -18.43494882292201,
+        "r": null,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "No matching short-range paired return",
+        "groups": []
+      },
+      "coord_excluded": {
+        "stage": "ext-02",
+        "survey_ft": [
+          6,
+          -2
+        ],
+        "truth": -18.43494882292201,
+        "r": null,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "No matching short-range paired return",
+        "groups": []
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "ext-03",
+      "training": true,
+      "available": {
+        "stage": "ext-03",
+        "survey_ft": [
+          6,
+          2
+        ],
+        "truth": 18.43494882292201,
+        "r": 6.571020027523256,
+        "angle": 16.006548234176098,
+        "side_correct": true,
+        "error": -2.4284005887459124,
+        "status": "estimate",
+        "reason": "Short-range phase side and receiver-array magnitude agree",
+        "groups": [
+          18.43494882292201,
+          16.006548234176098,
+          null,
+          5.129480773849942
+        ]
+      },
+      "coord_excluded": {
+        "stage": "ext-03",
+        "survey_ft": [
+          6,
+          2
+        ],
+        "truth": 18.43494882292201,
+        "r": 6.571020027523256,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            null,
+            1
+          ],
+          "original_array": null,
+          "learned_array": 16.006548234176098,
+          "original_first": 16.006548234176098,
+          "learned_first": 16.006548234176098
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            null,
+            1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "left",
+      "training": true,
+      "available": {
+        "stage": "left",
+        "survey_ft": [
+          14,
+          -5
+        ],
+        "truth": -19.65382405805331,
+        "r": 14.809394925245503,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          -12.706840021569144,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "left",
+        "survey_ft": [
+          14,
+          -5
+        ],
+        "truth": -19.65382405805331,
+        "r": 14.809394925245503,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          -7.897679404259016,
+          null,
+          null
+        ]
+      },
+      "old_cone": -16.50432231653012,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -16.50432231653012,
+          "learned_first": -16.50432231653012
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -16.50432231653012,
+          "learned_first": -16.50432231653012
+        }
+      }
+    },
+    {
+      "stage": "middle-01-center",
+      "training": true,
+      "available": {
+        "stage": "middle-01-center",
+        "survey_ft": [
+          14.0,
+          0.0
+        ],
+        "truth": 0.0,
+        "r": 13.665764476718504,
+        "angle": 0.0,
+        "side_correct": true,
+        "error": 0.0,
+        "status": "near-center",
+        "reason": "Short-range phase and receiver array agree on the measured center",
+        "groups": [
+          null,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-01-center",
+        "survey_ft": [
+          14.0,
+          0.0
+        ],
+        "truth": 0.0,
+        "r": 13.665764476718504,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": 0.0,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": 0.0,
+          "original_first": 0.0,
+          "learned_first": 0.0
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 0.0,
+          "learned_first": 0.0
+        }
+      }
+    },
+    {
+      "stage": "middle-02-left",
+      "training": true,
+      "available": {
+        "stage": "middle-02-left",
+        "survey_ft": [
+          14.0,
+          -4.0
+        ],
+        "truth": -15.945395900922854,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          -17.1428721376164,
+          -19.65382405805331,
+          null,
+          -19.65382405805331
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-02-left",
+        "survey_ft": [
+          14.0,
+          -4.0
+        ],
+        "truth": -15.945395900922854,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          -19.377647961291647,
+          -19.65382405805331,
+          null,
+          null
+        ]
+      },
+      "old_cone": -17.87810161388509,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -17.87810161388509,
+          "learned_first": -17.87810161388509
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -17.87810161388509,
+          "learned_first": -17.87810161388509
+        }
+      }
+    },
+    {
+      "stage": "middle-03-right",
+      "training": true,
+      "available": {
+        "stage": "middle-03-right",
+        "survey_ft": [
+          14.0,
+          4.0
+        ],
+        "truth": 15.945395900922854,
+        "r": 13.792834526554838,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          21.80140948635181,
+          null,
+          21.80140948635181,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-03-right",
+        "survey_ft": [
+          14.0,
+          4.0
+        ],
+        "truth": 15.945395900922854,
+        "r": 13.792834526554838,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": 19.002349767092262,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 19.002349767092262,
+          "learned_array": null,
+          "original_first": 19.002349767092262,
+          "learned_first": 19.002349767092262
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 19.002349767092262,
+          "learned_array": null,
+          "original_first": 19.002349767092262,
+          "learned_first": 19.002349767092262
+        }
+      }
+    },
+    {
+      "stage": "middle-04-center",
+      "training": false,
+      "available": {
+        "stage": "middle-04-center",
+        "survey_ft": [
+          14.0,
+          0.0
+        ],
+        "truth": 0.0,
+        "r": 13.348089352127673,
+        "angle": 0.0,
+        "side_correct": true,
+        "error": 0.0,
+        "status": "near-center",
+        "reason": "Short-range phase and receiver array agree on the measured center",
+        "groups": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-04-center",
+        "survey_ft": [
+          14.0,
+          0.0
+        ],
+        "truth": 0.0,
+        "r": 13.348089352127673,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": 0.0,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": 0.0,
+          "original_first": 0.0,
+          "learned_first": 0.0
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 0.0,
+          "learned_first": 0.0
+        }
+      }
+    },
+    {
+      "stage": "middle-05-right",
+      "training": false,
+      "available": {
+        "stage": "middle-05-right",
+        "survey_ft": [
+          14.0,
+          4.0
+        ],
+        "truth": 15.945395900922854,
+        "r": 14.237579700982003,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          21.80140948635181
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-05-right",
+        "survey_ft": [
+          14.0,
+          4.0
+        ],
+        "truth": 15.945395900922854,
+        "r": 14.237579700982003,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          21.80140948635181
+        ]
+      },
+      "old_cone": 19.006427922408605,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 19.006427922408605,
+          "learned_array": null,
+          "original_first": 19.006427922408605,
+          "learned_first": 19.006427922408605
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 19.006427922408605,
+          "learned_array": null,
+          "original_first": 19.006427922408605,
+          "learned_first": 19.006427922408605
+        }
+      }
+    },
+    {
+      "stage": "middle-06-left",
+      "training": false,
+      "available": {
+        "stage": "middle-06-left",
+        "survey_ft": [
+          14.0,
+          -4.0
+        ],
+        "truth": -15.945395900922854,
+        "r": 13.475159401964005,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "middle-06-left",
+        "survey_ft": [
+          14.0,
+          -4.0
+        ],
+        "truth": -15.945395900922854,
+        "r": 13.475159401964005,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": -1,
+          "votes": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": -1,
+          "votes": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "mirror-01",
+      "training": true,
+      "available": {
+        "stage": "mirror-01",
+        "survey_ft": [
+          10,
+          -4
+        ],
+        "truth": -21.80140948635181,
+        "r": 11.569108654419013,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          -21.80140948635181,
+          null,
+          -21.80140948635181
+        ]
+      },
+      "coord_excluded": {
+        "stage": "mirror-01",
+        "survey_ft": [
+          10,
+          -4
+        ],
+        "truth": -21.80140948635181,
+        "r": 11.569108654419013,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            -1,
+            null,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            -1,
+            null,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "mirror-02",
+      "training": false,
+      "available": {
+        "stage": "mirror-02",
+        "survey_ft": [
+          10,
+          4
+        ],
+        "truth": 21.80140948635181,
+        "r": 12.077388853764342,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          21.80140948635181,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "mirror-02",
+        "survey_ft": [
+          10,
+          4
+        ],
+        "truth": 21.80140948635181,
+        "r": 12.077388853764342,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          19.65382405805331,
+          19.65382405805331
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            null,
+            1,
+            1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            null,
+            1,
+            1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "postext-blind-01",
+      "training": false,
+      "available": {
+        "stage": "postext-blind-01",
+        "survey_ft": [
+          15,
+          5
+        ],
+        "truth": 18.43494882292201,
+        "r": 15.825955323936164,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          19.65382405805331,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "postext-blind-01",
+        "survey_ft": [
+          15,
+          5
+        ],
+        "truth": 18.43494882292201,
+        "r": 15.825955323936164,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          19.65382405805331,
+          null
+        ]
+      },
+      "old_cone": 12.680192724503973,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 12.680192724503973,
+          "learned_array": null,
+          "original_first": 12.680192724503973,
+          "learned_first": 12.680192724503973
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 12.680192724503973,
+          "learned_array": null,
+          "original_first": 12.680192724503973,
+          "learned_first": 12.680192724503973
+        }
+      }
+    },
+    {
+      "stage": "postext-blind-02-redo01",
+      "training": true,
+      "available": {
+        "stage": "postext-blind-02-redo01",
+        "survey_ft": [
+          10,
+          4
+        ],
+        "truth": 21.80140948635181,
+        "r": 11.378503579664514,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          21.80140948635181,
+          null,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "postext-blind-02-redo01",
+        "survey_ft": [
+          10,
+          4
+        ],
+        "truth": 21.80140948635181,
+        "r": 11.378503579664514,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 21.80140948635181,
+          "learned_array": null,
+          "original_first": 21.80140948635181,
+          "learned_first": 21.80140948635181
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 21.80140948635181,
+          "learned_array": null,
+          "original_first": 21.80140948635181,
+          "learned_first": 21.80140948635181
+        }
+      }
+    },
+    {
+      "stage": "repeatability-01",
+      "training": false,
+      "available": {
+        "stage": "repeatability-01",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 15.000000000000002,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          -14.39701734559597,
+          -11.903186255215115,
+          null,
+          -8.719469081311118
+        ]
+      },
+      "coord_excluded": {
+        "stage": "repeatability-01",
+        "survey_ft": [
+          15,
+          0
+        ],
+        "truth": 0.0,
+        "r": 15.000000000000002,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "repeatability-02-redo",
+      "training": false,
+      "available": {
+        "stage": "repeatability-02-redo",
+        "survey_ft": [
+          14,
+          -5
+        ],
+        "truth": -19.65382405805331,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          -9.386263700677791,
+          -13.696316226174767,
+          -13.991822659645344,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "repeatability-02-redo",
+        "survey_ft": [
+          14,
+          -5
+        ],
+        "truth": -19.65382405805331,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          -5.62457068414867,
+          -9.1705439169986,
+          null,
+          null
+        ]
+      },
+      "old_cone": -19.177030253251417,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -19.177030253251417,
+          "learned_first": -19.177030253251417
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": -19.177030253251417,
+          "learned_first": -19.177030253251417
+        }
+      }
+    },
+    {
+      "stage": "repeatability-03",
+      "training": false,
+      "available": {
+        "stage": "repeatability-03",
+        "survey_ft": [
+          14,
+          5
+        ],
+        "truth": 19.65382405805331,
+        "r": 15.762420299017995,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          19.65382405805331,
+          19.65382405805331,
+          19.65382405805331,
+          16.559505839327404
+        ]
+      },
+      "coord_excluded": {
+        "stage": "repeatability-03",
+        "survey_ft": [
+          14,
+          5
+        ],
+        "truth": 19.65382405805331,
+        "r": 15.762420299017995,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          null,
+          9.406731977927585
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": null,
+          "learned_first": null
+        }
+      }
+    },
+    {
+      "stage": "right",
+      "training": true,
+      "available": {
+        "stage": "right",
+        "survey_ft": [
+          14,
+          5
+        ],
+        "truth": 19.65382405805331,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three independent electrical-phase votes confirm one side",
+        "groups": [
+          null,
+          19.65382405805331,
+          19.65382405805331,
+          19.65382405805331
+        ]
+      },
+      "coord_excluded": {
+        "stage": "right",
+        "survey_ft": [
+          14,
+          5
+        ],
+        "truth": 19.65382405805331,
+        "r": 14.555254825572835,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          null,
+          null,
+          15.00639469499626,
+          null
+        ]
+      },
+      "old_cone": 19.565859026118872,
+      "routes": {
+        "fixed": {
+          "phase_side": null,
+          "votes": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 19.565859026118872,
+          "learned_first": 19.565859026118872
+        },
+        "coord_excluded": {
+          "phase_side": null,
+          "votes": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "original_array": null,
+          "learned_array": null,
+          "original_first": 19.565859026118872,
+          "learned_first": 19.565859026118872
+        }
+      }
+    },
+    {
+      "stage": "short-train-right",
+      "training": true,
+      "available": {
+        "stage": "short-train-right",
+        "survey_ft": [
+          10,
+          2
+        ],
+        "truth": 11.309932474020213,
+        "r": 10.870223380319185,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          21.80140948635181,
+          21.80140948635181,
+          null,
+          null
+        ]
+      },
+      "coord_excluded": {
+        "stage": "short-train-right",
+        "survey_ft": [
+          10,
+          2
+        ],
+        "truth": 11.309932474020213,
+        "r": 10.870223380319185,
+        "angle": null,
+        "side_correct": null,
+        "error": null,
+        "status": "unresolved",
+        "reason": "Fewer than three groups support an angle on the measured receiver response",
+        "groups": [
+          21.80140948635181,
+          21.80140948635181,
+          null,
+          null
+        ]
+      },
+      "old_cone": null,
+      "routes": {
+        "fixed": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 17.86239200071046,
+          "learned_array": null,
+          "original_first": 17.86239200071046,
+          "learned_first": 17.86239200071046
+        },
+        "coord_excluded": {
+          "phase_side": 1,
+          "votes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_array": 17.86239200071046,
+          "learned_array": null,
+          "original_first": 17.86239200071046,
+          "learned_first": 17.86239200071046
+        }
+      }
+    }
+  ]
+}
